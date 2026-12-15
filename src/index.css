@@ -118,6 +118,28 @@ html[dir="rtl"] .font-serif {
   font-size: 10px;
 }
 
+.dark .leaflet-container {
+  background: #1b1c20;
+}
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.7);
+}
+.dark .leaflet-control-attribution {
+  background: rgb(27 28 32 / 80%);
+  color: var(--muted);
+}
+.dark .leaflet-control-attribution a {
+  color: var(--gold);
+}
+.dark .leaflet-bar a {
+  background-color: var(--surface-2);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.dark .leaflet-bar a:hover {
+  background-color: var(--surface);
+}
+
 input[type="time"]::-webkit-calendar-picker-indicator {
   opacity: 0;
 }
