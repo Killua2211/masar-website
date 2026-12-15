@@ -101,6 +101,13 @@ export const ar = {
     title: "بطاقة واحدة. فرص أكثر.",
     cardLabel: "بطاقة مسار",
     cardTagline: "تنقل متصل في المدينة.",
+    videoDescription: "فيلم مسار الترويجي، يبدأ دون صوت",
+    videoPlay: "تشغيل الفيديو الترويجي",
+    videoPause: "إيقاف الفيديو مؤقتًا",
+    videoMute: "كتم صوت الفيديو",
+    videoUnmute: "تشغيل صوت الفيديو",
+    videoSeek: "تقديم أو إرجاع الفيديو",
+    videoPlaybackError: "تعذر تشغيل الفيديو الترويجي.",
     servicesUnavailableTitle: "خدمات حساب البطاقة غير متصلة.",
     servicesUnavailableBody:
       "الرصيد والمدفوعات وسجل العمليات غير متاحة على هذا الموقع، لذلك لا نعرض بيانات حساب.",

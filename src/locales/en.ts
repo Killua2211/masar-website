@@ -103,6 +103,13 @@ export const en = {
     title: "One card. More possibilities.",
     cardLabel: "MASAR CARD",
     cardTagline: "Connected city travel.",
+    videoDescription: "MASAR campaign film, starts muted",
+    videoPlay: "Play campaign video",
+    videoPause: "Pause campaign video",
+    videoMute: "Mute campaign video",
+    videoUnmute: "Unmute campaign video",
+    videoSeek: "Seek campaign video",
+    videoPlaybackError: "Unable to play the campaign video.",
     servicesUnavailableTitle: "Card account services aren't connected.",
     servicesUnavailableBody:
       "Balances, payments, and transaction history aren't available on this site, so no account data is shown.",
