@@ -26,10 +26,7 @@ export default function About() {
   return (
     <>
       <section className="mx-auto w-full max-w-[1240px] px-5 pt-12 md:px-8 md:pt-14">
-        <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[.16em] text-muted">
-          <span className="h-px w-6 bg-gold" aria-hidden />
-          {t("aboutPage.eyebrow")}
-        </div>
+        <div className="eyebrow">{t("aboutPage.eyebrow")}</div>
         <div className="mt-5 grid gap-8 md:grid-cols-2 md:gap-14">
           <h1 className="text-balance font-serif text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.06] tracking-[-.03em] text-heading">
             {t("aboutPage.title")}
@@ -53,7 +50,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="mx-auto mt-12 w-full max-w-[1240px] px-5 md:px-8">
+      <section className="mx-auto mt-12 w-full max-w-[1240px] px-5 pb-16 md:px-8 md:pb-20">
         <h2 className="text-2xl font-semibold text-heading">{t("aboutPage.teamTitle")}</h2>
         <p className="mt-1.5 text-[13px] text-muted">{t("aboutPage.teamSub")}</p>
         <p className="mt-6 text-[12px] text-muted">{t("aboutPage.teamLabel")}</p>
