@@ -1,5 +1,5 @@
-import { ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, LoaderCircle, LocateFixed, X } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import MapPanel from "./MapPanel";
 import { saveTripForSession } from "../lib/trip";
@@ -12,9 +12,11 @@ type FieldProps = {
   value: string;
   onChange: (v: string) => void;
   tone: "start" | "end";
+  locked?: boolean;
+  action?: ReactNode;
 };
 
-function Field({ id, name, label, placeholder, value, onChange, tone }: FieldProps) {
+function Field({ id, name, label, placeholder, value, onChange, tone, locked, action }: FieldProps) {
   return (
     <div className="flex items-center gap-3 rounded-lg border border-line bg-surface px-4 py-4 transition-colors hover:border-gold/60 focus-within:border-gold focus-within:ring-2 focus-within:ring-gold/15">
       <span
@@ -32,15 +34,17 @@ function Field({ id, name, label, placeholder, value, onChange, tone }: FieldPro
         </label>
         <input
           id={id}
-          name={name}
+          name={locked ? undefined : name}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
+          readOnly={locked}
           required
           autoComplete="off"
           className="w-full bg-transparent text-sm text-heading outline-none placeholder:text-muted/70"
         />
       </div>
+      {action}
     </div>
   );
 }
@@ -49,14 +53,65 @@ export default function TripPlanner() {
   const { t } = useTranslation();
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [coords, setCoords] = useState<[number, number] | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [locError, setLocError] = useState<string | null>(null);
+
+  const coordString = coords ? `${coords[0].toFixed(6)},${coords[1].toFixed(6)}` : "";
+
+  const clearLocation = () => {
+    setCoords(null);
+    setFrom("");
+    setLocError(null);
+  };
+
+  const useMyLocation = () => {
+    if (!("geolocation" in navigator)) {
+      setLocError(t("planner.locationUnsupported"));
+      return;
+    }
+    setLocating(true);
+    setLocError(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setCoords([pos.coords.latitude, pos.coords.longitude]);
+        setFrom(t("planner.myLocation"));
+        setLocating(false);
+      },
+      (err) => {
+        setLocating(false);
+        setLocError(
+          err.code === err.PERMISSION_DENIED
+            ? t("planner.locationDenied")
+            : t("planner.locationUnavailable"),
+        );
+      },
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 },
+    );
+  };
+
+  const onFromChange = (v: string) => {
+    setFrom(v);
+    setLocError(null);
+  };
 
   const swap = () => {
+    if (coords) {
+      setTo(coordString);
+      setFrom("");
+      setCoords(null);
+      return;
+    }
     setFrom(to);
     setTo(from);
   };
 
   const rememberTrip = () => {
-    saveTripForSession({ origin: from.trim(), destination: to.trim() });
+    saveTripForSession({
+      origin: coords ? coordString : from.trim(),
+      destination: to.trim(),
+      originLabel: coords ? t("planner.myLocation") : undefined,
+    });
   };
 
   return (
@@ -87,9 +142,39 @@ export default function TripPlanner() {
                 label={t("planner.from")}
                 placeholder={t("planner.fromPh")}
                 value={from}
-                onChange={setFrom}
+                onChange={onFromChange}
                 tone="start"
+                locked={!!coords}
+                action={
+                  coords ? (
+                    <button
+                      type="button"
+                      onClick={clearLocation}
+                      aria-label={t("planner.clearLocation")}
+                      title={t("planner.clearLocation")}
+                      className="me-1 grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-surface2 hover:text-heading"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={useMyLocation}
+                      disabled={locating}
+                      aria-label={locating ? t("planner.locating") : t("planner.useMyLocation")}
+                      title={locating ? t("planner.locating") : t("planner.useMyLocation")}
+                      className="me-1 grid h-8 w-8 shrink-0 place-items-center rounded-full text-gold transition-colors hover:bg-surface2 disabled:opacity-70"
+                    >
+                      {locating ? (
+                        <LoaderCircle className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <LocateFixed className="h-4 w-4" />
+                      )}
+                    </button>
+                  )
+                }
               />
+              {coords ? <input type="hidden" name="origin" value={coordString} /> : null}
               <Field
                 id="to"
                 name="destination"
@@ -124,12 +209,18 @@ export default function TripPlanner() {
               {t("planner.submit")}
               <ArrowRight className="absolute end-5 h-4 w-4 rtl:rotate-180" />
             </button>
+            {locError ? (
+              <p role="alert" className="mt-3 text-[12px] leading-relaxed text-plum dark:text-gold">
+                {locError}
+              </p>
+            ) : null}
             <p className="mt-3 text-[11px] leading-relaxed text-muted">{t("planner.externalNote")}</p>
+            <p className="mt-2 text-[11px] leading-relaxed text-muted/80">{t("planner.locationNote")}</p>
           </form>
         </div>
 
         <div className="min-w-0 border-t border-line lg:border-t-0 lg:p-4">
-          <MapPanel />
+          <MapPanel start={coords ? { name: t("planner.myLocation"), pos: coords } : null} />
         </div>
       </div>
     </section>

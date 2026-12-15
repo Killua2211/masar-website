@@ -22,7 +22,7 @@ export default function Stations() {
               {t("stations.tripEyebrow")}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xl font-semibold text-heading">
-              <span>{trip.origin}</span>
+              <span>{trip.originLabel ?? trip.origin}</span>
               <span aria-hidden className="text-gold">
                 →
               </span>
