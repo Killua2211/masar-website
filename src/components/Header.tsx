@@ -93,8 +93,8 @@ export default function Header() {
           <NavLink
             to="/signup"
             className={({ isActive }) =>
-              `hidden items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-[13px] font-medium text-white transition-colors xl:inline-flex ${
-                isActive ? "bg-plum-hover" : "bg-plum hover:bg-plum-hover"
+              `hidden items-center gap-1 whitespace-nowrap rounded-md px-3.5 py-2 text-[13px] font-medium text-white shadow-sm transition-all xl:inline-flex ${
+                isActive ? "bg-plum-hover" : "btn-shine hover:-translate-y-0.5 hover:shadow-md"
               }`
             }
           >

@@ -31,7 +31,7 @@ export default function App() {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("main section, main h1, main h2"));
     els.forEach((el, i) => {
-      if (el.closest(".reveal") || el.classList.contains("reveal")) return;
+      if (el.closest(".reveal, .hero-stage") || el.classList.contains("reveal")) return;
       el.classList.add("reveal");
       el.style.setProperty("--reveal-delay", `${Math.min(i % 3, 2) * 60}ms`);
     });

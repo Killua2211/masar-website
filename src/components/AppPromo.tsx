@@ -17,7 +17,7 @@ export default function AppPromo() {
           <p className="mt-4 max-w-[27rem] text-[16px] leading-7 text-muted">{t("app.body")}</p>
         </div>
 
-        <div className="lift relative flex h-[320px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface2 p-8 text-center shadow-[0_16px_50px_rgba(44,35,41,0.08)] dark:shadow-[0_16px_50px_rgba(0,0,0,0.24)]">
+        <div className="lift card-edge relative flex h-[320px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface2 p-8 text-center shadow-[0_16px_50px_rgba(44,35,41,0.08)] dark:shadow-[0_16px_50px_rgba(0,0,0,0.24)]">
           <span className="pointer-events-none absolute -end-10 -top-12 h-44 w-44 rounded-full border border-gold/20" aria-hidden />
           <span className="pointer-events-none absolute -end-4 -top-6 h-32 w-32 rounded-full border border-gold/15" aria-hidden />
           <span className="relative grid h-16 w-16 place-items-center rounded-full border border-line bg-surface shadow-sm">
