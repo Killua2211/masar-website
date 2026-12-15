@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { InstagramIcon, instagramUrl } from "./InstagramLink";
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -65,6 +66,16 @@ export default function Footer() {
             <p className="mt-2 text-sm leading-6 text-muted">
               {t("footer.contactBody")}
             </p>
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("contactPage.instagram")}
+              title={t("contactPage.instagram")}
+              className="mt-4 grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-heading transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:text-gold hover:shadow-md focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <InstagramIcon className="h-[18px] w-[18px]" />
+            </a>
           </div>
         </div>
 
