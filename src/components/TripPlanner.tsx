@@ -128,7 +128,7 @@ export default function TripPlanner() {
           </form>
         </div>
 
-        <div className="min-w-0 p-3 lg:p-4">
+        <div className="min-w-0 border-t border-line lg:border-t-0 lg:p-4">
           <MapPanel />
         </div>
       </div>
