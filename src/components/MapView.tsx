@@ -47,7 +47,7 @@ export default function MapView({ start, destination, tab, onTab, showTabs = tru
     : `https://www.openstreetmap.org/#map=12/${CAIRO_CENTER[0]}/${CAIRO_CENTER[1]}`;
 
   return (
-    <div className="h-full overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_16px_50px_rgba(44,35,41,0.08)] dark:shadow-[0_16px_50px_rgba(0,0,0,0.24)]">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_16px_50px_rgba(44,35,41,0.08)] dark:shadow-[0_16px_50px_rgba(0,0,0,0.24)]">
       <div className="flex items-center justify-between gap-3 px-5 py-4">
         <span className="flex items-center gap-2 text-[12px] text-muted">
           <MapPin className="h-4 w-4 text-gold" />
@@ -72,7 +72,7 @@ export default function MapView({ start, destination, tab, onTab, showTabs = tru
         ) : null}
       </div>
 
-      <div className="h-[300px] w-full md:h-[340px]">
+      <div className="h-[280px] w-full md:h-[340px] lg:h-auto lg:min-h-[340px] lg:flex-1">
         <MapContainer center={pos ?? CAIRO_CENTER} zoom={pos ? 15 : 12} scrollWheelZoom={false} className="h-full w-full">
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

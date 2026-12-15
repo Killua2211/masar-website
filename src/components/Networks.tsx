@@ -80,7 +80,7 @@ export default function Networks() {
   );
 
   return (
-    <section className="site-container relative isolate mt-12 overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-surface via-surface2/55 to-surface p-4 shadow-[0_24px_60px_rgba(44,35,41,0.07)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.2)] md:p-7">
+    <section className="relative isolate mx-auto mt-12 w-[calc(100%-2.5rem)] max-w-[1176px] md:w-[calc(100%-4rem)] overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-surface via-surface2/55 to-surface p-4 shadow-[0_24px_60px_rgba(44,35,41,0.07)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.2)] md:p-7">
       <span
         className="pointer-events-none absolute -end-16 -top-24 h-56 w-56 rounded-full border border-gold/20"
         aria-hidden="true"

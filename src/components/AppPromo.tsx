@@ -5,7 +5,7 @@ export default function AppPromo() {
   const { t } = useTranslation();
   return (
     <section className="site-container border-b border-line py-16 md:py-20">
-      <div className="grid items-center gap-10 md:grid-cols-[1.25fr_1fr] md:gap-12">
+      <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-12">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[.16em] text-muted">
             {t("app.eyebrow")}

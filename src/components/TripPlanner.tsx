@@ -62,7 +62,7 @@ export default function TripPlanner() {
   return (
     <section id="plan" className="site-container scroll-mt-24">
       <div className="grid overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_20px_70px_rgba(44,35,41,0.08)] dark:shadow-[0_20px_70px_rgba(0,0,0,0.28)] lg:min-h-[551px] lg:grid-cols-[40%_60%]">
-        <div className="p-6 md:p-9">
+        <div className="min-w-0 p-5 sm:p-6 md:p-9">
           <div className="flex items-baseline justify-between gap-4 border-b border-line pb-5">
             <h2 className="text-lg font-semibold text-heading">{t("planner.title")}</h2>
             <span dir="ltr" className="shrink-0 text-[11px] tracking-[.12em] text-muted">
@@ -128,7 +128,7 @@ export default function TripPlanner() {
           </form>
         </div>
 
-        <div>
+        <div className="min-w-0 p-3 lg:p-4">
           <MapPanel />
         </div>
       </div>

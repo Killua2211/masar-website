@@ -4,7 +4,7 @@ export default function PageHero({ eyebrow, title, intro, line }: Props) {
   const showLine = line ?? true;
 
   return (
-    <section className="mx-auto w-full max-w-[1240px] px-5 pt-12 md:px-8 md:pt-14">
+    <section className="site-container pt-12 md:pt-14">
       <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[.16em] text-muted">
         {showLine ? <span className="h-px w-8 bg-gold" aria-hidden /> : null}
         {eyebrow}

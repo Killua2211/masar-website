@@ -29,7 +29,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 shadow-sm backdrop-blur">
-      <div className="site-container flex h-[78px] items-center gap-3">
+      <div className="site-container flex h-[68px] items-center gap-3 md:h-[78px]">
         <Link
           to="/"
           className="group flex items-center gap-3.5 text-heading transition-transform duration-300 hover:-translate-y-0.5"
@@ -58,7 +58,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="ms-auto flex items-center gap-3">
+        <div className="ms-auto flex items-center gap-1.5 sm:gap-3 xl:ms-0">
           <ThemeToggle />
           <button
             type="button"
@@ -108,7 +108,7 @@ export default function Header() {
       </div>
 
       {open ? (
-        <div className="border-t border-line bg-bg lg:hidden">
+        <div className="border-t border-line bg-bg xl:hidden">
           <nav className="site-container flex flex-col py-3">
             {links.map((l) => (
               <NavLink
