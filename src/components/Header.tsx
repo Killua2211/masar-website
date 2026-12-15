@@ -21,7 +21,7 @@ export default function Header() {
   };
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `relative rounded-lg px-3 py-2 text-[13px] transition-all duration-200 ${
+    `relative whitespace-nowrap rounded-lg px-3 py-2 text-[13px] transition-all duration-200 ${
       isActive
         ? "bg-surface2 text-heading shadow-sm after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold"
         : "text-muted hover:bg-surface2 hover:text-heading"
@@ -50,7 +50,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="ms-32 hidden items-center gap-1 lg:flex">
+        <nav className="ms-auto hidden items-center gap-1 xl:flex">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === "/"} className={navClass}>
               {t(l.key)}
@@ -74,7 +74,7 @@ export default function Header() {
           <NavLink
             to="/signin"
             className={({ isActive }) =>
-              `hidden rounded-md border border-line px-3 py-2 text-[13px] transition-colors lg:inline ${
+              `hidden whitespace-nowrap rounded-md border border-line px-3 py-2 text-[13px] transition-colors xl:inline ${
                 isActive
                   ? "bg-surface2 text-heading"
                   : "bg-surface text-muted hover:border-gold hover:text-heading"
@@ -86,7 +86,7 @@ export default function Header() {
           <NavLink
             to="/signup"
             className={({ isActive }) =>
-              `hidden items-center gap-1 rounded-md px-3 py-2 text-[13px] font-medium text-white transition-colors lg:inline-flex ${
+              `hidden items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-[13px] font-medium text-white transition-colors xl:inline-flex ${
                 isActive ? "bg-plum-hover" : "bg-plum hover:bg-plum-hover"
               }`
             }
@@ -100,7 +100,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={t("nav.menu")}
             aria-expanded={open}
-            className="grid h-9 w-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface2 hover:text-heading lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface2 hover:text-heading xl:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

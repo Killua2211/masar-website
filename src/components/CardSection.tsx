@@ -41,8 +41,8 @@ export default function CardSection() {
 
   return (
     <section className="site-container py-16 md:py-20">
-      <div className="grid min-h-[540px] items-center gap-10 md:grid-cols-[1.13fr_.87fr] md:gap-10">
-        <div className="md:-translate-y-0.5">
+      <div className="grid min-w-0 items-center gap-10 lg:min-h-[540px] lg:grid-cols-[minmax(0,1.13fr)_minmax(0,0.87fr)] lg:gap-10">
+        <div className="min-w-0 lg:-translate-y-0.5">
           <p className="text-[11px] font-medium uppercase tracking-[.16em] text-muted">
             {t("card.eyebrow")}
           </p>
@@ -61,7 +61,7 @@ export default function CardSection() {
           </Link>
         </div>
 
-        <div className="relative flex justify-center px-6 py-8">
+        <div className="relative flex min-w-0 justify-center px-4 py-8 sm:px-6">
           <span
             className="pointer-events-none absolute inset-x-8 top-1/2 h-3/4 -translate-y-1/2 rounded-full bg-gold/15 blur-3xl"
             aria-hidden="true"

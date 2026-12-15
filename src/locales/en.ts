@@ -48,11 +48,41 @@ export const en = {
   network: {
     title: "Different ways. One network.",
     link: "Find stations & lines",
+    eyebrow: "Cairo's connected fleet",
+    systemLabel: "Network",
+    vehicleLabel: "Vehicle",
+    corridorLabel: "Corridor",
+    viewerLabel: "Interactive 3D transport fleet viewer",
+    autoOrbitOn: "Auto-Orbit On",
+    autoOrbitOff: "Auto-Orbit Off",
+    dragHint: "Drag to rotate",
+    bookTickets: "Book ENR tickets",
     metro: "Metro",
     monorail: "Monorail",
     lrt: "Light Rail Transit",
     brt: "Bus Rapid Transit",
     enr: "Egyptian National Railways",
+    metroSystem: "Cairo Metro · Lines 1, 2 & 3",
+    monorailSystem: "Alstom Innovia 300 · East and West Nile",
+    lrtSystem: "CRRC Sifang electric trains · New Capital",
+    brtSystem: "Electric BRT coaches · Greater Cairo Ring Road",
+    enrSystem: "GE ES30ACi locomotive · Egyptian National Railways",
+    metroCorridor: "Lines 1–3 · Cairo and Giza",
+    monorailCorridor: "East Nile and West Nile",
+    lrtCorridor: "Adly Mansour ↔ New Administrative Capital",
+    brtCorridor: "Greater Cairo Ring Road",
+    enrCorridor: "Intercity and regional services",
+    metroDescription:
+      "Cairo's high-capacity metro network, built for fast journeys across the city.",
+    monorailDescription:
+      "Driverless elevated trains linking the New Capital and 6th of October City.",
+    lrtDescription:
+      "Electric light rail connecting Adly Mansour with the New Administrative Capital.",
+    brtDescription:
+      "Dedicated rapid-transit lanes connecting major Ring Road interchanges.",
+    enrDescription:
+      "Egypt's national railway network, connecting Cairo with cities across the country.",
+    previewUnavailable: "3D preview unavailable",
   },
   app: {
     eyebrow: "Next stop: your pocket",
