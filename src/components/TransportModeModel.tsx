@@ -677,6 +677,7 @@ export default function TransportModeModel({
     let animationFrame = 0;
     let lastFrameTime = performance.now();
     let resizeObserver: ResizeObserver | undefined;
+    let themeObserver: MutationObserver | undefined;
     let cleanupCanvasListeners: (() => void) | undefined;
     let renderer: import("three").WebGLRenderer | undefined;
     let scene: import("three").Scene | undefined;
@@ -722,9 +723,28 @@ export default function TransportModeModel({
         accentLight.position.set(0, 0.5, 4);
         scene.add(accentLight);
 
-        const grid = new three.GridHelper(18, 22, "#3d2838", "#241822");
-        grid.position.y = -0.15;
+        const isDarkTheme = () => document.documentElement.classList.contains("dark");
+        const buildGrid = () => {
+          const next = isDarkTheme()
+            ? new three.GridHelper(18, 22, "#3d2838", "#241822")
+            : new three.GridHelper(18, 22, "#cdbda4", "#e4d8c5");
+          next.position.y = -0.15;
+          return next;
+        };
+        let grid = buildGrid();
         scene.add(grid);
+        const activeScene = scene;
+        themeObserver = new MutationObserver(() => {
+          activeScene.remove(grid);
+          grid.geometry.dispose();
+          (grid.material as Material).dispose();
+          grid = buildGrid();
+          activeScene.add(grid);
+        });
+        themeObserver.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["class"],
+        });
 
         const ringGeometry = new three.RingGeometry(5.1, 5.24, 72);
         ringGeometry.rotateX(-Math.PI / 2);
@@ -844,6 +864,7 @@ export default function TransportModeModel({
       disposed = true;
       window.cancelAnimationFrame(animationFrame);
       resizeObserver?.disconnect();
+      themeObserver?.disconnect();
       cleanupCanvasListeners?.();
       const handles = fleetSceneRef.current;
       if (handles?.currentVehicle && threeRef.current) {

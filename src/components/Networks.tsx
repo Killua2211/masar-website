@@ -171,15 +171,15 @@ export default function Networks() {
 
         <div
           id="fleet-model"
-          className="relative order-1 h-[380px] overflow-hidden rounded-[1.4rem] border border-[#604b57] bg-[radial-gradient(ellipse_at_55%_30%,#30232e_0%,#1d151f_65%,#171019_100%)] shadow-[inset_0_1px_18px_rgba(0,0,0,0.42),0_18px_40px_rgba(24,16,24,0.2)] sm:h-[460px] md:h-[540px] lg:order-2 lg:h-[420px]"
+          className="relative order-1 h-[380px] overflow-hidden rounded-[1.4rem] border border-line bg-[radial-gradient(ellipse_at_55%_30%,var(--surface)_0%,var(--surface-2)_70%,var(--bg)_100%)] shadow-[0_18px_40px_rgba(44,35,41,0.1)] dark:border-[#604b57] dark:bg-[radial-gradient(ellipse_at_55%_30%,#30232e_0%,#1d151f_65%,#171019_100%)] dark:shadow-[inset_0_1px_18px_rgba(0,0,0,0.42),0_18px_40px_rgba(24,16,24,0.2)] sm:h-[460px] md:h-[540px] lg:order-2 lg:h-[420px]"
           aria-label={t("network.viewerLabel")}
         >
           <TransportModeModel mode={selectedMode} autoRotate={autoRotate} />
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-black/45 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-transparent to-transparent dark:from-black/45" />
 
           <div className="absolute inset-x-3 top-3 z-20 flex items-start justify-between gap-2 md:inset-x-4 md:top-4">
             <div
-              className="flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-full border border-white/10 bg-[#120d14]/80 p-1 shadow-lg backdrop-blur-md"
+              className="flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-full border border-line bg-surface/85 p-1 shadow-lg dark:border-white/10 dark:bg-[#120d14]/80 backdrop-blur-md"
               role="group"
               aria-label={t("network.title")}
             >
@@ -193,8 +193,8 @@ export default function Networks() {
                   onClick={() => setSelectedMode(mode)}
                   className={`shrink-0 rounded-full px-2.5 py-1.5 text-[9px] font-bold tracking-[0.04em] transition-colors md:px-3 md:text-[10px] ${
                     selectedMode === mode
-                      ? "bg-[#f5efe5] text-[#291c26] shadow-sm"
-                      : "text-white/70 hover:bg-white/10 hover:text-white"
+                      ? "bg-plum text-white shadow-sm dark:bg-[#f5efe5] dark:text-[#291c26]"
+                      : "text-muted hover:bg-surface2 hover:text-heading dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white"
                   }`}
                 >
                   <img
@@ -212,9 +212,9 @@ export default function Networks() {
               aria-label={t(autoRotate ? "network.autoOrbitOn" : "network.autoOrbitOff")}
               aria-pressed={autoRotate}
               onClick={() => setAutoRotate((current) => !current)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-[#120d14]/80 px-2.5 py-2 text-[9px] font-semibold text-white/85 shadow-lg backdrop-blur-md transition hover:bg-white/10 md:px-3 md:text-[10px]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface/85 px-2.5 py-2 text-[9px] font-semibold text-heading shadow-lg backdrop-blur-md transition hover:bg-surface2 dark:border-white/10 dark:bg-[#120d14]/80 dark:text-white/85 dark:hover:bg-white/10 md:px-3 md:text-[10px]"
             >
-              <RotateCw className={`h-3 w-3 ${autoRotate ? "text-gold" : "text-white/55"}`} />
+              <RotateCw className={`h-3 w-3 ${autoRotate ? "text-gold" : "text-muted dark:text-white/55"}`} />
               <span className="hidden sm:inline">
                 {t(autoRotate ? "network.autoOrbitOn" : "network.autoOrbitOff")}
               </span>
@@ -222,7 +222,7 @@ export default function Networks() {
           </div>
 
           <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 flex items-end justify-between gap-2 md:inset-x-4 md:bottom-4">
-            <div className="max-w-[72%] rounded-2xl border border-white/10 bg-[#120d14]/85 px-3 py-2 shadow-lg backdrop-blur-md">
+            <div className="max-w-[72%] rounded-2xl border border-line bg-surface/90 px-3 py-2 dark:border-white/10 dark:bg-[#120d14]/85 shadow-lg backdrop-blur-md">
               <p className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-gold">
                 <span
                   className="h-1.5 w-1.5 shrink-0 rounded-full"
@@ -231,11 +231,11 @@ export default function Networks() {
                 />
                 {t(copy.system)}
               </p>
-              <p className="mt-0.5 text-[12px] font-semibold text-white md:text-sm">
+              <p className="mt-0.5 text-[12px] font-semibold text-heading md:text-sm dark:text-white">
                 {t(copy.label)}
               </p>
             </div>
-            <span className="rounded-full border border-white/10 bg-[#120d14]/75 px-2.5 py-1.5 text-[9px] text-white/70 backdrop-blur-md md:text-[10px]">
+            <span className="rounded-full border border-line bg-surface/85 px-2.5 py-1.5 text-[9px] text-muted dark:border-white/10 dark:bg-[#120d14]/75 dark:text-white/70 backdrop-blur-md md:text-[10px]">
               {t("network.dragHint")}
             </span>
           </div>
