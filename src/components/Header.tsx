@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -14,6 +14,13 @@ const links = [
 export default function Header() {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   const lang = i18n.language === "ar" ? "ar" : "en";
 
   const toggleLang = () => {
@@ -28,7 +35,7 @@ export default function Header() {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/90 shadow-sm backdrop-blur">
+    <header className={`sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-xl transition-all duration-300 ${scrolled ? "is-scrolled" : ""}`}>
       <div className="site-container flex h-[68px] items-center gap-3 md:h-[78px]">
         <Link
           to="/"

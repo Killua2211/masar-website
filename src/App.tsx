@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Header from "./components/Header";
@@ -27,6 +27,27 @@ export default function App() {
 
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname, hash]);
+
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>("main section, main h1, main h2"));
+    els.forEach((el, i) => {
+      if (el.closest(".reveal") || el.classList.contains("reveal")) return;
+      el.classList.add("reveal");
+      el.style.setProperty("--reveal-delay", `${Math.min(i % 3, 2) * 60}ms`);
+    });
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    );
+    document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
 
   return (
     <div className="site-shell flex min-h-screen flex-col">

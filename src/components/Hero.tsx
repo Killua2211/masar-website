@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="mt-8 grid gap-10 md:-translate-y-1 md:mt-9 md:grid-cols-[minmax(0,1.36fr)_minmax(0,.64fr)] md:items-end md:gap-14">
         <h1 className="text-balance font-serif text-[clamp(2.4rem,6vw,4.5rem)] leading-[1.09] tracking-[-0.035em] text-heading md:-translate-y-2">
           <span className="block text-ink">{t("hero.l1")}</span>
-          <span className="block text-plum dark:text-heading">{t("hero.l2")}</span>
+          <span className="text-gradient block">{t("hero.l2")}</span>
           <span className="block text-ink">{t("hero.l3")}</span>
         </h1>
 
