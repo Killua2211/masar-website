@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Manrope", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", "IBM Plex Sans Arabic", Georgia, serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-plum: var(--plum);
+  --color-plum-hover: var(--plum-hover);
+}
+
+:root {
+  --bg: #faf2e3;
+  --surface: #fffdf8;
+  --surface-2: #f4eadc;
+  --ink: #2c2329;
+  --heading: #2c2329;
+  --muted: #6d5939;
+  --line: #d8cbb9;
+  --gold: #ab864b;
+  --plum: #4d1c30;
+  --plum-hover: #682c44;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #1b1c20;
+  --surface: #222328;
+  --surface-2: #2a2c32;
+  --ink: #f4efe6;
+  --heading: #f4efe6;
+  --muted: #bdb8ae;
+  --line: #3b3d43;
+  --gold: #c6a268;
+  --plum: #752c48;
+  --plum-hover: #8b3555;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.site-container {
+  width: 100%;
+  max-width: 1150px;
+  margin-inline: auto;
+  padding-inline: clamp(0px, calc(595px - 50vw), 20px);
+}
+
+.site-shell {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 38rem 28rem at 8% 0%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 74%),
+    radial-gradient(ellipse 34rem 28rem at 94% 18%, color-mix(in srgb, var(--plum) 6%, transparent), transparent 76%);
+  background-repeat: no-repeat;
+}
+
+html[dir="rtl"] body {
+  font-family: "IBM Plex Sans Arabic", "Manrope", sans-serif;
+}
+
+html[dir="rtl"] .font-serif {
+  letter-spacing: normal;
+}
+
+.leaflet-container {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  background: #e8e2d5;
+  font-family: var(--font-sans);
+}
+
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(171 134 75 / 22%);
+  color: var(--heading);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
