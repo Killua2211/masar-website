@@ -92,6 +92,9 @@ def apply_times(lines, line_stations):
             target[4] = method
 
 
+OVERRIDES = {r["osm_id"]: r["name_en"] for r in csv.DictReader(open(os.path.join(DATA, "name_overrides.csv"), encoding="utf-8"))}
+
+
 def main():
     stations, station_id, line_stations, lines, todo = [], {}, [], [], []
 
@@ -109,6 +112,7 @@ def main():
                     sid = len(station_id) + 1
                     station_id[node["id"]] = sid
                     en, ar = names(node["tags"])
+                    en = OVERRIDES.get(str(node["id"]), en)  # names chosen by the team, see data/name_overrides.csv
                     stations.append([sid, en, ar, node["lat"], node["lon"], node["id"], "osm"])
                     where = f"https://www.openstreetmap.org/node/{node['id']}"
                     if not en:

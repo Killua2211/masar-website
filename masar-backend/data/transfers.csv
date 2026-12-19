@@ -9,3 +9,5 @@ from_station,to_station,walk_min,source
 89,41,,osm (derived: same name)
 47,74,,osm (derived: same name)
 74,47,,osm (derived: same name)
+68,90,,"added on team request: Stadium (Metro Line 3) and Cairo Stadium (monorail), 156 m apart, different names"
+90,68,,"added on team request: Stadium (Metro Line 3) and Cairo Stadium (monorail), 156 m apart, different names"
