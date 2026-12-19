@@ -12,6 +12,7 @@ Both are kept in memory, so warm requests on the same instance reuse them.
 import os
 import re
 import threading
+import time
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -46,6 +47,8 @@ def load_network(pool):
 _lock = threading.Lock()
 _pool = None
 _network = None
+_network_at = 0.0
+NETWORK_MAX_AGE_S = 600  # rebuild after 10 minutes so data fixes (names, status) show up without a redeploy
 
 
 def get_pool():
@@ -66,13 +69,14 @@ def get_pool():
 
 def get_network():
     """Build the route graph on the first /route request, then reuse it."""
-    global _network
+    global _network, _network_at
     with _lock:
-        cached = _network
+        cached = _network if time.monotonic() - _network_at < NETWORK_MAX_AGE_S else None
     if cached is None:
         built = load_network(get_pool())
         with _lock:
-            _network = cached = built
+            _network, _network_at = built, time.monotonic()
+        cached = built
     return cached
 
 
