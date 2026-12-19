@@ -12,7 +12,7 @@ from pathlib import Path
 
 import psycopg
 
-OK = {"open", "under_construction", "planned"}
+OK = {"open", "under_construction", "planned", "unverified"}
 TABLES = {"line": "lines", "station": "stations"}
 
 

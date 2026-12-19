@@ -88,8 +88,8 @@ def main():
                 " %(mode)s, %(headway_min)s, %(first_train)s, %(last_train)s, %(line_group)s,"
                 " %(status)s, %(status_source)s)", lines)
             cur.executemany(
-                "INSERT INTO stations (id, name_en, name_ar, lat, lon, status, status_source)"
-                " VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(lat)s, %(lon)s, %(status)s, %(status_source)s)",
+                "INSERT INTO stations (id, name_en, name_ar, lat, lon, alias_en, status, status_source)"
+                " VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(lat)s, %(lon)s, NULLIF(%(alias_en)s, ''), %(status)s, %(status_source)s)",
                 stations)
             cur.executemany(
                 "INSERT INTO line_stations (line_id, station_id, seq, min_from_prev, time_method)"

@@ -45,7 +45,12 @@ class Network:
 def build_network(lines, stations, line_stations, transfers):
     """Build the graph from plain dict rows (the same shape as the DB tables)."""
     net = Network()
-    net.stations = {s["id"]: s for s in stations}
+    # Only open lines and open stations are used. A row without a "status" key counts as open
+    # (handy for tests); a NULL, unverified, planned or under_construction status does not.
+    is_open = lambda row: "status" not in row or row["status"] == "open"
+    lines = [l for l in lines if is_open(l)]
+    open_stations = {s["id"] for s in stations if is_open(s)}
+    net.stations = {s["id"]: s for s in stations if s["id"] in open_stations}
     net.lines = {l["id"]: l for l in lines}
     group = {l["id"]: l.get("line_group") or f"line-{l['id']}" for l in lines}
 
@@ -61,15 +66,21 @@ def build_network(lines, stations, line_stations, transfers):
     # Rides along each line.
     by_line = {}
     for ls in line_stations:
-        by_line.setdefault(ls["line_id"], []).append(ls)
+        if ls["line_id"] in net.lines:
+            by_line.setdefault(ls["line_id"], []).append(ls)
     lines_at = {}  # station id -> line ids
     for line_id, stops in by_line.items():
         stops.sort(key=lambda r: r["seq"])
         for stop in stops:
+            if stop["station_id"] not in open_stations:
+                continue
             lines_at.setdefault(stop["station_id"], []).append(line_id)
             net.timed.add_node((stop["station_id"], line_id))
             net.untimed.add_node((stop["station_id"], line_id))
         for prev, cur in zip(stops, stops[1:]):
+            # The chain breaks at a station that is not open: never join the stations on either side of it.
+            if prev["station_id"] not in open_stations or cur["station_id"] not in open_stations:
+                continue
             a, b = (prev["station_id"], line_id), (cur["station_id"], line_id)
             minutes = cur["min_from_prev"]  # travel time prev -> cur, same both ways
             method = cur.get("time_method")  # estimate, timetable or measured

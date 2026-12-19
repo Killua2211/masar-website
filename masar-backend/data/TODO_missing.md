@@ -21,3 +21,6 @@ Values no source gave. Nothing here was guessed.
 - LRT operating status not confirmed (only Adly Mansour, Badr, Arts and Culture City and New Obour / Knowledge City are reported open, https://www.elbalad.news/7127581): El-Obour (check whether this is the "New Obour" station), Future, El-Shorouk, New Heliopolis, Industrial Park, Capital Airport, Hadayek al-Assema, El-Robaiky. Do not mark these open until confirmed. The LRT is also not loaded in the database yet.
 - LRT travel times: no published end-to-end time. Needs one timed end-to-end ride before any min_from_prev can be filled.
 - BRT: nothing loaded and no status rows. Phase 1 must first be confirmed against the State Information Service and Cairo360 articles, then the confirmed stop list can be loaded.
+- East Nile monorail times are estimates (scaled to 70 min end to end). Time the monorail end to end once (Cairo Stadium to Justice City) to replace the estimate.
+- Arts & Culture City: time the walk between the monorail station and the LRT station (OSM places them about 630 m apart). transfers.walk_min is empty for this pair.
+- LRT: verify the eight unverified stations (El-Obour, Future, El-Shorouk, New Heliopolis, Industrial Park, Capital Airport, Hadayek al-Assema, El-Robaiky) from an official map or operator page, then change their status.

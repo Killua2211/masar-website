@@ -32,17 +32,12 @@ ALLOWED_ORIGINS = DEFAULT_ORIGINS + extra
 def load_network(pool):
     """Read the tables once and build the routing graph."""
     with pool.connection() as conn:
-        # Only open lines and open stations are used for routing.
-        lines = conn.execute("SELECT * FROM lines WHERE status = 'open'").fetchall()
-        stations = conn.execute("SELECT * FROM stations WHERE status = 'open'").fetchall()
-        line_stations = conn.execute(
-            """SELECT ls.* FROM line_stations ls
-               JOIN lines l ON l.id = ls.line_id AND l.status = 'open'
-               JOIN stations s ON s.id = ls.station_id AND s.status = 'open'""").fetchall()
-        transfers = conn.execute(
-            """SELECT t.* FROM transfers t
-               JOIN stations a ON a.id = t.from_station AND a.status = 'open'
-               JOIN stations b ON b.id = t.to_station AND b.status = 'open'""").fetchall()
+        # Load everything. routing.build_network keeps only open lines and stations, and breaks
+        # a line's chain at any station that is not open.
+        lines = conn.execute("SELECT * FROM lines").fetchall()
+        stations = conn.execute("SELECT * FROM stations").fetchall()
+        line_stations = conn.execute("SELECT * FROM line_stations").fetchall()
+        transfers = conn.execute("SELECT * FROM transfers").fetchall()
     return routing.build_network(lines, stations, line_stations, transfers)
 
 

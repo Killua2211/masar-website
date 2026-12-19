@@ -18,8 +18,8 @@ CREATE TABLE lines (
     first_train TIME,
     last_train  TIME,
     line_group  TEXT,  -- optional: lines that share a name (e.g. two branches of Line 3)
-    -- status: open / under_construction / planned. Empty (NULL) = not checked yet. Routing uses only 'open'.
-    status        TEXT CHECK (status IN ('open', 'under_construction', 'planned')),
+    -- status: open / under_construction / planned. Empty (NULL) = not checked yet. Routing uses only 'open'. unverified = listed in OSM but operating status not confirmed.
+    status        TEXT CHECK (status IN ('open', 'under_construction', 'planned', 'unverified')),
     status_source TEXT
 );
 
@@ -30,8 +30,9 @@ CREATE TABLE stations (
     name_ar TEXT,  -- may be empty (NULL) when the source has no Arabic name
     lat     DOUBLE PRECISION NOT NULL,
     lon     DOUBLE PRECISION NOT NULL,
-    -- status: open / under_construction / planned. Empty (NULL) = not checked yet. Routing uses only 'open'.
-    status        TEXT CHECK (status IN ('open', 'under_construction', 'planned')),
+    alias_en TEXT,  -- other English name, e.g. 'Knowledge City' for New Obour (Al-Maarefa)
+    -- status: open / under_construction / planned. Empty (NULL) = not checked yet. Routing uses only 'open'. unverified = listed in OSM but operating status not confirmed.
+    status        TEXT CHECK (status IN ('open', 'under_construction', 'planned', 'unverified')),
     status_source TEXT
 );
 

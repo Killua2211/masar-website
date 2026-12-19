@@ -139,3 +139,32 @@ def test_one_estimate_on_a_transfer_route_triggers_the_warning():
     route = routing.find_routes(net, 1, 4)[0]
     assert routing.ESTIMATE_WARNING in route["warnings"]
     assert [leg["time_method"] for leg in route["legs"]] == ["measured", "estimate"]
+
+
+def with_status(row, status):
+    return {**row, "status": status}
+
+
+def test_station_that_is_not_open_breaks_the_chain():
+    # S1 -2- S2 -2- S3 -2- S4, but S2 is unverified: S1 and S3 must NOT be joined.
+    stations = [with_status(station(i), "unverified" if i == 2 else "open") for i in (1, 2, 3, 4)]
+    net = routing.build_network(
+        [with_status(line(1), "open")], stations,
+        [stop(1, 1, 1, None), stop(1, 2, 2, 2), stop(1, 3, 3, 2), stop(1, 4, 4, 2)], [])
+    with pytest.raises(routing.NoRoute):
+        routing.find_routes(net, 1, 3)
+    with pytest.raises(routing.NoRoute):
+        routing.find_routes(net, 1, 4)
+    [route] = routing.find_routes(net, 3, 4)  # the open side of the break still works
+    assert route["eta_min"] == 2
+    with pytest.raises(routing.UnknownStation):
+        routing.find_routes(net, 1, 2)  # the unverified station itself is not routable
+
+
+def test_planned_station_and_not_open_line_are_ignored():
+    stations = [with_status(station(i), "planned" if i == 2 else "open") for i in (1, 2, 3)]
+    net = routing.build_network(
+        [with_status(line(1), "open"), with_status(line(2), "planned")], stations,
+        [stop(1, 1, 1, None), stop(1, 2, 2, 2), stop(1, 3, 3, 2), stop(2, 1, 1, None), stop(2, 3, 2, 1)], [])
+    with pytest.raises(routing.NoRoute):
+        routing.find_routes(net, 1, 3)  # line 2 would connect them, but it is not open

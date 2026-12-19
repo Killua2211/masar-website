@@ -115,3 +115,18 @@ station,108,open,https://english.ahram.org.eg/News/571668.aspx
 station,109,open,https://english.ahram.org.eg/News/571668.aspx
 station,110,open,https://english.ahram.org.eg/News/571668.aspx
 station,111,open,https://english.ahram.org.eg/News/571668.aspx
+line,6,open,https://www.elbalad.news/7127581
+line,7,open,https://www.elbalad.news/7127581
+line,8,planned,https://en.wikipedia.org/wiki/Cairo_Monorail (no estimated operation date)
+station,112,open,https://www.elbalad.news/7127581
+station,113,unverified,Operating status not confirmed (see data/TODO_missing.md)
+station,114,unverified,Operating status not confirmed (see data/TODO_missing.md)
+station,115,unverified,Operating status not confirmed (see data/TODO_missing.md)
+station,116,open,https://www.elbalad.news/7127581
+station,117,unverified,Operating status not confirmed (see data/TODO_missing.md)
+station,118,unverified,Operating status not confirmed (see data/TODO_missing.md)
+station,119,unverified,Operating status not confirmed (see data/TODO_missing.md)
+station,120,unverified,Operating status not confirmed (see data/TODO_missing.md)
+station,121,open,https://www.elbalad.news/7127581
+station,122,unverified,Operating status not confirmed (see data/TODO_missing.md)
+station,123,open,https://www.elbalad.news/7127581
