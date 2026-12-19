@@ -23,7 +23,7 @@ export type RouteOption = {
 
 export type PlanResult =
   | { ok: true; routes: RouteOption[] }
-  | { ok: false; kind: "same" | "notfound" | "untimed" | "network"; segments?: { from: string; to: string }[] };
+  | { ok: false; kind: "same" | "notfound" | "unverified" | "untimed" | "network"; segments?: { from: string; to: string }[] };
 
 export const apiConfigured = API_URL !== "";
 
@@ -43,7 +43,10 @@ export async function planRoute(fromId: number, toId: number, signal: AbortSigna
   }
   if (res.ok) return { ok: true, routes: (await res.json()).routes };
   if (res.status === 400) return { ok: false, kind: "same" };
-  if (res.status === 404) return { ok: false, kind: "notfound" };
+  if (res.status === 404) {
+    const body = await res.json().catch(() => null);
+    return { ok: false, kind: body?.detail?.kind === "unverified" ? "unverified" : "notfound" };
+  }
   if (res.status === 422) {
     const body = await res.json().catch(() => null);
     return { ok: false, kind: "untimed", segments: body?.detail?.missing_segments };

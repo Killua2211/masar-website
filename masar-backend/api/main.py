@@ -138,6 +138,8 @@ def route(from_id: int, to_id: int):
         routes = routing.find_routes(get_network(), from_id, to_id, limit=3)
     except routing.UnknownStation as e:
         raise HTTPException(404, str(e))
+    except routing.NotVerified as e:
+        raise HTTPException(404, {"kind": "unverified", "message": e.message, "stations": e.stations})
     except routing.NoRoute as e:
         raise HTTPException(404, str(e))
     except routing.MissingTimes as e:

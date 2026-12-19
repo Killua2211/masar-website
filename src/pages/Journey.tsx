@@ -137,6 +137,7 @@ function Problem({ result }: { result: Extract<PlanResult, { ok: false }> }) {
   const message = {
     same: t("journey.errSame"),
     notfound: t("journey.errNotFound"),
+    unverified: t("journey.errUnverified"),
     untimed: t("journey.errUntimed"),
     network: t("journey.errNetwork"),
   }[result.kind];
@@ -158,6 +159,7 @@ function Problem({ result }: { result: Extract<PlanResult, { ok: false }> }) {
 
 // The API sends warnings in English. Show known ones in plain words, in the current language.
 function plainWarning(text: string, t: (key: string) => string) {
+  if (text.startsWith("Walking times between stations are estimates")) return t("journey.warnWalkEstimate");
   if (text.startsWith("Walking time missing")) return t("journey.warnWalk");
   if (text.startsWith("Headway missing")) return t("journey.warnWait");
   if (text.startsWith("Travel times on this route are estimates")) return t("journey.warnEstimate");

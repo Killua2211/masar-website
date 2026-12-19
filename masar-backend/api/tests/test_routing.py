@@ -151,9 +151,11 @@ def test_station_that_is_not_open_breaks_the_chain():
     net = routing.build_network(
         [with_status(line(1), "open")], stations,
         [stop(1, 1, 1, None), stop(1, 2, 2, 2), stop(1, 3, 3, 2), stop(1, 4, 4, 2)], [])
-    with pytest.raises(routing.NoRoute):
+    with pytest.raises(routing.NotVerified) as err:
         routing.find_routes(net, 1, 3)
-    with pytest.raises(routing.NoRoute):
+    assert err.value.stations == ["S2"]
+    assert "aren't verified yet" in err.value.message
+    with pytest.raises(routing.NotVerified):
         routing.find_routes(net, 1, 4)
     [route] = routing.find_routes(net, 3, 4)  # the open side of the break still works
     assert route["eta_min"] == 2
@@ -166,5 +168,37 @@ def test_planned_station_and_not_open_line_are_ignored():
     net = routing.build_network(
         [with_status(line(1), "open"), with_status(line(2), "planned")], stations,
         [stop(1, 1, 1, None), stop(1, 2, 2, 2), stop(1, 3, 3, 2), stop(2, 1, 1, None), stop(2, 3, 2, 1)], [])
+    with pytest.raises(routing.NotVerified):  # S2 is planned, and line 2 (which would skip it) is not open
+        routing.find_routes(net, 1, 3)
+
+
+def test_stations_that_are_truly_not_linked_still_say_no_connection():
+    net = routing.build_network(
+        [with_status(line(1), "open"), with_status(line(2), "open")],
+        [with_status(station(i), "open") for i in (1, 2, 3, 4)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 2), stop(2, 3, 1, None), stop(2, 4, 2, 2)], [])
     with pytest.raises(routing.NoRoute):
-        routing.find_routes(net, 1, 3)  # line 2 would connect them, but it is not open
+        routing.find_routes(net, 1, 4)
+
+
+def test_routes_that_only_differ_in_the_line_used_on_a_shared_stretch_are_one_route():
+    # S1 (line 1) -> transfer -> S2, which is on lines 2 and 3 (same group, they share S2 -> S3).
+    net = routing.build_network(
+        [line(1), line(2, group="G"), line(3, group="G")],
+        [station(i) for i in (1, 2, 3)],
+        [stop(1, 1, 1, None),
+         stop(2, 2, 1, None), stop(2, 3, 2, 2),
+         stop(3, 2, 1, None), stop(3, 3, 2, 2)],
+        [{"from_station": 1, "to_station": 2, "walk_min": 1}])
+    routes = routing.find_routes(net, 1, 3)
+    assert len(routes) == 1  # via line 2 or line 3 is the same journey
+
+
+def test_estimated_walk_time_adds_a_warning_and_counts():
+    net = routing.build_network(
+        [line(1), line(2)], [station(1), station(2), station(3)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 2), stop(2, 2, 1, None), stop(2, 3, 2, 2)],
+        [{"from_station": 2, "to_station": 2, "walk_min": 3.5, "time_method": "estimate"}])
+    [route] = routing.find_routes(net, 1, 3)
+    assert route["eta_min"] == 7.5  # 2 ride + 3.5 walk + 2 ride (no headway, so no waiting)
+    assert "Walking times between stations are estimates." in route["warnings"]

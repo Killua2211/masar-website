@@ -24,3 +24,9 @@ Values no source gave. Nothing here was guessed.
 - East Nile monorail times are estimates (scaled to 70 min end to end). Time the monorail end to end once (Cairo Stadium to Justice City) to replace the estimate.
 - Arts & Culture City: time the walk between the monorail station and the LRT station (OSM places them about 630 m apart). transfers.walk_min is empty for this pair.
 - LRT: verify the eight unverified stations (El-Obour, Future, El-Shorouk, New Heliopolis, Industrial Park, Capital Airport, Hadayek al-Assema, El-Robaiky) from an official map or operator page, then change their status.
+
+## Open items (not done yet, and where to find each)
+- BRT: not loaded. Confirm Phase 1 first against the State Information Service (https://www.sis.gov.eg) and Cairo360 articles, then send the confirmed stop list. Needs line, stations, status, times.
+- LRT: eight stations still unverified (El-Obour, Future, El-Shorouk, New Heliopolis, Industrial Park, Capital Airport, Hadayek al-Assema, El-Robaiky). Check an official LRT map or the operator's page, then update status.csv and run apply_status.py. Until then no LRT trip can be routed.
+- Metro headways (lines.headway_min for lines 1 to 4): not loaded, and waiting time is left out of the ETA. Look at the Egyptian Company for Metro Management and Operation (https://www.cairometro.gov.eg) or time trains in the field. Line 1 has two conflicting figures on Wikipedia (2.5 min vs 3.5 to 4 min), so do not use either without the operator.
+- Monorail and LRT headways: same, from the operator or the field.

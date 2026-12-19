@@ -23,6 +23,15 @@ class NoRoute(Exception):
     pass
 
 
+class NotVerified(Exception):
+    """The stations are linked, but only through stations that are not open (unverified, planned...)."""
+
+    def __init__(self, stations, message):
+        super().__init__(message)
+        self.stations = stations
+        self.message = message
+
+
 class MissingTimes(Exception):
     """Stations are connected, but some travel times are missing."""
 
@@ -38,6 +47,8 @@ class Network:
         self.untimed = nx.DiGraph()  # every edge, used to explain missing times
         self.stations = {}           # id -> station row
         self.lines = {}              # id -> line row
+        self.full = nx.DiGraph()     # open lines with ALL their stations, used only to explain "not verified"
+        self.all_stations = {}       # id -> station row, including stations that are not open
 
 
 # ---------------------------------------------------------------- building
@@ -45,6 +56,7 @@ class Network:
 def build_network(lines, stations, line_stations, transfers):
     """Build the graph from plain dict rows (the same shape as the DB tables)."""
     net = Network()
+    net.all_stations = {s["id"]: s for s in stations}
     # Only open lines and open stations are used. A row without a "status" key counts as open
     # (handy for tests); a NULL, unverified, planned or under_construction status does not.
     is_open = lambda row: "status" not in row or row["status"] == "open"
@@ -106,11 +118,43 @@ def build_network(lines, stations, line_stations, transfers):
                     add(u, v, kind="transfer", walk_min=t["walk_min"],
                         headway_min=net.lines[l2].get("headway_min"),
                         from_label=label(t["from_station"]), to_label=label(t["to_station"]),
-                        new_line=net.lines[l2].get("name_en") or str(l2))
+                        new_line=net.lines[l2].get("name_en") or str(l2),
+                        time_method=t.get("time_method"))
+    _build_full(net, line_stations, transfers, group)
     return net
 
 
+def _build_full(net, line_stations, transfers, group):
+    """Same links, but ignoring station status. Never used for routes, only to explain why none was found."""
+    full, at = net.full, {}
+    by_line = {}
+    for ls in line_stations:
+        if ls["line_id"] in net.lines:
+            by_line.setdefault(ls["line_id"], []).append(ls)
+    for line_id, stops in by_line.items():
+        stops.sort(key=lambda r: r["seq"])
+        for stop in stops:
+            at.setdefault(stop["station_id"], []).append(line_id)
+            full.add_node((stop["station_id"], line_id))
+        for prev, cur in zip(stops, stops[1:]):
+            a, b = (prev["station_id"], line_id), (cur["station_id"], line_id)
+            full.add_edge(a, b)
+            full.add_edge(b, a)
+    for station_id, line_ids in at.items():
+        for l1 in line_ids:
+            for l2 in line_ids:
+                if l1 != l2 and group[l1] == group[l2]:
+                    full.add_edge((station_id, l1), (station_id, l2))
+    for t in transfers:
+        for l1 in at.get(t["from_station"], []):
+            for l2 in at.get(t["to_station"], []):
+                full.add_edge((t["from_station"], l1), (t["to_station"], l2))
+
+
 # --------------------------------------------------------------------- ETA
+
+WALK_ESTIMATE_WARNING = "Walking times between stations are estimates."
+
 
 def edge_minutes(attrs):
     """Minutes for one edge, plus warnings about values that were left out."""
@@ -125,6 +169,8 @@ def edge_minutes(attrs):
         warnings.append(f"Walking time missing for the transfer {where}: left out of the ETA.")
     else:
         minutes += attrs["walk_min"]
+        if attrs.get("time_method") == "estimate":
+            warnings.append(WALK_ESTIMATE_WARNING)
     if attrs["headway_min"] is None:
         warnings.append(f"Headway missing for {attrs['new_line']}: waiting time at {attrs['to_label']} left out of the ETA.")
     else:
@@ -133,6 +179,7 @@ def edge_minutes(attrs):
 
 
 ESTIMATE_WARNING = "Travel times on this route are estimates."
+WALK_ESTIMATE_WARNING = "Walking times between stations are estimates."
 
 
 def eta_for_path(graph, path):
@@ -201,6 +248,35 @@ def _missing_segments(net, from_id, to_id):
     return segments
 
 
+def _unverified_between(net, from_id, to_id):
+    """Names of the not-open stations on the best link between the two stations, or [] if they are not linked at all."""
+    g = net.full
+    g = g.copy()
+    for node in net.full.nodes:
+        if node[0] == from_id:
+            g.add_edge("START", node)
+        if node[0] == to_id:
+            g.add_edge(node, "END")
+    if "START" not in g or "END" not in g:
+        return []
+
+    def w(u, v, d):
+        return 1 + (100 if v != "END" and v[0] not in net.stations else 0)
+
+    try:
+        path = nx.shortest_path(g, "START", "END", weight=w)
+    except nx.NetworkXNoPath:
+        return []
+    names, seen = [], set()
+    for node in path[1:-1]:
+        sid = node[0]
+        if sid not in net.stations and sid not in seen:
+            seen.add(sid)
+            row = net.all_stations.get(sid, {})
+            names.append(row.get("name_en") or row.get("name_ar") or str(sid))
+    return names
+
+
 def find_routes(net, from_id, to_id, limit=3):
     if from_id not in net.stations:
         raise UnknownStation(f"Station {from_id} does not exist.")
@@ -220,20 +296,23 @@ def find_routes(net, from_id, to_id, limit=3):
             raise MissingTimes(
                 segments,
                 f"No route can be timed: travel time (min_from_prev) is missing for: {names}.")
+        blocked = _unverified_between(net, from_id, to_id)
+        if blocked:
+            raise NotVerified(blocked, "Some stations between these two aren't verified yet: " + ", ".join(blocked) + ".")
         raise NoRoute("There is no connection between these two stations.")
 
     candidates = [("fastest", fastest),
                   ("fewest_transfers", nx.shortest_path(g, "START", "END", weight=_weight_fewest))]
     # More alternatives: next-best routes by time (looked at only up to a cap).
     for i, path in enumerate(nx.shortest_simple_paths(g, "START", "END", weight=_weight_fastest)):
-        if i >= 30:
+        if i >= 60:
             break
         candidates.append(("alternative", path))
 
     results, seen = [], {}
     for label_, path in candidates:
         nodes = path[1:-1]
-        key = tuple(nodes)
+        key = _route_key(net, g, nodes)
         if key in seen:
             if label_ != "alternative":
                 seen[key]["labels"].append(label_)
@@ -244,6 +323,21 @@ def find_routes(net, from_id, to_id, limit=3):
         seen[key] = result
         results.append(result)
     return results
+
+
+def _route_key(net, g, nodes):
+    """Two routes are the same journey when they pass the same stations in the same order and ride the same
+    lines (branches of one line_group count as one line). Which transfer row or branch hop is used does not matter."""
+    stations = []
+    for station_id, _ in nodes:
+        if not stations or stations[-1] != station_id:
+            stations.append(station_id)
+    rides = set()
+    for a, b in zip(nodes, nodes[1:]):
+        if g[a][b]["kind"] == "ride":
+            line = net.lines[a[1]]
+            rides.add(line.get("line_group") or a[1])
+    return tuple(stations), frozenset(rides)
 
 
 def _describe(net, g, path, label_):
@@ -261,6 +355,7 @@ def _describe(net, g, path, label_):
                 change = {"type": d["kind"]}
                 if d["kind"] == "transfer":
                     change["walk_min"] = d["walk_min"]
+                    change["walk_method"] = d.get("time_method")
                     change["wait_min"] = None if d["headway_min"] is None else d["headway_min"] / 2
             line = net.lines[line_id]
             legs.append({"line_id": line_id, "line_name": line["name_en"], "mode": line["mode"],

@@ -198,6 +198,8 @@ export const en = {
     warnEstimate: "Travel times on this route are estimates.",
     warnWait: "Waiting time for the next train isn't included yet.",
     errSame: "Choose two different stations.",
+    errUnverified: "Some stations between these two aren't verified yet, so we can't plan this trip.",
+    warnWalkEstimate: "Walking times between stations are estimates.",
     errNotFound: "We couldn't find a way to connect these two stations.",
     errUntimed:
       "We don't have travel times for part of this trip yet, so we can't give you a time. We're still collecting them.",
