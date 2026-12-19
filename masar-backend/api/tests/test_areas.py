@@ -88,6 +88,10 @@ def test_the_real_file_has_no_reviewed_rows_until_a_person_reviews_them():
 def test_the_endpoint_lists_open_stations_for_a_matching_area(areas, monkeypatch):
     from api import main
 
+    class Req:
+        headers = {}
+        client = None
+
     class Conn:
         def execute(self, sql, params=None):
             self.last = sql
@@ -107,8 +111,8 @@ def test_the_endpoint_lists_open_stations_for_a_matching_area(areas, monkeypatch
 
     monkeypatch.setattr(main, "get_pool", lambda: Pool())
     monkeypatch.setattr(main, "_areas", areas)
-    body = main.search_areas("Nasr City")
+    body = main.search_areas(Req(), "Nasr City")
     assert [a["area_en"] for a in body["areas"]] == ["Nasr City"]
     assert [s["id"] for s in body["areas"][0]["stations"]] == [93, 94]
-    assert main.search_areas("مدينة نصر")["areas"][0]["area_ar"] == "مدينة نصر"
-    assert main.search_areas("Atlantis") == {"areas": []}
+    assert main.search_areas(Req(), "مدينة نصر")["areas"][0]["area_ar"] == "مدينة نصر"
+    assert main.search_areas(Req(), "Atlantis") == {"areas": []}

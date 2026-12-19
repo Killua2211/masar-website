@@ -27,7 +27,18 @@ HTTP_TIMEOUT_S = 6
 GEOCODE_CACHE_S = 3600
 WALK_CACHE_S = 86400
 CACHE_MAX_ENTRIES = 500
-RATE_LIMITS = {"places": (30, 60), "plan": (20, 60)}  # (requests, per seconds) per IP
+# (requests, per seconds) per IP. Generous on purpose: many people share one IP on mobile networks and in a classroom.
+RATE_LIMITS = {
+    "places": (30, 60),     # place search (uses the outside search service)
+    "plan": (20, 60),       # door-to-door plans (can use the walking router)
+    "route": (30, 60),      # station-to-station routes
+    "browse": (120, 60),    # /stations, /lines, /lines/{id}/stations, /areas
+    "health_db": (6, 60),   # /health/db, which queries the database
+}
+TOO_MANY_EN = "Too many requests. Wait a minute and try again."
+TOO_MANY_AR = "عدد الطلبات كبير جدًا. انتظر دقيقة ثم حاول مرة أخرى."
+BAD_INPUT_EN = "The request contains characters that are not allowed."
+BAD_INPUT_AR = "الطلب يحتوي على أحرف غير مسموح بها."
 
 # When the walking router is busy (429, 5xx, timeout) a walking time is estimated from the distance:
 # distance x ROAD_FACTOR / WALK_M_PER_MIN + WALK_EXTRA_MIN, marked time_method = "estimate".

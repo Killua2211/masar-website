@@ -13,9 +13,12 @@ import os
 import re
 import threading
 import time
+from urllib.parse import unquote
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.middleware.base import BaseHTTPMiddleware
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
@@ -25,7 +28,7 @@ from . import areas as area_search, config, places, plan as planner, routing
 DEFAULT_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://masar-website-gwl9sne2h-mohammedanwarabdelnaby-4055.vercel.app",
+    "https://masar-website-zeta.vercel.app",
 ]
 extra = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
 ALLOWED_ORIGINS = DEFAULT_ORIGINS + extra
@@ -81,6 +84,31 @@ def get_network():
 
 
 app = FastAPI(title="MASAR API")
+
+# Sent with every API answer. The API returns only JSON, so nothing may be loaded, framed or sniffed.
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "geolocation=(self)",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+}
+
+
+async def guard(request: Request, call_next):
+    """Reject NUL characters anywhere in the address or query with a 400 (the database cannot store them),
+    and add the security headers to every answer."""
+    if "\x00" in unquote(request.url.path) or "\x00" in unquote(request.url.query):
+        response = JSONResponse({"detail": {"kind": "bad_request", "message": config.BAD_INPUT_EN,
+                                            "message_ar": config.BAD_INPUT_AR}}, status_code=400)
+    else:
+        response = await call_next(request)
+    for name, value in SECURITY_HEADERS.items():
+        response.headers[name] = value
+    return response
+
+
+app.add_middleware(BaseHTTPMiddleware, dispatch=guard)  # added before CORS, so CORS wraps it and still adds its headers
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -91,7 +119,14 @@ app.add_middleware(
 
 @app.get("/health")
 def health():
-    """Runs a trivial query, so calling it also wakes the Neon database."""
+    """The API is up. Does not touch the database (use /health/db for that)."""
+    return {"status": "ok"}
+
+
+@app.get("/health/db")
+def health_db(request: Request):
+    """Runs a trivial query, so calling it also wakes the Neon database. Tight limit: it costs a database call."""
+    _limit("health_db", request)
     try:
         with get_pool().connection() as conn:
             conn.execute("SELECT 1")
@@ -101,9 +136,10 @@ def health():
 
 
 @app.get("/stations")
-def search_stations(q: str | None = Query(default=None, min_length=1, max_length=100)):
+def search_stations(request: Request, q: str | None = Query(default=None, min_length=1, max_length=100)):
     """With q: search by English or Arabic name (max 20). Without q: every open station
     (used by the website to find the station nearest to the user, in the browser)."""
+    _limit("browse", request)
     with get_pool().connection() as conn:
         if q is None:
             stations = conn.execute(
@@ -150,8 +186,9 @@ def get_areas():
 
 
 @app.get("/areas")
-def search_areas(q: str = Query(min_length=1, max_length=100)):
+def search_areas(request: Request, q: str = Query(min_length=1, max_length=100)):
     """Team-reviewed areas whose name or alias matches the typed text, each with its open stations."""
+    _limit("browse", request)
     matches = area_search.find_areas(get_areas(), q)[:5]
     if not matches:
         return {"areas": []}
@@ -171,7 +208,8 @@ def search_areas(q: str = Query(min_length=1, max_length=100)):
 
 
 @app.get("/lines")
-def list_lines():
+def list_lines(request: Request):
+    _limit("browse", request)
     with get_pool().connection() as conn:
         return conn.execute(
             """SELECT id, name_en, name_ar, mode, headway_min, first_train, last_train, line_group, status
@@ -179,7 +217,8 @@ def list_lines():
 
 
 @app.get("/lines/{line_id}/stations")
-def line_stations(line_id: int):
+def line_stations(request: Request, line_id: int):
+    _limit("browse", request)
     with get_pool().connection() as conn:
         line = conn.execute("SELECT id, name_en, name_ar, mode FROM lines WHERE id = %s", (line_id,)).fetchone()
         if line is None:
@@ -192,8 +231,9 @@ def line_stations(line_id: int):
 
 
 @app.get("/route")
-def route(from_id: int, to_id: int):
+def route(request: Request, from_id: int, to_id: int):
     """Up to 3 alternatives: the fastest, the fewest transfers, then the next best."""
+    _limit("route", request)
     if from_id == to_id:
         raise HTTPException(400, "from_id and to_id are the same station.")
     try:
@@ -225,7 +265,7 @@ def _limit(name, request):
     try:
         places.check_rate(name, _client_ip(request))
     except places.RateLimited:
-        raise HTTPException(429, {"kind": "rate_limited", "message": "Too many requests. Wait a minute and try again."})
+        raise HTTPException(429, {"kind": "rate_limited", "message": config.TOO_MANY_EN, "message_ar": config.TOO_MANY_AR})
 
 
 @app.get("/places")
