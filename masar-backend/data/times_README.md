@@ -23,7 +23,7 @@ The station where the segment ends, in English. The time you write is for travel
 The travel time in minutes from the "from" station to the "to" station, from the doors closing to the doors opening, not counting waiting on the platform. Write a number, decimals allowed (for example 2.5), and leave it empty if you did not measure it.
 
 **method**
-How the time was obtained, for example "stopwatch on the train", "timetable photo" or "operator website". Write the same words every time so the entries can be compared.
+How the time was obtained. Write exactly one of: `measured` (you timed it yourself), `timetable` (it comes from an official timetable) or `estimate` (it was calculated, not observed). Put the details, such as "stopwatch on the train", in `notes`.
 
 **measured_by**
 The name of the team member who took the measurement. This lets us ask them if a value looks wrong.

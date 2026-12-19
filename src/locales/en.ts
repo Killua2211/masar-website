@@ -220,6 +220,7 @@ export const en = {
     label: { fastest: "Fastest", fewest_transfers: "Fewest transfers", alternative: "Another option" },
     mode: { metro: "Metro", monorail: "Monorail", lrt: "LRT", brt: "BRT" },
     warnWalk: "Walking time between lines isn't included yet.",
+    warnEstimate: "Travel times on this route are estimates.",
     warnWait: "Waiting time for the next train isn't included yet.",
     errSame: "Choose two different stations.",
     errNotFound: "We couldn't find a way to connect these two stations.",

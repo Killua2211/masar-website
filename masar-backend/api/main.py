@@ -121,7 +121,7 @@ def line_stations(line_id: int):
         if line is None:
             raise HTTPException(404, f"Line {line_id} does not exist.")
         stations = conn.execute(
-            """SELECT ls.seq, ls.min_from_prev, s.id, s.name_en, s.name_ar, s.lat, s.lon
+            """SELECT ls.seq, ls.min_from_prev, ls.time_method, s.id, s.name_en, s.name_ar, s.lat, s.lon
                FROM line_stations ls JOIN stations s ON s.id = ls.station_id
                WHERE ls.line_id = %s ORDER BY ls.seq""", (line_id,)).fetchall()
     return {"line": line, "stations": stations}

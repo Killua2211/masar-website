@@ -148,6 +148,7 @@ function Problem({ result }: { result: Extract<PlanResult, { ok: false }> }) {
 function plainWarning(text: string, t: (key: string) => string) {
   if (text.startsWith("Walking time missing")) return t("journey.warnWalk");
   if (text.startsWith("Headway missing")) return t("journey.warnWait");
+  if (text.startsWith("Travel times on this route are estimates")) return t("journey.warnEstimate");
   return text;
 }
 

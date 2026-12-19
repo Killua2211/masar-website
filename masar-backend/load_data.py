@@ -38,6 +38,8 @@ def check_references(lines, stations, line_stations, transfers):
     station_ids = {r["id"] for r in stations}
 
     for i, r in enumerate(line_stations, start=2):  # row 1 is the header
+        if (r["min_from_prev"] is None) != (r["time_method"] is None):
+            fail(f"line_stations.csv row {i}: min_from_prev and time_method must both be filled or both empty")
         if r["line_id"] not in line_ids:
             fail(f"line_stations.csv row {i}: line_id {r['line_id']} is not in lines.csv")
         if r["station_id"] not in station_ids:
@@ -76,8 +78,9 @@ def main():
                 "INSERT INTO stations VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(lat)s, %(lon)s)",
                 stations)
             cur.executemany(
-                "INSERT INTO line_stations VALUES (%(line_id)s, %(station_id)s, %(seq)s,"
-                " %(min_from_prev)s)", line_stations)
+                "INSERT INTO line_stations (line_id, station_id, seq, min_from_prev, time_method)"
+                " VALUES (%(line_id)s, %(station_id)s, %(seq)s, %(min_from_prev)s, %(time_method)s)",
+                line_stations)
             cur.executemany(
                 "INSERT INTO transfers VALUES (%(from_station)s, %(to_station)s, %(walk_min)s)",
                 transfers)

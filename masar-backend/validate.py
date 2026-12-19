@@ -53,6 +53,27 @@ def main():
             for station_id, name, lat, lon in cur.fetchall():
                 problems.append(f"Station {station_id} ({name}): ({lat}, {lon}) is outside Cairo/Giza")
 
+            # 5. A time and its method go together.
+            cur.execute("""
+                SELECT line_id, seq FROM line_stations
+                WHERE (min_from_prev IS NULL) <> (time_method IS NULL)
+            """)
+            for line_id, seq in cur.fetchall():
+                problems.append(f"Line {line_id}, seq {seq}: min_from_prev and time_method must both be filled or both empty")
+
+            # How many segments have each kind of time.
+            cur.execute("""
+                SELECT l.name_en,
+                       COUNT(*) FILTER (WHERE ls.time_method = 'estimate'),
+                       COUNT(*) FILTER (WHERE ls.time_method = 'timetable'),
+                       COUNT(*) FILTER (WHERE ls.time_method = 'measured'),
+                       COUNT(*) FILTER (WHERE ls.min_from_prev IS NULL)
+                FROM line_stations ls JOIN lines l ON l.id = ls.line_id
+                WHERE ls.seq > 1
+                GROUP BY l.id, l.name_en ORDER BY l.id
+            """)
+            times_summary = cur.fetchall()
+
             # 4. Every transfer must link two existing stations.
             cur.execute("""
                 SELECT t.from_station, t.to_station FROM transfers t
@@ -61,6 +82,11 @@ def main():
             """)
             for a, b in cur.fetchall():
                 problems.append(f"Transfer {a} -> {b}: a station does not exist")
+
+    print("\nTravel times per line (segments = stops after the first):")
+    print(f"  {'line':<52}{'estimate':>9}{'timetable':>10}{'measured':>9}{'empty':>7}")
+    for name, est, tt, meas, empty in times_summary:
+        print(f"  {name:<52}{est:>9}{tt:>10}{meas:>9}{empty:>7}")
 
     if problems:
         print(f"Found {len(problems)} problem(s):")

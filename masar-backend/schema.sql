@@ -30,12 +30,14 @@ CREATE TABLE stations (
 );
 
 -- Which stations a line stops at, in order (seq = 1, 2, 3 ...).
--- min_from_prev = travel minutes from the previous stop (NULL for the first stop).
+-- min_from_prev = travel minutes from the previous stop (NULL for the first stop, or when not known yet).
+-- time_method = where that number came from: estimate, timetable or measured (NULL when min_from_prev is NULL).
 CREATE TABLE line_stations (
     line_id       INTEGER NOT NULL REFERENCES lines(id),
     station_id    INTEGER NOT NULL REFERENCES stations(id),
     seq           INTEGER NOT NULL CHECK (seq >= 1),
-    min_from_prev INTEGER CHECK (min_from_prev >= 0),
+    min_from_prev REAL CHECK (min_from_prev >= 0),
+    time_method   TEXT CHECK (time_method IN ('estimate', 'timetable', 'measured')),
     PRIMARY KEY (line_id, seq)
 );
 

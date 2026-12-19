@@ -72,8 +72,9 @@ def build_network(lines, stations, line_stations, transfers):
         for prev, cur in zip(stops, stops[1:]):
             a, b = (prev["station_id"], line_id), (cur["station_id"], line_id)
             minutes = cur["min_from_prev"]  # travel time prev -> cur, same both ways
+            method = cur.get("time_method")  # estimate, timetable or measured
             for u, v in ((a, b), (b, a)):
-                add(u, v, kind="ride", minutes=minutes, line_id=line_id,
+                add(u, v, kind="ride", minutes=minutes, time_method=method, line_id=line_id,
                     from_label=label(u[0]), to_label=label(v[0]))
 
     # Same station on two lines of one line_group: free change, not a transfer.
@@ -120,18 +121,26 @@ def edge_minutes(attrs):
     return minutes, warnings
 
 
+ESTIMATE_WARNING = "Travel times on this route are estimates."
+
+
 def eta_for_path(graph, path):
     """The ETA function. path = list of nodes. Returns (eta_min, transfers, warnings)."""
     total, transfers, warnings = 0.0, 0, []
+    uses_estimate = False
     for u, v in zip(path, path[1:]):
         attrs = graph[u][v]
         minutes, warns = edge_minutes(attrs)
         total += minutes
         if attrs["kind"] == "transfer":
             transfers += 1
+        if attrs["kind"] == "ride" and attrs.get("time_method") == "estimate":
+            uses_estimate = True
         for w in warns:
             if w not in warnings:
                 warnings.append(w)
+    if uses_estimate:
+        warnings.append(ESTIMATE_WARNING)
     return round(total, 1), transfers, warnings
 
 
@@ -244,10 +253,18 @@ def _describe(net, g, path, label_):
                     change["wait_min"] = None if d["headway_min"] is None else d["headway_min"] / 2
             line = net.lines[line_id]
             legs.append({"line_id": line_id, "line_name": line["name_en"], "mode": line["mode"],
-                         "change_from_previous": change, "minutes": 0, "stations": [_station(net, station_id)]})
+                         "change_from_previous": change, "minutes": 0, "time_method": None,
+                         "stations": [_station(net, station_id)], "_methods": set()})
         else:
+            ride = g[nodes[i - 1]][nodes[i]]
             legs[-1]["stations"].append(_station(net, station_id))
-            legs[-1]["minutes"] = round(legs[-1]["minutes"] + g[nodes[i - 1]][nodes[i]]["minutes"], 1)
+            legs[-1]["minutes"] = round(legs[-1]["minutes"] + ride["minutes"], 1)
+            legs[-1]["_methods"].add(ride.get("time_method"))
+
+    # A leg's time_method is the one method of its segments, or "mixed" if they differ.
+    for leg in legs:
+        methods = leg.pop("_methods")
+        leg["time_method"] = (next(iter(methods)) if len(methods) == 1 else "mixed") if methods else None
 
     return {"labels": [label_], "eta_min": eta, "transfers": transfers, "warnings": warnings,
             "stations": [_station(net, s) for s in stations], "legs": legs}

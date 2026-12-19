@@ -220,6 +220,7 @@ export const ar = {
     label: { fastest: "الأسرع", fewest_transfers: "أقل تغييرات", alternative: "خيار آخر" },
     mode: { metro: "مترو", monorail: "مونوريل", lrt: "قطار خفيف", brt: "حافلات سريعة" },
     warnWalk: "وقت المشي بين الخطوط غير محسوب بعد.",
+    warnEstimate: "أزمنة الرحلة على هذا المسار تقديرية.",
     warnWait: "وقت انتظار القطار التالي غير محسوب بعد.",
     errSame: "اختر محطتين مختلفتين.",
     errNotFound: "لم نجد طريقًا يربط بين هاتين المحطتين.",

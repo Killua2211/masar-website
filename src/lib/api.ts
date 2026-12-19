@@ -8,6 +8,7 @@ export type Leg = {
   line_name: string;
   mode: string;
   minutes: number;
+  time_method: "estimate" | "timetable" | "measured" | "mixed" | null;
   change_from_previous: { type: "branch" | "transfer"; walk_min?: number | null; wait_min?: number | null } | null;
   stations: Pick<Station, "id" | "name_en" | "name_ar" | "lat" | "lon">[];
 };

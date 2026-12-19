@@ -67,6 +67,31 @@ def metres(a, b):
     return math.hypot(dlat, dlon)
 
 
+TIME_METHODS = ("estimate", "timetable", "measured")
+
+
+def apply_times(lines, line_stations):
+    """Copy the times from data/times_template.csv into the line_stations rows.
+    Rows of the template with an empty min_from_prev are skipped."""
+    path = os.path.join(DATA, "times_template.csv")
+    if not os.path.exists(path):
+        return
+    line_id = {l[1]: l[0] for l in lines}  # line name_en -> id
+    by_key = {(r[0], r[2]): r for r in line_stations}  # (line_id, seq) -> row
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for n, row in enumerate(csv.DictReader(f), start=2):
+            if not row["min_from_prev"].strip():
+                continue
+            method = row["method"].strip()
+            if method not in TIME_METHODS:
+                raise SystemExit(f"times_template.csv row {n}: method must be one of {TIME_METHODS}, not '{method}'")
+            target = by_key.get((line_id[row["line"]], int(row["seq"])))
+            if target is None:
+                raise SystemExit(f"times_template.csv row {n}: no such line/seq")
+            target[3] = float(row["min_from_prev"])
+            target[4] = method
+
+
 def main():
     stations, station_id, line_stations, lines, todo = [], {}, [], [], []
 
@@ -91,7 +116,7 @@ def main():
                     if not ar:
                         todo.append(f"- Station {sid} ({en}): Arabic name missing in OSM. Check the operator's Arabic station list. {where}")
                 seq += 1
-                line_stations.append([line_id, station_id[node["id"]], seq, "", "osm"])
+                line_stations.append([line_id, station_id[node["id"]], seq, "", "", "osm"])
                 if m["role"] == "stop_exit_only":
                     todo.append(f"- Line {line_id}, seq {seq}, station {station_id[node['id']]}: OSM marks this stop as exit-only. Check whether it is open for boarding.")
 
@@ -118,11 +143,13 @@ def main():
                 for x, y in ((a, b), (b, a)):
                     transfers.append([x[0], y[0], "", f"osm (derived: {why})"])
 
+    apply_times(lines, line_stations)
+
     todo += [
         "- lines.first_train / last_train (all lines): not stated for any line on Wikipedia. Check the operator's site https://www.cairometro.gov.eg (Egyptian Company for Metro Management and Operation) or its social pages. For the monorail, check the operator's page or the monorail's social pages.",
         "- lines.headway_min (lines 2 to 5): not stated on Wikipedia's line pages. Time it in the field or check the operator.",
         "- lines.headway_min (line 1): left empty on purpose. Wikipedia's Line 1 page says \"a frequency of 2.5 minutes\" (https://en.wikipedia.org/wiki/Line_1_(Cairo_Metro)), while a summary of the main Cairo Metro page (https://en.wikipedia.org/wiki/Cairo_Metro) seemed to say a headway of 3.5 to 4 minutes. Fill it in only when a source states it clearly.",
-        "- line_stations.min_from_prev (all rows): not published. Time it in the field.",
+        "- line_stations.min_from_prev: filled from data/times_template.csv where it has a time (estimates for lines 1 to 4). Rows still empty need field timing.",
         "- transfers.walk_min (all rows): not published. Time it in the field.",
         "- Lines 3 and 4 share the Adly Mansour to Kit-kat stretch, because the schema holds one ordered list per line.",
         "- Monorail station status: https://en.wikipedia.org/wiki/Cairo_Monorail says the East Nile line is open (since 6 May 2026) and lists its 22 stations, but gives no status per station, and OSM has no status tags on them. All 22 are loaded as open. Check each station on the operator's page.",
@@ -136,7 +163,7 @@ def main():
 
     write("stations.csv", ["id", "name_en", "name_ar", "lat", "lon", "osm_id", "source"], stations)
     write("lines.csv", ["id", "name_en", "name_ar", "mode", "headway_min", "first_train", "last_train", "line_group", "source"], lines)
-    write("line_stations.csv", ["line_id", "station_id", "seq", "min_from_prev", "source"], line_stations)
+    write("line_stations.csv", ["line_id", "station_id", "seq", "min_from_prev", "time_method", "source"], line_stations)
     write("transfers.csv", ["from_station", "to_station", "walk_min", "source"], transfers)
     with open(os.path.join(DATA, "TODO_missing.md"), "w", encoding="utf-8") as f:
         f.write("# Missing data\n\nValues no source gave. Nothing here was guessed.\n\n" + "\n".join(todo) + "\n")

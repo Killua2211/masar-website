@@ -28,7 +28,7 @@ The first database call opens one connection and the first `/route` builds the g
 - `GET /stations?q=sadat`: search by English or Arabic name, max 20 results.
 - `GET /lines`: all lines with mode, headway and first/last train.
 - `GET /lines/{id}/stations`: the stations of one line in order, with `min_from_prev`.
-- `GET /route?from_id=11&to_id=19`: up to 3 alternatives (fastest, fewest transfers, next best). Each has the ordered stations, the line on each leg, `transfers`, `eta_min` and `warnings`.
+- `GET /route?from_id=11&to_id=19`: up to 3 alternatives (fastest, fewest transfers, next best). Each has the ordered stations, the line on each leg (with its `time_method`: estimate, timetable, measured or mixed), `transfers`, `eta_min` and `warnings`. If any segment is an estimate, a warning says so.
 - `GET /health`: runs `SELECT 1`, so it also wakes the Neon database. Use it before demos.
 
 ## How routes are timed
@@ -41,7 +41,7 @@ The first database call opens one connection and the first `/route` builds the g
   If either is missing it is left out of the total and listed in `warnings`.
 - Other errors: 404 unknown station or no connection, 400 same station.
 
-Right now `min_from_prev` is empty in the data, so `/route` returns 422 for every pair until segments are timed in the field.
+Times: `min_from_prev` is filled for lines 1 to 4 with estimates (`time_method = estimate`). The monorail has no times yet, so `/route` returns 422 for it.
 
 ## CORS
 

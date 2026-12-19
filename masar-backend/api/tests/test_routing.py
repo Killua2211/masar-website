@@ -12,8 +12,9 @@ def station(id):
     return {"id": id, "name_en": f"S{id}", "name_ar": None, "lat": 30.0 + id / 100, "lon": 31.2}
 
 
-def stop(line_id, station_id, seq, minutes):
-    return {"line_id": line_id, "station_id": station_id, "seq": seq, "min_from_prev": minutes}
+def stop(line_id, station_id, seq, minutes, method=None):
+    return {"line_id": line_id, "station_id": station_id, "seq": seq, "min_from_prev": minutes,
+            "time_method": method}
 
 
 def test_single_line():
@@ -106,3 +107,35 @@ def test_fewest_transfers_vs_fastest():
     assert by_label["fastest"]["transfers"] == 1
     assert by_label["fastest"]["eta_min"] < by_label["fewest_transfers"]["eta_min"]
     assert by_label["fewest_transfers"]["transfers"] == 0
+
+
+def test_estimate_segments_add_a_warning_and_leg_method():
+    net = routing.build_network(
+        [line(1)], [station(1), station(2), station(3)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 2, "estimate"), stop(1, 3, 3, 3, "estimate")], [])
+    route = routing.find_routes(net, 1, 3)[0]
+    assert route["eta_min"] == 5
+    assert routing.ESTIMATE_WARNING in route["warnings"]
+    assert route["warnings"].count(routing.ESTIMATE_WARNING) == 1
+    assert route["legs"][0]["time_method"] == "estimate"
+
+
+def test_no_estimate_warning_for_measured_times():
+    net = routing.build_network(
+        [line(1)], [station(1), station(2), station(3)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 2, "measured"), stop(1, 3, 3, 3, "timetable")], [])
+    route = routing.find_routes(net, 1, 3)[0]
+    assert routing.ESTIMATE_WARNING not in route["warnings"]
+    assert route["legs"][0]["time_method"] == "mixed"  # measured + timetable
+
+
+def test_one_estimate_on_a_transfer_route_triggers_the_warning():
+    # The estimate is only on line 2; the route still counts as estimated.
+    net = routing.build_network(
+        [line(1, headway=6), line(2, headway=10)],
+        [station(i) for i in (1, 2, 3, 4)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 4, "measured"), stop(2, 3, 1, None), stop(2, 4, 2, 6, "estimate")],
+        [{"from_station": 2, "to_station": 3, "walk_min": 3}])
+    route = routing.find_routes(net, 1, 4)[0]
+    assert routing.ESTIMATE_WARNING in route["warnings"]
+    assert [leg["time_method"] for leg in route["legs"]] == ["measured", "estimate"]
