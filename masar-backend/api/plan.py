@@ -2,9 +2,10 @@
 
 Each end is either a station or a point (a searched place). For a point, the nearest open stations by straight-line
 distance decide the leg type:
-  up to WALK_MAX_M        walking leg from the walking router
-  WALK_MAX_M..UNCOVERED_MAX_M  "uncovered" leg: distance only, no time, no route line, no invented transport
-  beyond UNCOVERED_MAX_M  outside MASAR coverage: no route
+  up to WALK_MAX_M             walking leg from the walking router, counted in the total
+  WALK_MAX_M..SHORT_UNCOVERED_MAX_M   "uncovered" leg: the walking time is shown, but not counted in the total
+  SHORT_UNCOVERED_MAX_M..UNCOVERED_MAX_M  "uncovered" leg: distance only, no time
+  beyond UNCOVERED_MAX_M       outside MASAR coverage: no route
 Nothing here ever names a bus line, a microbus line or a fare.
 """
 import math
@@ -52,10 +53,19 @@ def _access_leg(net, role, spec, station_id, straight_m, walker):
         return {"type": "walk", "role": role, "from": ends[0], "to": ends[1], "distance_m": w["distance_m"],
                 "straight_line_m": round(straight_m), "minutes": w["minutes"], "time_method": "estimate",
                 "geometry": w["geometry"]}
-    return {"type": "uncovered", "role": role, "from": ends[0], "to": ends[1], "distance_m": round(straight_m),
-            "straight_line_m": round(straight_m), "minutes": None, "time_method": None, "geometry": None,
-            "label_en": config.UNCOVERED_LABEL_EN, "label_ar": config.UNCOVERED_LABEL_AR,
-            "text_en": config.UNCOVERED_EN, "text_ar": config.UNCOVERED_AR}
+    leg = {"type": "uncovered", "role": role, "from": ends[0], "to": ends[1], "distance_m": round(straight_m),
+           "straight_line_m": round(straight_m), "minutes": None, "time_method": None, "geometry": None,
+           "walk_estimate_min": None, "label_en": config.UNCOVERED_LABEL_EN, "label_ar": config.UNCOVERED_LABEL_AR}
+    if straight_m <= config.SHORT_UNCOVERED_MAX_M:
+        # Short enough to walk: show the router's walking time as information. "minutes" stays empty so the
+        # total (a lower bound) never includes it.
+        w = walker(ends[0]["lat"], ends[0]["lon"], ends[1]["lat"], ends[1]["lon"])
+        n = round(w["minutes"])
+        leg.update(walk_estimate_min=w["minutes"], time_method="estimate", distance_m=w["distance_m"],
+                   text_en=config.UNCOVERED_SHORT_EN.format(n=n), text_ar=config.UNCOVERED_SHORT_AR.format(n=n))
+    else:
+        leg.update(text_en=config.UNCOVERED_LONG_EN, text_ar=config.UNCOVERED_LONG_AR)
+    return leg
 
 
 def _material_key(route):
