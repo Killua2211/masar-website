@@ -1,10 +1,9 @@
-import { useEffect, useLayoutEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import Journey from "./pages/Journey";
 import Stations from "./pages/Stations";
 import Card from "./pages/Card";
 import Tickets from "./pages/Tickets";
@@ -14,6 +13,9 @@ import PasswordReset from "./pages/PasswordReset";
 import RequireAuth from "./components/RequireAuth";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+
+// The journey page carries the map library, so it loads only when someone opens it.
+const Journey = lazy(() => import("./pages/Journey"));
 
 export default function App() {
   const { t } = useTranslation();
@@ -58,7 +60,7 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/journey" element={<Journey />} />
+          <Route path="/journey" element={<Suspense fallback={null}><Journey /></Suspense>} />
           <Route path="/stations" element={<Stations />} />
           <Route path="/card" element={<RequireAuth><Card /></RequireAuth>} />
           <Route path="/tickets" element={<RequireAuth><Tickets /></RequireAuth>} />
