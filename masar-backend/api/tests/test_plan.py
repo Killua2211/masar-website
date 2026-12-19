@@ -143,9 +143,31 @@ def test_a_start_five_km_away_has_an_uncovered_leg_with_no_time(city):
     assert "uncovered_leg" in route["lower_bound_reasons"]
     assert route["eta_is_lower_bound"] is True
     assert route["eta_min"] == route["breakdown"]["masar_min"]  # nothing was added for the uncovered part
-    assert first["text_en"].startswith("This part is too far to walk comfortably.") and first["text_ar"]
+    assert first["text_en"] == config.UNCOVERED_LONG_EN and first["text_ar"] == config.UNCOVERED_LONG_AR
+    assert first["walk_estimate_min"] is None
     # only the nearest station is used when nothing is walkable, so no padded "alternatives"
     assert len(result["routes"]) == 1 and result["message"]["code"] == "only_one_route"
+
+
+def test_a_start_two_km_away_shows_the_walking_time_and_the_short_ride_suggestion(city):
+    result = planner.plan(city, pt(-2000, -300), {"station_id": 3}, fake_walker)
+    [route] = result["routes"]
+    first = route["legs"][0]
+    assert first["type"] == "uncovered"
+    assert first["walk_estimate_min"] and first["time_method"] == "estimate"
+    assert first["minutes"] is None and first["geometry"] is None
+    n = round(first["walk_estimate_min"])
+    assert first["text_en"] == f"Walking this takes about {n} min. A short bus, microbus or taxi ride also works."
+    assert str(n) in first["text_ar"] and "باص" in first["text_ar"] and "ميكروباص" in first["text_ar"] and "تاكسي" in first["text_ar"]
+    # still uncovered for the total: not added, and the total stays a lower bound
+    assert route["eta_is_lower_bound"] is True and "uncovered_leg" in route["lower_bound_reasons"]
+    assert route["eta_min"] == route["breakdown"]["masar_min"] and route["breakdown"]["walk_min"] == 0
+
+
+def test_the_3_km_cutoff(city):
+    just_under = planner.plan(city, pt(-2900, -300), {"station_id": 3}, fake_walker)["routes"][0]["legs"][0]
+    just_over = planner.plan(city, pt(-3100, -300), {"station_id": 3}, fake_walker)["routes"][0]["legs"][0]
+    assert just_under["walk_estimate_min"] and just_over["walk_estimate_min"] is None
 
 
 def test_a_start_twenty_km_away_is_outside_coverage(city):
@@ -163,18 +185,20 @@ def test_destination_outside_coverage_is_reported_for_the_destination(city):
 
 
 def test_no_texts_name_a_bus_line_or_a_fare(city):
-    results = [planner.plan(city, pt(-1000, -300), pt(7000, 0), fake_walker),
-               planner.plan(city, pt(-5000, -300), pt(7000, 0), fake_walker),
+    results = [planner.plan(city, pt(-1000, -300), pt(7000, 0), fake_walker),   # walkable
+               planner.plan(city, pt(-2000, -300), pt(7000, 0), fake_walker),   # short uncovered (walking time shown)
+               planner.plan(city, pt(-5000, -300), pt(7000, 0), fake_walker),   # long uncovered
                planner.plan(city, {"station_id": 1}, {"station_id": 3}, fake_walker)]
-    standard = [config.UNCOVERED_EN, config.UNCOVERED_AR, config.UNCOVERED_LABEL_EN, config.UNCOVERED_LABEL_AR]
     for result in results:
         text = all_text(result)
-        for sentence in standard:
-            text = text.replace(sentence, "")
-        # the only mention of buses is the fixed, generic sentence removed above
-        assert not re.search(r"bus|microbus|minibus|fare|EGP|pound|ticket|جنيه|تذكرة|أجرة", text, re.I), text
-    assert "Buses, microbuses or taxis" in config.UNCOVERED_EN
-    assert not re.search(r"\d", config.UNCOVERED_EN + config.UNCOVERED_AR)  # no line numbers, no prices
+        for leg in (l for r in result["routes"] for l in r["legs"] if l["type"] == "uncovered"):
+            text = text.replace(leg["text_en"], "").replace(leg["text_ar"], "")  # the fixed, generic sentences
+        assert not re.search(r"bus|microbus|minibus|taxi|fare|EGP|pound|ticket|جنيه|تذكرة|أجرة|باص|تاكسي", text, re.I), text
+    # the fixed sentences themselves: general words only, and the one number is the walking time
+    for sentence in (config.UNCOVERED_SHORT_EN, config.UNCOVERED_SHORT_AR, config.UNCOVERED_LONG_EN, config.UNCOVERED_LONG_AR):
+        assert not re.search(r"\d|line|خط|EGP|pound|جنيه", sentence.replace("{n}", ""), re.I)
+        assert sentence.count("{n}") <= 1
+    assert "bus, microbus or taxi" in config.UNCOVERED_LONG_EN and "bus, microbus or taxi" in config.UNCOVERED_SHORT_EN
 
 
 def test_uncovered_ends_are_only_used_when_nothing_is_walkable(city):

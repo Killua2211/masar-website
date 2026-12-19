@@ -17,8 +17,8 @@ const metro = {
 const uncovered = {
   type: "uncovered", role: "access", from: { lat: 30.17, lon: 31.24, label: "North of Shubra" }, to: mezallat,
   distance_m: 7354, straight_line_m: 7354, minutes: null, time_method: null, geometry: null,
-  text_en: "This part is too far to walk comfortably. Buses, microbuses or taxis serve it, and MASAR doesn't cover them yet.",
-  text_ar: "هذا الجزء بعيد جدًا للمشي المريح. تخدمه الحافلات والميكروباصات وسيارات الأجرة، ومسار لا يغطيها بعد.",
+  text_en: "Take a bus, microbus or taxi to this station. MASAR doesn't cover these yet.",
+  text_ar: "استقل باص أو ميكروباص أو تاكسي حتى هذه المحطة. مسار لا يغطي هذه الوسائل حتى الآن.",
 };
 const walk = {
   type: "walk", role: "egress", from: sadat, to: { lat: 30.046, lon: 31.236, label: "Tahrir Square, Cairo" },
@@ -68,7 +68,7 @@ for (const lang of ["en", "ar"]) {
   await page.getByText(lang === "ar" ? "غير مغطى من مسار" : "Not covered by MASAR").first().waitFor({ timeout: 15000 });
   await page.getByText(lang === "ar" ? /على الأقل 12\.8 دقيقة.*الوصول إلى المحطة \(غير مغطى\)/ : /at least 12\.8 min on masar and walking, plus getting to the station \(not covered\)/i).first().waitFor();
   await page.getByText(lang === "ar" ? "تم العثور على مسار واحد فقط" : "Only one route found").waitFor();
-  await page.getByText(lang === "ar" ? /الحافلات والميكروباصات/ : /Buses, microbuses or taxis serve it/).first().waitFor();
+  await page.getByText(lang === "ar" ? /استقل باص أو ميكروباص أو تاكسي/ : /Take a bus, microbus or taxi to this station/).first().waitFor();
   // 3. Standing lines.
   await page.getByText(lang === "ar" ? /يغطي مسار المترو/ : /MASAR covers the Metro, the East Nile Monorail and the LRT/).first().waitFor();
   await page.getByText(lang === "ar" ? /تُرسل إلى خدمة بحث/ : /Places you search are sent to a search service/).first().waitFor();

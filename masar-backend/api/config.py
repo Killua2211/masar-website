@@ -1,8 +1,9 @@
 """Settings for door-to-door planning, in one place so they are easy to change."""
 
 # How far (straight line) a start or destination may be from the nearest OPEN station.
-WALK_MAX_M = 1500          # up to this: a walking leg from the walking router
-UNCOVERED_MAX_M = 15000    # up to this: an "uncovered" leg (distance only). Beyond it: outside MASAR coverage
+WALK_MAX_M = 1500          # up to this: a walking leg from the walking router, counted in the total
+SHORT_UNCOVERED_MAX_M = 3000   # up to this: "uncovered", but the walking time is shown (not counted in the total)
+UNCOVERED_MAX_M = 15000    # up to this: "uncovered", distance only, no time. Beyond it: outside MASAR coverage
 STATIONS_PER_END = 3       # how many nearby stations are tried at each end
 
 # Which alternatives are worth showing.
@@ -28,11 +29,12 @@ WALK_CACHE_S = 86400
 CACHE_MAX_ENTRIES = 500
 RATE_LIMITS = {"places": (30, 60), "plan": (20, 60)}  # (requests, per seconds) per IP
 
-# The fixed texts. They never mention a bus line, a microbus line or a fare.
-UNCOVERED_EN = ("This part is too far to walk comfortably. Buses, microbuses or taxis serve it, "
-                "and MASAR doesn't cover them yet.")
-UNCOVERED_AR = ("هذا الجزء بعيد جدًا للمشي المريح. تخدمه الحافلات والميكروباصات وسيارات الأجرة، "
-                "ومسار لا يغطيها بعد.")
+# The fixed texts. They only say "bus, microbus or taxi" in general: never a line, a stop, a fare or a ride time.
+# {n} is the walking time from the walking router.
+UNCOVERED_SHORT_EN = "Walking this takes about {n} min. A short bus, microbus or taxi ride also works."
+UNCOVERED_SHORT_AR = "المشي لهذه المسافة يستغرق نحو {n} دقيقة. ويمكنك أيضًا ركوب باص أو ميكروباص أو تاكسي لمسافة قصيرة."
+UNCOVERED_LONG_EN = "Take a bus, microbus or taxi to this station. MASAR doesn't cover these yet."
+UNCOVERED_LONG_AR = "استقل باص أو ميكروباص أو تاكسي حتى هذه المحطة. مسار لا يغطي هذه الوسائل حتى الآن."
 UNCOVERED_LABEL_EN = "Not covered by MASAR"
 UNCOVERED_LABEL_AR = "غير مغطى من مسار"
 ONLY_ONE_EN = "Only one route found"

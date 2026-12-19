@@ -298,7 +298,12 @@ function AccessItem({ leg, lang }: { leg: AccessLeg; lang: string }) {
     <li className="border-s-2 border-dashed border-line ps-3">
       <p className="text-sm font-medium text-heading">
         {t("journey.coverageUncovered")}
-        <span className="ms-2 text-xs font-normal text-muted">{t("journey.uncoveredLeg", { distance: formatDistance(leg.distance_m, l) })}</span>
+        <span className="ms-2 text-xs font-normal text-muted">
+          {leg.walk_estimate_min != null
+            ? t("journey.walkLeg", { minutes: leg.walk_estimate_min, distance: formatDistance(leg.distance_m, l) }) +
+              ` (${t("journey.walkLegEstimate")})`
+            : t("journey.uncoveredLeg", { distance: formatDistance(leg.distance_m, l) })}
+        </span>
       </p>
       <p className="mt-1 text-xs leading-6 text-muted">{names}</p>
       <p className="mt-1 text-xs leading-5 text-muted">{(l === "ar" ? leg.text_ar : leg.text_en) ?? ""}</p>
