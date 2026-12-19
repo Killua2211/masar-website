@@ -14,12 +14,12 @@ import re
 import threading
 import time
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
-from . import routing
+from . import config, places, plan as planner, routing
 
 # Only these websites may call the API from a browser.
 DEFAULT_ORIGINS = [
@@ -179,3 +179,72 @@ def route(from_id: int, to_id: int):
                 warnings.append(w)
     return {"from_id": from_id, "to_id": to_id, "routes": routes, "ranking_is_firm": routing.ranking_is_firm(routes),
             "warnings": warnings}
+
+
+def _client_ip(request: Request):
+    forwarded = request.headers.get("x-forwarded-for", "")
+    return forwarded.split(",")[0].strip() or (request.client.host if request.client else "unknown")
+
+
+def _limit(name, request):
+    try:
+        places.check_rate(name, _client_ip(request))
+    except places.RateLimited:
+        raise HTTPException(429, {"kind": "rate_limited", "message": "Too many requests. Wait a minute and try again."})
+
+
+@app.get("/places")
+def find_places(request: Request, q: str = Query(min_length=1, max_length=100)):
+    """Search places in Egypt (Cairo and Giza first) through Photon. Needs at least 3 characters."""
+    _limit("places", request)
+    if len(q.strip()) < config.SEARCH_MIN_CHARS:
+        raise HTTPException(400, {"kind": "too_short", "message": f"Type at least {config.SEARCH_MIN_CHARS} characters."})
+    try:
+        return {"places": places.search_places(q)}
+    except places.GeocoderDown:
+        raise HTTPException(503, {"kind": "search_down", "message": "The place search is not available right now."})
+
+
+def _end(prefix, station, lat, lon, label):
+    if station is not None:
+        return {"station_id": station}
+    if lat is None or lon is None:
+        raise HTTPException(400, {"kind": "bad_request", "message": f"Give {prefix}_station or both {prefix}_lat and {prefix}_lon."})
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise HTTPException(400, {"kind": "bad_request", "message": "Coordinates are out of range."})
+    return {"lat": lat, "lon": lon, "label": (label or "")[:150] or None}
+
+
+@app.get("/plan")
+def plan_journey(request: Request,
+                 from_station: int | None = None, from_lat: float | None = None, from_lon: float | None = None,
+                 from_label: str | None = None,
+                 to_station: int | None = None, to_lat: float | None = None, to_lon: float | None = None,
+                 to_label: str | None = None):
+    """Door-to-door: walk (or uncovered leg) + MASAR route + walk. Each end is a station or a point."""
+    _limit("plan", request)
+    origin = _end("from", from_station, from_lat, from_lon, from_label)
+    dest = _end("to", to_station, to_lat, to_lon, to_label)
+    if origin.get("station_id") is not None and origin.get("station_id") == dest.get("station_id"):
+        raise HTTPException(400, {"kind": "bad_request", "message": "Start and destination are the same station."})
+
+    def walker(lat1, lon1, lat2, lon2):
+        return places.walk_route(lat1, lon1, lat2, lon2)
+
+    try:
+        return planner.plan(get_network(), origin, dest, walker)
+    except planner.OutsideCoverage as e:
+        return {"status": "outside_coverage", "end": e.end, "point": e.point,
+                "nearest_station": e.station, "distance_m": e.meters}
+    except routing.UnknownStation as e:
+        raise HTTPException(404, {"kind": "unknown_station", "message": str(e)})
+    except routing.NotVerified as e:
+        return {"status": "unverified", "message": e.message, "stations": e.stations}
+    except routing.NoRoute as e:
+        return {"status": "no_route", "message": str(e)}
+    except routing.MissingTimes as e:
+        return {"status": "missing_times", "message": e.message, "missing_segments": e.segments}
+    except places.WalkError as e:
+        status = 504 if e.kind == "timeout" else 503
+        raise HTTPException(status, {"kind": "walk_" + e.kind,
+                                     "message": "The walking-route service did not answer, so the walking part can't be shown."})

@@ -378,7 +378,7 @@ def _describe(net, g, path, label_):
                     change["wait_min"] = None if d["headway_min"] is None else d["headway_min"] / 2
             line = net.lines[line_id]
             legs.append({"line_id": line_id, "line_name": line["name_en"], "mode": line["mode"],
-                         "change_from_previous": change, "minutes": 0, "time_method": None,
+                         "type": line["mode"], "change_from_previous": change, "minutes": 0, "time_method": None,
                          "stations": [_station(net, station_id)], "_methods": set()})
         else:
             ride = g[nodes[i - 1]][nodes[i]]
