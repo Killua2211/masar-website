@@ -4,6 +4,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { fieldBox } from "../lib/ui";
 import { authClient } from "../lib/auth";
+import { authErrorKey } from "../lib/authErrors";
 
 type Props = { mode: "signin" | "signup" };
 
@@ -38,12 +39,12 @@ export default function AccountForm({ mode }: Props) {
         : await authClient.signIn.email({ email, password });
 
       if (error) {
-        setStatus(error.message || t("account.genericError"));
+        setStatus(t(authErrorKey(error)));
       } else {
         navigate("/");
       }
     } catch {
-      setStatus(t("account.genericError"));
+      setStatus(t("account.errUnreachable"));
     } finally {
       setBusy(false);
     }
@@ -57,9 +58,9 @@ export default function AccountForm({ mode }: Props) {
         provider: "google",
         callbackURL: `${window.location.origin}/`,
       });
-      if (error) setStatus(error.message || t("account.genericError"));
+      if (error) setStatus(t(authErrorKey(error)));
     } catch {
-      setStatus(t("account.genericError"));
+      setStatus(t("account.errUnreachable"));
     } finally {
       setBusy(false);
     }

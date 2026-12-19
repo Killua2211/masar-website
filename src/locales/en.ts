@@ -295,6 +295,12 @@ export const en = {
     resetPassword: "Reset password",
     backToSignIn: "Back to sign in",
     genericError: "Something went wrong. Please try again.",
+    errWrongPassword: "The email or password is wrong. Check them and try again.",
+    errAccountExists: "An account with this email already exists. Try signing in instead.",
+    errUnreachable: "We can't reach the sign-in service right now. Check your connection and try again in a moment.",
+    errNotVerified: "Your email isn't verified yet. Open the message we sent you and confirm it, then sign in.",
+    errPasswordShort: "The password is too short. Use at least 8 characters.",
+    errTooMany: "Too many attempts. Wait a minute and try again.",
     passwordMismatch: "The passwords don't match. Check them and try again.",
   },
 };
