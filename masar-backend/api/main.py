@@ -59,8 +59,14 @@ app.add_middleware(
 
 
 @app.get("/health")
-def health():
-    return {"status": "ok"}
+def health(request: Request):
+    """Runs a trivial query, so calling it also wakes the Neon database."""
+    try:
+        with request.app.state.pool.connection() as conn:
+            conn.execute("SELECT 1")
+    except Exception:
+        raise HTTPException(503, "Database is not reachable.")
+    return {"status": "ok", "database": "ok"}
 
 
 @app.get("/stations")

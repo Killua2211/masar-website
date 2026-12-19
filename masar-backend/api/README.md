@@ -29,7 +29,7 @@ The graph is built once at startup. After reloading the data (`load_data.py`), r
 - `GET /lines`: all lines with mode, headway and first/last train.
 - `GET /lines/{id}/stations`: the stations of one line in order, with `min_from_prev`.
 - `GET /route?from_id=11&to_id=19`: up to 3 alternatives (fastest, fewest transfers, next best). Each has the ordered stations, the line on each leg, `transfers`, `eta_min` and `warnings`.
-- `GET /health`
+- `GET /health`: runs `SELECT 1`, so it also wakes the Neon database. Use it before demos.
 
 ## How routes are timed
 
@@ -49,6 +49,8 @@ Allowed origins: `http://localhost:5173`, `http://127.0.0.1:5173` and the Vercel
 Add more with the `CORS_ORIGINS` environment variable (comma separated).
 
 ## Deploy to Render
+
+The repo root has a `render.yaml` Blueprint (free plan, root directory `masar-backend`). Secrets are not in it: you type `DATABASE_URL` and `CORS_ORIGINS` in the dashboard.
 
 1. Push the repo to GitHub. In Render: New, Web Service, pick the repo.
 2. Root directory: `masar-backend`
