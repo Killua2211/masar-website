@@ -7,6 +7,7 @@ import { authClient } from "../lib/auth";
 
 const links = [
   { to: "/", key: "nav.plan" },
+  { to: "/journey", key: "nav.journey" },
   { to: "/stations", key: "nav.stations" },
   { to: "/card", key: "nav.card" },
   { to: "/tickets", key: "nav.tickets" },

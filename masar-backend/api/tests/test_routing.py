@@ -9,7 +9,7 @@ def line(id, headway=None, group=None, name=None):
 
 
 def station(id):
-    return {"id": id, "name_en": f"S{id}", "name_ar": None}
+    return {"id": id, "name_en": f"S{id}", "name_ar": None, "lat": 30.0 + id / 100, "lon": 31.2}
 
 
 def stop(line_id, station_id, seq, minutes):
@@ -27,6 +27,7 @@ def test_single_line():
     assert route["warnings"] == []
     assert [s["id"] for s in route["stations"]] == [1, 2, 3]
     assert len(route["legs"]) == 1
+    assert route["legs"][0]["stations"][0]["lat"] == 30.01  # coordinates are returned for the map
 
 
 def test_one_transfer_costs_walk_plus_half_headway():

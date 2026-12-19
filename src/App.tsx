@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import Journey from "./pages/Journey";
 import Stations from "./pages/Stations";
 import Card from "./pages/Card";
 import Tickets from "./pages/Tickets";
@@ -57,6 +58,7 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/journey" element={<Journey />} />
           <Route path="/stations" element={<Stations />} />
           <Route path="/card" element={<RequireAuth><Card /></RequireAuth>} />
           <Route path="/tickets" element={<RequireAuth><Tickets /></RequireAuth>} />

@@ -255,4 +255,5 @@ def _describe(net, g, path, label_):
 
 def _station(net, station_id):
     s = net.stations[station_id]
-    return {"id": station_id, "name_en": s.get("name_en"), "name_ar": s.get("name_ar")}
+    return {"id": station_id, "name_en": s.get("name_en"), "name_ar": s.get("name_ar"),
+            "lat": s.get("lat"), "lon": s.get("lon")}
