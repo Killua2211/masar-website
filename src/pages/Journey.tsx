@@ -222,14 +222,17 @@ function RouteCard({
         <p className="text-[11px] font-medium uppercase tracking-[.16em] text-muted">{labels}</p>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <span className="font-serif text-3xl text-heading">
-            {route.eta_is_lower_bound && uncoveredRoles.size
-              ? t(uncoveredRoles.size === 2 ? "journey.atLeastBoth" : uncoveredRoles.has("access") ? "journey.atLeastToStation" : "journey.atLeastFromStation", { minutes: route.eta_min })
-              : route.eta_is_lower_bound
-                ? t("journey.atLeast", { minutes: route.eta_min })
-                : t("journey.minutes", { count: route.eta_min })}
+            {route.eta_is_lower_bound
+              ? t("journey.atLeast", { minutes: route.eta_min })
+              : t("journey.minutes", { count: route.eta_min })}
           </span>
           <span className="text-sm text-muted">{t("journey.transfers", { count: route.transfers })}</span>
         </p>
+        {uncoveredRoles.size ? (
+          <p className="mt-1 text-xs leading-5 text-muted">
+            {t(uncoveredRoles.size === 2 ? "journey.explainBoth" : uncoveredRoles.has("access") ? "journey.explainToStation" : "journey.explainFromStation")}
+          </p>
+        ) : null}
         <p className="mt-1 text-xs text-muted">
           {t("journey.onBoard")}
           {route.eta_is_lower_bound ? ` · ${t("journey.waitNotIncluded")}` : ""}

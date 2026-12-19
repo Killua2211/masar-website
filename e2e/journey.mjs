@@ -28,7 +28,7 @@ async function run(name, { noWebGL }) {
   await page.getByRole("combobox", { name: /from/i }).waitFor();
 
   await pick(page, /from/i, "Cairo University", "Cairo University.*Line 2"); // the line is shown next to the name
-  await pick(page, /^to/i, "Justice City", "Justice City");
+  await pick(page, /^to/i, "Justice City", "^Justice City(?!,)"); // the station, not the searched place of the same name
   await page.getByRole("button", { name: /plan journey/i }).click();
 
   // The result: "At least N min" for a trip whose waiting time is missing, plus the warnings.

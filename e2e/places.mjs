@@ -66,7 +66,7 @@ for (const lang of ["en", "ar"]) {
 
   // 2. The card shows the "not covered" leg, the at-least headline, the note and only-one-route.
   await page.getByText(lang === "ar" ? "غير مغطى من مسار" : "Not covered by MASAR").first().waitFor({ timeout: 15000 });
-  await page.getByText(lang === "ar" ? /على الأقل 12\.8 دقيقة.*الوصول إلى المحطة \(غير مغطى\)/ : /at least 12\.8 min on masar and walking, plus getting to the station \(not covered\)/i).first().waitFor();
+  await page.getByText(lang === "ar" ? /على الأقل 12\.8 دقيقة/ : /at least 12\.8 min/i).first().waitFor();
   await page.getByText(lang === "ar" ? "تم العثور على مسار واحد فقط" : "Only one route found").waitFor();
   await page.getByText(lang === "ar" ? /استقل باصًا أو ميكروباصًا أو تاكسيًا/ : /Take a bus, microbus or taxi to this station/).first().waitFor();
   // 3. Standing lines.

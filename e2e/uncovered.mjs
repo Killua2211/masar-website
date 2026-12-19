@@ -54,6 +54,10 @@ for (const lang of ["ar", "en"]) {
     if (short) assert.match(cardText, lang === "ar" ? /مشي 25 دقيقة/ : /Walk 25 min/);
     else assert.doesNotMatch(cardText, lang === "ar" ? /مشي \d+ دقيقة/ : /Walk \d+ min/); // no walking time for the long case
     assert.match(cardText, lang === "ar" ? /على الأقل 9\.5 دقيقة/ : /at least 9\.5 min/i);
+    assert.match(cardText, lang === "ar" ? /على مسار والمشي، ولا يشمل الوصول إلى المحطة/ : /On MASAR and walking, not including getting to the station/);
+    // the headline is short now: one or two lines at 390 px
+    const h = await card.locator("span.font-serif").first().boundingBox();
+    assert.ok(h.height < 90, `headline is ${h.height}px tall`);
     if (SHOTS) await card.screenshot({ path: `${SHOTS}/card-${lang}-${name}.png` });
     console.log(`ok  ${lang} ${name}: text, "not included in the total", lower bound`);
     await ctx.close();
