@@ -5,3 +5,5 @@ dist
 .cloud-attachments/
 .DS_Store
 .freebuff
+.neon
+__pycache__/

@@ -1,0 +1,4 @@
+id,name_en,name_ar,mode,headway_min,first_train,last_train
+900,SAMPLE Metro Line,خط مترو تجريبي,metro,5,05:00,23:30
+901,SAMPLE Monorail Line,خط مونوريل تجريبي,monorail,8,06:00,23:00
+902,SAMPLE BRT Line,خط بي آر تي تجريبي,brt,10,06:00,22:00

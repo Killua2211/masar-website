@@ -1,0 +1,89 @@
+"""Load the CSV files in data/ into PostgreSQL.
+
+Usage:
+    export DATABASE_URL="postgresql://user:password@host/dbname"
+    python load_data.py
+
+Safe to run twice: it empties the tables first, then reloads everything
+inside ONE transaction. If anything fails, nothing is changed.
+"""
+import csv
+import os
+import sys
+
+import psycopg
+
+DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+
+
+def read_csv(filename):
+    """Return the rows of data/<filename> as a list of dicts.
+    Empty cells become None (which Postgres stores as NULL)."""
+    path = os.path.join(DATA_DIR, filename)
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = []
+        for row in csv.DictReader(f):
+            rows.append({k: (v.strip() if v.strip() != "" else None) for k, v in row.items()})
+    return rows
+
+
+def fail(message):
+    print(f"ERROR: {message}")
+    sys.exit(1)
+
+
+def check_references(lines, stations, line_stations, transfers):
+    """Make sure every id used in one CSV exists in the CSV it points to."""
+    line_ids = {r["id"] for r in lines}
+    station_ids = {r["id"] for r in stations}
+
+    for i, r in enumerate(line_stations, start=2):  # row 1 is the header
+        if r["line_id"] not in line_ids:
+            fail(f"line_stations.csv row {i}: line_id {r['line_id']} is not in lines.csv")
+        if r["station_id"] not in station_ids:
+            fail(f"line_stations.csv row {i}: station_id {r['station_id']} is not in stations.csv")
+
+    for i, r in enumerate(transfers, start=2):
+        for col in ("from_station", "to_station"):
+            if r[col] not in station_ids:
+                fail(f"transfers.csv row {i}: {col} {r[col]} is not in stations.csv")
+
+
+def main():
+    url = os.environ.get("DATABASE_URL")
+    if not url:
+        fail("DATABASE_URL is not set. Example: export DATABASE_URL='postgresql://user:pass@host/db'")
+
+    lines = read_csv("lines.csv")
+    stations = read_csv("stations.csv")
+    line_stations = read_csv("line_stations.csv")
+    transfers = read_csv("transfers.csv")
+
+    check_references(lines, stations, line_stations, transfers)
+
+    # "with" commits on success and rolls back if an error happens.
+    with psycopg.connect(url) as conn:
+        with conn.cursor() as cur:
+            # 1. Clear old data (one statement so the foreign keys don't complain).
+            cur.execute("TRUNCATE transfers, line_stations, stations, lines")
+
+            # 2. Insert parents first, then the tables that point to them.
+            cur.executemany(
+                "INSERT INTO lines VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(mode)s,"
+                " %(headway_min)s, %(first_train)s, %(last_train)s)", lines)
+            cur.executemany(
+                "INSERT INTO stations VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(lat)s, %(lon)s)",
+                stations)
+            cur.executemany(
+                "INSERT INTO line_stations VALUES (%(line_id)s, %(station_id)s, %(seq)s,"
+                " %(min_from_prev)s)", line_stations)
+            cur.executemany(
+                "INSERT INTO transfers VALUES (%(from_station)s, %(to_station)s, %(walk_min)s)",
+                transfers)
+
+    print(f"Loaded {len(lines)} lines, {len(stations)} stations, "
+          f"{len(line_stations)} line_stations, {len(transfers)} transfers.")
+
+
+if __name__ == "__main__":
+    main()

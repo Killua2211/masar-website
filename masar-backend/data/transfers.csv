@@ -1,0 +1,4 @@
+from_station,to_station,walk_min
+9001,9002,5
+9002,9001,5
+9002,9003,7

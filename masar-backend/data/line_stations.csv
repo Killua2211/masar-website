@@ -1,0 +1,4 @@
+line_id,station_id,seq,min_from_prev
+900,9001,1,
+900,9002,2,3
+900,9003,3,4
