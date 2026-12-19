@@ -27,13 +27,15 @@ async function run(name, { noWebGL }) {
   await page.goto(`${BASE}/journey`, { waitUntil: "load" });
   await page.getByRole("combobox", { name: /from/i }).waitFor();
 
-  await pick(page, /from/i, "Cairo University", "Cairo University");
+  await pick(page, /from/i, "Cairo University", "Cairo University.*Line 2"); // the line is shown next to the name
   await pick(page, /^to/i, "Justice City", "Justice City");
   await page.getByRole("button", { name: /plan journey/i }).click();
 
   // The result: "At least N min" for a trip whose waiting time is missing, plus the warnings.
   await page.getByText(/at least \d/i).first().waitFor({ timeout: 60000 });
   await page.getByText(/waiting time not included/i).first().waitFor();
+  await page.getByText(/riding time on board/i).first().waitFor();
+  await page.getByText(/waiting at the first station and getting to the station are not included/i).first().waitFor();
   await page.getByText(/walking times between stations are estimates/i).first().waitFor();
   await page.getByText(/travel times on this route are estimates/i).first().waitFor();
   assert.ok(await page.locator("header").count(), `${name}: header is gone`);

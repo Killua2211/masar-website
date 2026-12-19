@@ -3,7 +3,15 @@
 const DEFAULT_API_URL = "https://masar-api-nine.vercel.app";
 const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, "");
 
-export type Station = { id: number; name_en: string | null; name_ar: string | null; lat: number; lon: number };
+export type LineLabel = { name_en: string | null; name_ar: string | null };
+export type Station = {
+  id: number;
+  name_en: string | null;
+  name_ar: string | null;
+  lat: number;
+  lon: number;
+  lines?: LineLabel[]; // only in station search results
+};
 
 export type Leg = {
   line_id: number;

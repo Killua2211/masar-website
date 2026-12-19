@@ -209,6 +209,8 @@ export const en = {
     waitNotIncluded: "waiting time not included",
     notFirm: "These options are within a minute of each other and some waiting time isn't included, so neither is clearly faster.",
     mapError: "The map can't be shown on this device. The route details still work.",
+    onBoard: "riding time on board",
+    notIncluded: "Waiting at the first station and getting to the station are not included.",
     errNotFound: "We couldn't find a way to connect these two stations.",
     errUntimed:
       "We don't have travel times for part of this trip yet, so we can't give you a time. We're still collecting them.",

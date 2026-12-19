@@ -100,6 +100,11 @@ export default function StationPicker({ label, value, onChange }: Props) {
                 className="block w-full px-4 py-2 text-start text-heading hover:bg-surface2"
               >
                 {stationName(station, lang)}
+                {station.lines?.length ? (
+                  <span className="ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">
+                    {station.lines.map((l) => (lang === "ar" ? l.name_ar || l.name_en : l.name_en || l.name_ar)).join(" · ")}
+                  </span>
+                ) : null}
                 {station.name_en && station.name_ar ? (
                   <span className="ms-2 text-xs text-muted">
                     {lang === "ar" ? station.name_en : station.name_ar}

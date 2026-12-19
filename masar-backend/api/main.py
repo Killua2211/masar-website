@@ -10,6 +10,7 @@ database opens ONE connection and the first /route request builds the graph.
 Both are kept in memory, so warm requests on the same instance reuse them.
 """
 import os
+import re
 import threading
 
 from fastapi import FastAPI, HTTPException, Query
@@ -101,11 +102,27 @@ def search_stations(q: str = Query(min_length=1, max_length=100)):
     # Escape % and _ so the user's text is matched literally.
     like = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
     with get_pool().connection() as conn:
-        return conn.execute(
+        stations = conn.execute(
             """SELECT id, name_en, name_ar, lat, lon FROM stations
                WHERE status = 'open' AND (name_en ILIKE %s OR name_ar ILIKE %s)
                ORDER BY name_en NULLS LAST, id LIMIT 20""",
             (like, like)).fetchall()
+        # The lines each station is on, so the same name on two lines can be told apart.
+        by_station = {}
+        if stations:
+            rows = conn.execute(
+                """SELECT ls.station_id, l.id, l.name_en, l.name_ar, l.line_group
+                   FROM line_stations ls JOIN lines l ON l.id = ls.line_id AND l.status = 'open'
+                   WHERE ls.station_id = ANY(%s) ORDER BY l.id""",
+                ([s["id"] for s in stations],)).fetchall()
+            for r in rows:
+                label_en = r["line_group"] or r["name_en"]
+                label_ar = re.sub(r"\s*\(.*\)\s*$", "", r["name_ar"] or "") or None  # "الخط الثالث (…)" -> "الخط الثالث"
+                labels = by_station.setdefault(r["station_id"], {})
+                labels.setdefault(label_en, {"name_en": label_en, "name_ar": label_ar})
+        for st in stations:
+            st["lines"] = list(by_station.get(st["id"], {}).values())
+        return stations
 
 
 @app.get("/lines")

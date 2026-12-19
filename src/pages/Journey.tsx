@@ -205,10 +205,13 @@ function RouteCard({
           </span>
           <span className="text-sm text-muted">{t("journey.transfers", { count: route.transfers })}</span>
         </p>
-        {route.eta_is_lower_bound ? (
-          <p className="mt-1 text-xs text-muted">{t("journey.waitNotIncluded")}</p>
-        ) : null}
+        <p className="mt-1 text-xs text-muted">
+          {t("journey.onBoard")}
+          {route.eta_is_lower_bound ? ` · ${t("journey.waitNotIncluded")}` : ""}
+        </p>
       </button>
+
+      <p className="mt-2 text-xs leading-5 text-muted">{t("journey.notIncluded")}</p>
 
       {warnings.length ? (
         <ul className="mt-3 space-y-1 text-xs leading-5 text-muted">
