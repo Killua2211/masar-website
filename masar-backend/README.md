@@ -67,3 +67,7 @@ If a CSV points at a line or station that is missing, `load_data.py` stops and n
 ## Updating only statuses
 
 `python apply_status.py` shows what would change (dry run, writes nothing). Add `--apply` to write. It updates only the status and status_source columns from `data/status.csv`. `load_data.py` replaces everything, so do not use it on a database that has values not in the CSVs.
+
+## Importing headways
+
+Fill `data/headways_template.csv` (one row per line, every row needs a source_url, 0 to 15 minutes), then `python import_headways.py data/headways_filled.csv` (dry run) and add `--apply`. The script prints the one ALTER you must run first if `lines.headway_method` and `lines.headway_source` do not exist yet.

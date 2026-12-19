@@ -150,4 +150,5 @@ def route(from_id: int, to_id: int):
         for w in r["warnings"]:
             if w not in warnings:
                 warnings.append(w)
-    return {"from_id": from_id, "to_id": to_id, "routes": routes, "warnings": warnings}
+    return {"from_id": from_id, "to_id": to_id, "routes": routes, "ranking_is_firm": routing.ranking_is_firm(routes),
+            "warnings": warnings}

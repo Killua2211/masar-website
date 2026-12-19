@@ -202,3 +202,36 @@ def test_estimated_walk_time_adds_a_warning_and_counts():
     [route] = routing.find_routes(net, 1, 3)
     assert route["eta_min"] == 7.5  # 2 ride + 3.5 walk + 2 ride (no headway, so no waiting)
     assert "Walking times between stations are estimates." in route["warnings"]
+
+
+def _two_line_net(walk, headway):
+    return routing.build_network(
+        [line(1), line(2, headway=headway)], [station(1), station(2), station(3)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 2), stop(2, 2, 1, None), stop(2, 3, 2, 2)],
+        [{"from_station": 2, "to_station": 2, "walk_min": walk}])
+
+
+def test_eta_is_a_lower_bound_when_a_wait_or_walk_is_missing():
+    [route] = routing.find_routes(_two_line_net(walk=1, headway=None), 1, 3)  # waiting time missing
+    assert route["eta_is_lower_bound"] is True
+    [route] = routing.find_routes(_two_line_net(walk=None, headway=6), 1, 3)  # walking time missing
+    assert route["eta_is_lower_bound"] is True
+
+
+def test_eta_is_not_a_lower_bound_when_everything_is_known_or_there_is_no_transfer():
+    [route] = routing.find_routes(_two_line_net(walk=1, headway=6), 1, 3)
+    assert route["eta_is_lower_bound"] is False
+    assert route["eta_min"] == 8.0  # 2 + 1 walk + 3 wait + 2
+    net = routing.build_network([line(1)], [station(1), station(2)], [stop(1, 1, 1, None), stop(1, 2, 2, 2)], [])
+    [route] = routing.find_routes(net, 1, 2)
+    assert route["eta_is_lower_bound"] is False
+
+
+def test_ranking_is_not_firm_when_close_and_a_wait_is_missing():
+    close = [{"eta_min": 10.0, "eta_is_lower_bound": True}, {"eta_min": 10.4, "eta_is_lower_bound": False}]
+    assert routing.ranking_is_firm(close) is False
+    far = [{"eta_min": 10.0, "eta_is_lower_bound": True}, {"eta_min": 12.0, "eta_is_lower_bound": False}]
+    assert routing.ranking_is_firm(far) is True
+    known = [{"eta_min": 10.0, "eta_is_lower_bound": False}, {"eta_min": 10.4, "eta_is_lower_bound": False}]
+    assert routing.ranking_is_firm(known) is True
+    assert routing.ranking_is_firm(close[:1]) is True

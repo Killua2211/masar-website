@@ -66,6 +66,7 @@ export default function Journey() {
   };
 
   const routes = result?.ok ? result.routes : [];
+  const firm = result?.ok ? result.rankingFirm : true;
 
   return (
     <>
@@ -113,11 +114,13 @@ export default function Journey() {
             {result && !result.ok ? <Problem result={result} /> : null}
 
             <div className="space-y-4" aria-live="polite">
+              {!firm ? <p className="text-xs leading-5 text-muted">{t("journey.notFirm")}</p> : null}
               {routes.map((route, index) => (
                 <RouteCard
                   key={index}
                   route={route}
                   selected={index === selected}
+                  similar={!firm && index < 2}
                   onSelect={() => setSelected(index)}
                   lang={lang}
                 />
@@ -169,16 +172,18 @@ function plainWarning(text: string, t: (key: string) => string) {
 function RouteCard({
   route,
   selected,
+  similar,
   onSelect,
   lang,
 }: {
   route: RouteOption;
   selected: boolean;
+  similar: boolean;
   onSelect: () => void;
   lang: string;
 }) {
   const { t } = useTranslation();
-  const labels = route.labels.map((l) => t(`journey.label.${l}`)).join(" · ");
+  const labels = similar ? t("journey.label.similar") : route.labels.map((l) => t(`journey.label.${l}`)).join(" · ");
   const warnings = [...new Set(route.warnings.map((w) => plainWarning(w, t)))];
 
   return (
@@ -190,9 +195,16 @@ function RouteCard({
       <button type="button" onClick={onSelect} aria-pressed={selected} className="block w-full text-start">
         <p className="text-[11px] font-medium uppercase tracking-[.16em] text-muted">{labels}</p>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <span className="font-serif text-3xl text-heading">{t("journey.minutes", { count: route.eta_min })}</span>
+          <span className="font-serif text-3xl text-heading">
+            {route.eta_is_lower_bound
+              ? t("journey.atLeast", { minutes: route.eta_min })
+              : t("journey.minutes", { count: route.eta_min })}
+          </span>
           <span className="text-sm text-muted">{t("journey.transfers", { count: route.transfers })}</span>
         </p>
+        {route.eta_is_lower_bound ? (
+          <p className="mt-1 text-xs text-muted">{t("journey.waitNotIncluded")}</p>
+        ) : null}
       </button>
 
       {warnings.length ? (

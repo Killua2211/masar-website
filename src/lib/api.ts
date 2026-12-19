@@ -16,13 +16,14 @@ export type Leg = {
 export type RouteOption = {
   labels: string[];
   eta_min: number;
+  eta_is_lower_bound: boolean;
   transfers: number;
   warnings: string[];
   legs: Leg[];
 };
 
 export type PlanResult =
-  | { ok: true; routes: RouteOption[] }
+  | { ok: true; routes: RouteOption[]; rankingFirm: boolean }
   | { ok: false; kind: "same" | "notfound" | "unverified" | "untimed" | "network"; segments?: { from: string; to: string }[] };
 
 export const apiConfigured = API_URL !== "";
@@ -41,7 +42,10 @@ export async function planRoute(fromId: number, toId: number, signal: AbortSigna
     if (signal.aborted) throw error;
     return { ok: false, kind: "network" };
   }
-  if (res.ok) return { ok: true, routes: (await res.json()).routes };
+  if (res.ok) {
+    const body = await res.json();
+    return { ok: true, routes: body.routes, rankingFirm: body.ranking_is_firm !== false };
+  }
   if (res.status === 400) return { ok: false, kind: "same" };
   if (res.status === 404) {
     const body = await res.json().catch(() => null);

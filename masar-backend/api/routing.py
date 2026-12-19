@@ -340,6 +340,25 @@ def _route_key(net, g, nodes):
     return tuple(stations), frozenset(rides)
 
 
+def is_lower_bound(graph, path):
+    """True when a transfer on the path has no walk time or no headway, so the real trip takes at least the ETA."""
+    for u, v in zip(path, path[1:]):
+        d = graph[u][v]
+        if d["kind"] == "transfer" and (d["walk_min"] is None or d["headway_min"] is None):
+            return True
+    return False
+
+
+def ranking_is_firm(routes):
+    """False when the two best routes are less than 1 minute apart and either one is only a lower bound:
+    then "fastest" is not a firm result."""
+    if len(routes) < 2:
+        return True
+    a, b = routes[0], routes[1]
+    close = abs(a["eta_min"] - b["eta_min"]) < 1
+    return not (close and (a["eta_is_lower_bound"] or b["eta_is_lower_bound"]))
+
+
 def _describe(net, g, path, label_):
     nodes = path[1:-1]
     eta, transfers, warnings = eta_for_path(g, path)
@@ -372,7 +391,8 @@ def _describe(net, g, path, label_):
         methods = leg.pop("_methods")
         leg["time_method"] = (next(iter(methods)) if len(methods) == 1 else "mixed") if methods else None
 
-    return {"labels": [label_], "eta_min": eta, "transfers": transfers, "warnings": warnings,
+    return {"labels": [label_], "eta_min": eta, "eta_is_lower_bound": is_lower_bound(g, path),
+            "transfers": transfers, "warnings": warnings,
             "stations": [_station(net, s) for s in stations], "legs": legs}
 
 

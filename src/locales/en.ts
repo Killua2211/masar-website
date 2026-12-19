@@ -192,7 +192,7 @@ export const en = {
     transfers_one: "1 transfer",
     transfers_other: "{{count}} transfers",
     changeHere: "Change here",
-    label: { fastest: "Fastest", fewest_transfers: "Fewest transfers", alternative: "Another option" },
+    label: { fastest: "Fastest", fewest_transfers: "Fewest transfers", alternative: "Another option", similar: "Option" },
     mode: { metro: "Metro", monorail: "Monorail", lrt: "LRT", brt: "BRT" },
     warnWalk: "Walking time between lines isn't included yet.",
     warnEstimate: "Travel times on this route are estimates.",
@@ -200,6 +200,9 @@ export const en = {
     errSame: "Choose two different stations.",
     errUnverified: "Some stations between these two aren't verified yet, so we can't plan this trip.",
     warnWalkEstimate: "Walking times between stations are estimates.",
+    atLeast: "At least {{minutes}} min",
+    waitNotIncluded: "waiting time not included",
+    notFirm: "These options are within a minute of each other and some waiting time isn't included, so neither is clearly faster.",
     errNotFound: "We couldn't find a way to connect these two stations.",
     errUntimed:
       "We don't have travel times for part of this trip yet, so we can't give you a time. We're still collecting them.",

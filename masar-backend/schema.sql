@@ -17,6 +17,8 @@ CREATE TABLE lines (
     headway_min REAL CHECK (headway_min > 0),  -- minutes between vehicles
     first_train TIME,
     last_train  TIME,
+    headway_method TEXT CHECK (headway_method IN ('measured', 'timetable', 'estimate')),  -- where headway_min came from
+    headway_source TEXT,  -- link to the source of headway_min
     line_group  TEXT,  -- optional: lines that share a name (e.g. two branches of Line 3)
     -- status: open / under_construction / planned. Empty (NULL) = not checked yet. Routing uses only 'open'. unverified = listed in OSM but operating status not confirmed.
     status        TEXT CHECK (status IN ('open', 'under_construction', 'planned', 'unverified')),
