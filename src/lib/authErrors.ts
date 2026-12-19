@@ -5,7 +5,8 @@
 export function authErrorKey(error: { code?: string; status?: number; message?: string } | null | undefined): string {
   const code = (error?.code ?? "").toLowerCase();
   if (["invalid_credentials", "invalid_email_or_password", "invalid_password", "user_not_found"].includes(code)) return "account.errWrongPassword";
-  if (code.startsWith("user_already_exists") || code === "email_exists" || code === "signup_disabled_exists") return "account.errAccountExists";
+  // The Neon client reports an existing account as "validation_failed" (422) with the service message.
+  if (/already exists/i.test(error?.message ?? "") || code.startsWith("user_already_exists") || code === "email_exists" || code === "signup_disabled_exists") return "account.errAccountExists";
   if (code === "email_not_confirmed" || code === "email_not_verified") return "account.errNotVerified";
   if (code === "weak_password" || code === "password_too_short") return "account.errPasswordShort";
   if (error?.status === 429 || code === "over_request_rate_limit") return "account.errTooMany";

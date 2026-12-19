@@ -7,7 +7,7 @@ async function run(lang, label, path, fill, block) {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   await page.addInitScript((l) => localStorage.setItem("masar-lang", l), lang);
-  if (block) await page.route("**/neonauth.**/**", (r) => r.abort());
+  if (block) await page.route(/neonauth/, (r) => r.abort());
   await page.goto(BASE + path, { waitUntil: "load" });
   await fill(page);
   await page.locator('button[type="submit"]').click();
