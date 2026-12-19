@@ -1,13 +1,18 @@
-"""MASAR API. Run from the masar-backend folder:  uvicorn api.main:app --reload
+"""MASAR API. Run from the masar-backend folder:  uvicorn main:app --reload
+(the file main.py next to this folder is the Vercel entry point and imports `app` from here)
 
 Environment variables:
-  DATABASE_URL   Postgres connection string (required)
+  DATABASE_URL   Neon POOLED connection string (required)
   CORS_ORIGINS   extra allowed website origins, comma separated (optional)
+
+Serverless note: nothing is opened at startup. The first request that needs the
+database opens ONE connection and the first /route request builds the graph.
+Both are kept in memory, so warm requests on the same instance reuse them.
 """
 import os
-from contextlib import asynccontextmanager
+import threading
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
@@ -34,22 +39,41 @@ def load_network(pool):
     return routing.build_network(lines, stations, line_stations, transfers)
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    url = os.environ.get("DATABASE_URL")
-    if not url:
-        raise RuntimeError("DATABASE_URL is not set")
-    # prepare_threshold=None keeps it working with Neon's pooled connection string.
-    pool = ConnectionPool(url, min_size=1, max_size=5, open=False,
-                          kwargs={"row_factory": dict_row, "prepare_threshold": None})
-    pool.open(wait=True, timeout=30)
-    app.state.pool = pool
-    app.state.network = load_network(pool)  # graph is built once, at startup
-    yield
-    pool.close()
+# Per-instance cache: filled on first use, reused while the instance stays warm.
+_lock = threading.Lock()
+_pool = None
+_network = None
 
 
-app = FastAPI(title="MASAR API", lifespan=lifespan)
+def get_pool():
+    """One connection per instance. check_connection replaces it if Neon closed it while idle."""
+    global _pool
+    with _lock:
+        if _pool is None:
+            url = os.environ.get("DATABASE_URL")
+            if not url:
+                raise RuntimeError("DATABASE_URL is not set")
+            # prepare_threshold=None keeps it working with Neon's pooled connection string.
+            _pool = ConnectionPool(url, min_size=1, max_size=1, open=False,
+                                   check=ConnectionPool.check_connection,
+                                   kwargs={"row_factory": dict_row, "prepare_threshold": None})
+            _pool.open(wait=True, timeout=30)
+        return _pool
+
+
+def get_network():
+    """Build the route graph on the first /route request, then reuse it."""
+    global _network
+    with _lock:
+        cached = _network
+    if cached is None:
+        built = load_network(get_pool())
+        with _lock:
+            _network = cached = built
+    return cached
+
+
+app = FastAPI(title="MASAR API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -59,10 +83,10 @@ app.add_middleware(
 
 
 @app.get("/health")
-def health(request: Request):
+def health():
     """Runs a trivial query, so calling it also wakes the Neon database."""
     try:
-        with request.app.state.pool.connection() as conn:
+        with get_pool().connection() as conn:
             conn.execute("SELECT 1")
     except Exception:
         raise HTTPException(503, "Database is not reachable.")
@@ -70,11 +94,11 @@ def health(request: Request):
 
 
 @app.get("/stations")
-def search_stations(request: Request, q: str = Query(min_length=1, max_length=100)):
+def search_stations(q: str = Query(min_length=1, max_length=100)):
     """Search by English or Arabic name. Max 20 results."""
     # Escape % and _ so the user's text is matched literally.
     like = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-    with request.app.state.pool.connection() as conn:
+    with get_pool().connection() as conn:
         return conn.execute(
             """SELECT id, name_en, name_ar, lat, lon FROM stations
                WHERE name_en ILIKE %s OR name_ar ILIKE %s
@@ -83,16 +107,16 @@ def search_stations(request: Request, q: str = Query(min_length=1, max_length=10
 
 
 @app.get("/lines")
-def list_lines(request: Request):
-    with request.app.state.pool.connection() as conn:
+def list_lines():
+    with get_pool().connection() as conn:
         return conn.execute(
             """SELECT id, name_en, name_ar, mode, headway_min, first_train, last_train, line_group
                FROM lines ORDER BY id""").fetchall()
 
 
 @app.get("/lines/{line_id}/stations")
-def line_stations(request: Request, line_id: int):
-    with request.app.state.pool.connection() as conn:
+def line_stations(line_id: int):
+    with get_pool().connection() as conn:
         line = conn.execute("SELECT id, name_en, name_ar, mode FROM lines WHERE id = %s", (line_id,)).fetchone()
         if line is None:
             raise HTTPException(404, f"Line {line_id} does not exist.")
@@ -104,12 +128,12 @@ def line_stations(request: Request, line_id: int):
 
 
 @app.get("/route")
-def route(request: Request, from_id: int, to_id: int):
+def route(from_id: int, to_id: int):
     """Up to 3 alternatives: the fastest, the fewest transfers, then the next best."""
     if from_id == to_id:
         raise HTTPException(400, "from_id and to_id are the same station.")
     try:
-        routes = routing.find_routes(request.app.state.network, from_id, to_id, limit=3)
+        routes = routing.find_routes(get_network(), from_id, to_id, limit=3)
     except routing.UnknownStation as e:
         raise HTTPException(404, str(e))
     except routing.NoRoute as e:

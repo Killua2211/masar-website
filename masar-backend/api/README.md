@@ -1,11 +1,11 @@
 # MASAR API
 
 FastAPI service that reads the Postgres data (Neon) and finds routes.
-Libraries: fastapi, uvicorn, psycopg, psycopg-pool, networkx, pytest (see `../requirements.txt`).
+Libraries: fastapi, psycopg, psycopg-pool, networkx (`../requirements.txt`), plus uvicorn and pytest for local work (`../requirements-dev.txt`).
 
 ## Files
 
-- `main.py`: the web endpoints, the connection pool and CORS.
+- `main.py`: the web endpoints, the lazy connection and graph cache, and CORS. (`../main.py` is the Vercel entry point; it only imports `app` from here.)
 - `routing.py`: builds the graph and finds routes. No web or database code. The ETA is in one function, `eta_for_path`.
 - `tests/test_routing.py`: tests on a tiny fake network.
 
@@ -14,14 +14,14 @@ Libraries: fastapi, uvicorn, psycopg, psycopg-pool, networkx, pytest (see `../re
 From the `masar-backend` folder:
 
 ```
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 export DATABASE_URL="postgresql://user:password@host/dbname?sslmode=require"
 python -m pytest
-python -m uvicorn api.main:app --reload
+python -m uvicorn main:app --reload
 ```
 
 Open http://127.0.0.1:8000/docs for the interactive docs. In PowerShell use `$env:DATABASE_URL = "..."`.
-The graph is built once at startup. After reloading the data (`load_data.py`), restart the server.
+The first database call opens one connection and the first `/route` builds the graph; both stay in memory while the instance is warm. After reloading the data (`load_data.py`), restart the server (on Vercel, redeploy).
 
 ## Endpoints (all public for now)
 
@@ -48,17 +48,15 @@ Right now `min_from_prev` is empty in the data, so `/route` returns 422 for ever
 Allowed origins: `http://localhost:5173`, `http://127.0.0.1:5173` and the Vercel site (see `DEFAULT_ORIGINS` in `main.py`).
 Add more with the `CORS_ORIGINS` environment variable (comma separated).
 
-## Deploy to Render
+## Deploy to Vercel (a separate project from the website)
 
-The repo root has a `render.yaml` Blueprint (free plan, root directory `masar-backend`). Secrets are not in it: you type `DATABASE_URL` and `CORS_ORIGINS` in the dashboard.
+Files: `../main.py` (entry point), `../vercel.json`, `../requirements.txt`, `../.python-version`.
 
-1. Push the repo to GitHub. In Render: New, Web Service, pick the repo.
-2. Root directory: `masar-backend`
-3. Build command: `pip install -r requirements.txt`
-4. Start command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
-5. Environment variables:
-   - `DATABASE_URL`: your Neon connection string (the pooled one is fine).
-   - `CORS_ORIGINS`: your Vercel site and any other site, comma separated (optional if it is already in `DEFAULT_ORIGINS`).
-6. After deploy, check `https://<your-service>.onrender.com/health`.
+1. In Vercel: Add New, Project, import the `masar-website` repo again (a second project).
+2. Project name: `masar-api`. **Root Directory: `masar-backend`**. Framework Preset: FastAPI (or Other if it is not offered).
+3. Environment Variables:
+   - `DATABASE_URL`: your Neon **pooled** connection string (the host contains `-pooler`).
+   - `CORS_ORIGINS`: your website address(es), comma separated, with `https://` and no trailing slash.
+4. Deploy. Then open `https://<project>.vercel.app/health`. It should return `{"status":"ok","database":"ok"}`.
 
-Render's free plan sleeps when idle, so the first request after a pause is slow.
+Each cold start opens a new database connection, and Neon may need a moment to wake. `/health` runs `SELECT 1`, so open it before a demo.
