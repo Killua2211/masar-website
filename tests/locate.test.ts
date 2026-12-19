@@ -55,4 +55,5 @@ test("unavailable, timeout and insecure contexts are reported", async () => {
 test("distance text", () => {
   assert.equal(formatDistance(123), "120 m");
   assert.equal(formatDistance(1449), "1.4 km");
+  assert.equal(formatDistance(123, "ar"), "120 م");
 });

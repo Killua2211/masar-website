@@ -166,7 +166,7 @@ function LocateMessage({ loc, lang }: { loc: Locate; lang: "ar" | "en" }) {
     const lines = loc.station.lines?.map((l) => (lang === "ar" ? l.name_ar || l.name_en : l.name_en || l.name_ar)).join(" · ");
     text = t("journey.locate.found", {
       name: stationName(loc.station, lang) + (lines ? ` (${lines})` : ""),
-      distance: formatDistance(loc.meters),
+      distance: formatDistance(loc.meters, lang),
     });
   } else if (loc.kind !== "idle" && loc.kind !== "locating") {
     text = t(`journey.locate.${loc.kind}`);

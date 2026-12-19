@@ -68,7 +68,9 @@ export function getPosition(
   });
 }
 
-// "about 120 m" under 1 km (rounded to 10 m), "about 1.4 km" above. The number only; the words come from i18n.
-export function formatDistance(meters: number): string {
-  return meters < 1000 ? `${Math.max(10, Math.round(meters / 10) * 10)} m` : `${(meters / 1000).toFixed(1)} km`;
+// "120 m" under 1 km (rounded to 10 m), "1.4 km" above; Arabic units in Arabic. The words "about ... away" come from i18n.
+export function formatDistance(meters: number, lang: "ar" | "en" = "en"): string {
+  const m = lang === "ar" ? "م" : "m";
+  const km = lang === "ar" ? "كم" : "km";
+  return meters < 1000 ? `${Math.max(10, Math.round(meters / 10) * 10)} ${m}` : `${(meters / 1000).toFixed(1)} ${km}`;
 }

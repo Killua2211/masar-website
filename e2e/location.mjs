@@ -18,7 +18,7 @@ async function open(lang, geo) {
   const page = await ctx.newPage();
   const requests = [];
   page.on("request", (r) => requests.push(r.url()));
-  await page.addInitScript((l) => localStorage.setItem("i18nextLng", l), lang);
+  await page.addInitScript((l) => localStorage.setItem("masar-lang", l), lang);
   // Count calls to the geolocation API, to prove nothing asks for the location by itself.
   await page.addInitScript(() => {
     window.__geoCalls = 0;
@@ -28,7 +28,7 @@ async function open(lang, geo) {
   await page.goto(`${BASE}/journey`, { waitUntil: "load" });
   return { page, ctx, requests };
 }
-const button = (page) => page.getByRole("button", { name: /use my location|استخدم موقعي/ });
+const button = (page) => page.getByRole("button", { name: /use my location|استخدم موقعي/i });
 
 // 1. Nothing asks for the location until the button is tapped.
 {
@@ -72,7 +72,7 @@ const button = (page) => page.getByRole("button", { name: /use my location|اس�
 {
   const { page, ctx } = await open("ar", { latitude: 30.0528, longitude: 31.2495 });
   await button(page).click();
-  await page.getByText(/أقرب محطة.*الخط الثالث.*نحو \d+ m/).waitFor({ timeout: 30000 });
+  await page.getByText(/أقرب محطة.*الخط الثالث.*نحو \d+ م/).waitFor({ timeout: 30000 });
   await page.getByText("يبقى موقعك على جهازك ولا يُحفظ.").waitFor();
   console.log("ok  ar: nearest station, line and privacy note in Arabic");
   await ctx.close();
