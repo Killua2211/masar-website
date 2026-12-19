@@ -209,7 +209,11 @@ function RouteCard({
   lang: string;
 }) {
   const { t } = useTranslation();
-  const labels = similar ? t("journey.label.similar") : route.labels.map((l) => t(`journey.label.${l}`)).join(" · ");
+  // When two options are within a minute the ranking is not firm, so "Fastest" is not claimed. "Fewest transfers"
+  // is a count, not a ranking, so it is always shown on the option that has it.
+  const labels = similar
+    ? [t("journey.label.similar"), ...(route.labels.includes("fewest_transfers") ? [t("journey.label.fewest_transfers")] : [])].join(" · ")
+    : route.labels.map((l) => t(`journey.label.${l}`)).join(" · ");
   const warnings = [...new Set(route.warnings.map((w) => plainWarning(w, t)))];
   const uncoveredRoles = new Set(route.legs.filter(isAccess).filter((l) => l.type === "uncovered").map((l) => l.role));
 
