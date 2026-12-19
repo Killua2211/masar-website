@@ -41,27 +41,68 @@ def router(monkeypatch):
     places._cache.clear()
 
 
-def test_a_missing_table_does_not_stop_a_trip(monkeypatch, city, router):  # noqa: F811
+def test_a_missing_table_does_not_stop_a_walk(monkeypatch, router):
     missing = Store(fail=RuntimeError('relation "walk_cache" does not exist'))
     monkeypatch.setattr(places, "walk_store", missing)
-    result = planner.plan(city, pt(0, 0), {"station_id": 3}, places.walk_route)
-    assert result["routes"] and result["routes"][0]["legs"][0]["type"] == "walk"
-    assert router, "the router was used"
+    assert places.walk_route(30.0, 31.2, 30.001, 31.201, cache=True)["distance_m"] == 400
+    assert places.walk_route(30.0, 31.2, 30.002, 31.202, cache=True)["distance_m"] == 400
+    assert router
     assert missing.gets == 1, "after the first error the table is skipped, not asked again for every walk"
 
 
-def test_an_empty_table_is_asked_then_filled(monkeypatch, city, router):  # noqa: F811
+def test_a_trip_still_plans_when_the_table_is_missing(monkeypatch, city, router):  # noqa: F811
+    monkeypatch.setattr(places, "walk_store", Store(fail=RuntimeError("no table")))
+    result = planner.plan(city, pt(0, 0), {"station_id": 3}, places.walk_route)
+    assert result["routes"] and result["routes"][0]["legs"][0]["type"] == "walk"
+
+
+def test_an_empty_table_is_asked_then_filled_for_a_station_to_station_walk(monkeypatch, router):
     store = Store()
     monkeypatch.setattr(places, "walk_store", store)
-    planner.plan(city, pt(0, 0), {"station_id": 3}, places.walk_route)
-    assert store.gets >= 1 and store.puts >= 1 and store.rows
+    places.walk_route(30.0, 31.2, 30.001, 31.201, cache=True)
+    assert store.gets == 1 and store.puts == 1 and len(store.rows) == 1
+    places._cache.clear()
+    assert places.walk_route(30.0, 31.2, 30.001, 31.201, cache=True)["distance_m"] == 400
+    assert len(router) == 1, "the second walk came from the table"
+
+
+def test_a_trip_from_an_arbitrary_coordinate_writes_no_row_and_keeps_nothing(monkeypatch, city, router):  # noqa: F811
+    store = Store()
+    monkeypatch.setattr(places, "walk_store", store)
+    places._cache.clear()
+    result = planner.plan(city, pt(0, 0), {"station_id": 3}, places.walk_route)       # from a typed place or GPS point
+    assert result["routes"][0]["legs"][0]["type"] == "walk"
+    assert router, "the router was used for the walk"
+    assert store.puts == 0 and store.gets == 0 and store.rows == {}, "the table was touched"
+    assert places._cache == {}, "the memory cache kept the point"
+    # and the same for the other end of the trip
+    planner.plan(city, {"station_id": 1}, pt(6000, -300), places.walk_route)
+    assert store.puts == 0 and store.rows == {} and places._cache == {}
+
+
+def test_planner_marks_only_station_to_station_walks_as_cacheable():
+    seen = []
+    def walker(*a, cache=False):
+        seen.append(cache)
+        return {"distance_m": 10, "minutes": 1.0, "geometry": []}
+    station = {"id": 1, "lat": 30.0, "lon": 31.0}
+    other = {"id": 2, "lat": 30.001, "lon": 31.0}
+    point = {"lat": 30.0005, "lon": 31.0, "label": "typed"}
+    planner._walk(walker, (station, other), 100)
+    planner._walk(walker, (point, station), 100)
+    planner._walk(walker, (station, point), 100)
+    assert seen == [True, False, False]
 
 
 def test_a_stored_walk_is_used_without_the_router(monkeypatch, router):
     store = Store({(30.0, 31.2, 30.001, 31.201): RESULT})
     monkeypatch.setattr(places, "walk_store", store)
-    assert places.walk_route(30.0, 31.2, 30.001, 31.201) == RESULT
+    assert places.walk_route(30.0, 31.2, 30.001, 31.201, cache=True) == RESULT
     assert not router
+    # without cache=True the table is not even asked
+    store.gets = 0
+    places.walk_route(30.0, 31.2, 30.001, 31.201)
+    assert store.gets == 0 and router
 
 
 def test_no_store_at_all_still_works(monkeypatch, city, router):  # noqa: F811

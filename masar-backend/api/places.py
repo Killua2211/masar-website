@@ -184,18 +184,22 @@ def _store(call, *args):
         return None
 
 
-def walk_route(lat1, lon1, lat2, lon2):
-    """Walking route from the router: {distance_m, minutes, geometry}. Raises WalkError."""
+def walk_route(lat1, lon1, lat2, lon2, cache=False):
+    """Walking route from the router: {distance_m, minutes, geometry}. Raises WalkError.
+
+    Privacy: with cache=False (the default) nothing about these coordinates is kept after the call, neither in
+    memory nor in the walk_cache table. Only a walk between two stations may pass cache=True."""
     if os.environ.get("MASAR_FORCE_WALK_FALLBACK") == "1":  # test flag: behave as if the router answered 429
         raise WalkError("unavailable", 429, "forced for testing")
     key = ("walk", round(lat1, 5), round(lon1, 5), round(lat2, 5), round(lon2, 5))
-    cached = cache_get(key)
-    if cached is not None:
-        return cached
-    stored = _store("get", lat1, lon1, lat2, lon2)
-    if stored is not None:
-        cache_put(key, stored, config.WALK_CACHE_S)
-        return stored
+    if cache:
+        cached = cache_get(key)
+        if cached is not None:
+            return cached
+        stored = _store("get", lat1, lon1, lat2, lon2)
+        if stored is not None:
+            cache_put(key, stored, config.WALK_CACHE_S)
+            return stored
     api_key = os.environ.get("ORS_API_KEY")
     if not api_key:
         raise WalkError("not_configured")
@@ -221,6 +225,7 @@ def walk_route(lat1, lon1, lat2, lon2):
                   "geometry": feature["geometry"]["coordinates"]}
     except (KeyError, IndexError, TypeError):
         raise WalkError("unavailable")
-    cache_put(key, result, config.WALK_CACHE_S)
-    _store("put", lat1, lon1, lat2, lon2, result)
+    if cache:
+        cache_put(key, result, config.WALK_CACHE_S)
+        _store("put", lat1, lon1, lat2, lon2, result)
     return result

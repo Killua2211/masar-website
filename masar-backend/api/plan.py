@@ -48,7 +48,10 @@ def _walk(walker, ends, straight_m):
     """Walking distance and time from the router. If the router is busy or down (429, 5xx, timeout), estimate from the
     straight-line distance instead and say so. Returns (distance_m, minutes, geometry, estimated_from_distance)."""
     try:
-        w = walker(ends[0]["lat"], ends[0]["lon"], ends[1]["lat"], ends[1]["lon"])
+        coords = (ends[0]["lat"], ends[0]["lon"], ends[1]["lat"], ends[1]["lon"])
+        # Only a walk between two stations may be remembered. A walk that starts or ends at a place the person
+        # typed or at their position is used for this one answer and kept nowhere.
+        w = walker(*coords, cache=True) if all("id" in end for end in ends) else walker(*coords)
         return w["distance_m"], w["minutes"], w["geometry"], False
     except places.WalkError as e:
         if e.kind not in ("timeout", "unavailable"):
