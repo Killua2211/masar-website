@@ -95,6 +95,11 @@ export const en = {
     disclaimer: "MASAR is an academic prototype, not an official application of any transport operator. Journey times are estimates and may differ from real travel times. Confirm current services with the operator before travelling.",
     contactBody: "Questions, ideas, or feedback? Get in touch with the MASAR team.",
   },
+  errorBoundary: {
+    title: "Something went wrong.",
+    body: "The page hit an error. Reloading usually fixes it. If it keeps happening, tell us on the Contact page.",
+    reload: "Back to the home page",
+  },
   common: {
     notFound: "Page not found.",
     goHome: "Go home",
@@ -203,6 +208,7 @@ export const en = {
     atLeast: "At least {{minutes}} min",
     waitNotIncluded: "waiting time not included",
     notFirm: "These options are within a minute of each other and some waiting time isn't included, so neither is clearly faster.",
+    mapError: "The map can't be shown on this device. The route details still work.",
     errNotFound: "We couldn't find a way to connect these two stations.",
     errUntimed:
       "We don't have travel times for part of this trip yet, so we can't give you a time. We're still collecting them.",

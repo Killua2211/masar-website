@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+// The map's web worker must be an explicit file in the production build, otherwise it fails to load.
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { useTranslation } from "react-i18next";
+import { MapErrorMessage } from "./ErrorBoundary";
 import { stationName, type RouteOption } from "../lib/api";
+
+maplibregl.setWorkerUrl(workerUrl);
 
 // Brand colors: maroon and gold for the legs, dark brown for outlines.
 const LEG_COLORS = ["#4D1C31", "#AA864A"];
@@ -15,17 +20,26 @@ export default function JourneyMap({ route }: { route: RouteOption | null }) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   // Create the map once. OpenFreeMap tiles are free and need no key.
   useEffect(() => {
     if (!container.current) return;
-    const map = new maplibregl.Map({
+    let map: maplibregl.Map;
+    try {
+      map = new maplibregl.Map({
       container: container.current,
       style: "https://tiles.openfreemap.org/styles/liberty",
       center: CAIRO,
       zoom: 10,
       attributionControl: false,
-    });
+      });
+    } catch (error) {
+      // For example no WebGL: show a text message instead of crashing the page.
+      console.error("MASAR: the map could not start", error);
+      setFailed(true);
+      return;
+    }
     map.addControl(
       new maplibregl.AttributionControl({
         compact: true,
@@ -109,5 +123,6 @@ export default function JourneyMap({ route }: { route: RouteOption | null }) {
     if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 48, maxZoom: 14, duration: 600 });
   }, [route, ready, lang]);
 
+  if (failed) return <MapErrorMessage />;
   return <div ref={container} className="h-[320px] w-full overflow-hidden rounded-2xl border border-line md:h-[460px]" dir="ltr" />;
 }

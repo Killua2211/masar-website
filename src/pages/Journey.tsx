@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import PageHero from "../components/PageHero";
 import StationPicker from "../components/StationPicker";
 import JourneyMap from "../components/JourneyMap";
+import ErrorBoundary, { MapErrorMessage } from "../components/ErrorBoundary";
 import { btnPrimary } from "../lib/ui";
 import {
   apiConfigured,
@@ -128,7 +129,9 @@ export default function Journey() {
             </div>
           </div>
 
-          <JourneyMap route={routes[selected] ?? null} />
+          <ErrorBoundary fallback={<MapErrorMessage />}>
+            <JourneyMap route={routes[selected] ?? null} />
+          </ErrorBoundary>
         </div>
       </section>
     </>
@@ -224,7 +227,7 @@ function RouteCard({
             <p className="text-sm font-medium text-heading">
               {leg.line_name}
               <span className="ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] font-normal text-muted">
-                {t(`journey.mode.${leg.mode}`)}
+                {t(`journey.mode.${leg.mode}`, { defaultValue: leg.mode })}
               </span>
             </p>
             <p className="mt-1 text-xs leading-6 text-muted">
