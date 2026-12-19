@@ -21,9 +21,11 @@ class GeocoderDown(Exception):
 class WalkError(Exception):
     """kind: not_configured, timeout, unavailable, no_route"""
 
-    def __init__(self, kind):
+    def __init__(self, kind, status=None, message=None):
         super().__init__(kind)
         self.kind = kind
+        self.status = status    # HTTP status the walking service answered with, if any
+        self.message = message  # first line of its error message (never contains the key)
 
 
 class RateLimited(Exception):
@@ -124,6 +126,21 @@ def parse_photon(data):
 
 # ---------------------------------------------------------------- walking routes
 
+def _first_line(error, api_key):
+    """First line of the walking service's error body, with the key removed, for diagnosing failures."""
+    try:
+        body = error.read(500).decode("utf-8", "replace")
+        try:
+            data = json.loads(body)
+            body = str(data.get("error", {}).get("message") if isinstance(data.get("error"), dict) else data.get("error") or data)
+        except ValueError:
+            pass
+        line = (body.strip().splitlines() or [""])[0]
+    except Exception:
+        return None
+    return line.replace(api_key, "[key]")[:160]
+
+
 def walk_route(lat1, lon1, lat2, lon2):
     """Walking route from the router: {distance_m, minutes, geometry}. Raises WalkError."""
     key = ("walk", round(lat1, 5), round(lon1, 5), round(lat2, 5), round(lon2, 5))
@@ -140,7 +157,7 @@ def walk_route(lat1, lon1, lat2, lon2):
         data = _fetch_json(request)
     except urllib.error.HTTPError as e:
         # 404 / 2010: no walkable road near one of the points. Other codes: the service is unhappy.
-        raise WalkError("no_route" if e.code in (404, 400) else "unavailable")
+        raise WalkError("no_route" if e.code in (404, 400) else "unavailable", e.code, _first_line(e, api_key))
     except TimeoutError:
         raise WalkError("timeout")
     except urllib.error.URLError as e:

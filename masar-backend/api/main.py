@@ -246,5 +246,9 @@ def plan_journey(request: Request,
         return {"status": "missing_times", "message": e.message, "missing_segments": e.segments}
     except places.WalkError as e:
         status = 504 if e.kind == "timeout" else 503
-        raise HTTPException(status, {"kind": "walk_" + e.kind,
-                                     "message": "The walking-route service did not answer, so the walking part can't be shown."})
+        detail = {"kind": "walk_" + e.kind,
+                  "message": "The walking-route service did not answer, so the walking part can't be shown."}
+        if e.status:
+            detail["upstream_status"] = e.status
+            detail["upstream_message"] = e.message
+        raise HTTPException(status, detail)

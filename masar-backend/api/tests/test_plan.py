@@ -292,3 +292,17 @@ def test_the_fastest_route_is_kept_even_with_more_transfers():
     labels = sum((r["labels"] for r in result["routes"]), [])
     assert "fastest" in labels and "fewest_transfers" in labels
     assert result["routes"][0]["labels"][0] == "fastest"
+
+
+def test_walk_error_carries_the_status_but_never_the_key(monkeypatch):
+    import io
+    places._cache.clear()
+    monkeypatch.setenv("ORS_API_KEY", "secret-key-123")
+    body = io.BytesIO(b'{"error": {"code": 2003, "message": "Access to this API has been disallowed (secret-key-123)"}}')
+    def forbidden(*a, **k):
+        raise urllib.error.HTTPError("https://x", 403, "Forbidden", {}, body)
+    monkeypatch.setattr(places.urllib.request, "urlopen", forbidden)
+    with pytest.raises(places.WalkError) as e:
+        places.walk_route(30.0, 31.2, 30.01, 31.2)
+    assert e.value.kind == "unavailable" and e.value.status == 403
+    assert "secret-key-123" not in (e.value.message or "") and "[key]" in e.value.message
