@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ThemeToggle from "./ThemeToggle";
+import { authClient } from "../lib/auth";
 
 const links = [
   { to: "/", key: "nav.plan" },
@@ -15,6 +16,9 @@ export default function Header() {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { data: session } = authClient.useSession();
+  const user = session?.user;
+  const signOut = () => void authClient.signOut();
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
     on();
@@ -78,6 +82,21 @@ export default function Header() {
             <span className={lang === "ar" ? "font-semibold text-heading" : "text-muted"}>عربي</span>
           </button>
 
+          {user ? (
+            <>
+              <span className="hidden max-w-[140px] truncate text-[13px] text-muted xl:inline">
+                {user.name || user.email}
+              </span>
+              <button
+                type="button"
+                onClick={signOut}
+                className="hidden whitespace-nowrap rounded-md border border-line bg-surface px-3 py-2 text-[13px] text-muted transition-colors hover:border-gold hover:text-heading xl:inline"
+              >
+                {t("nav.signout")}
+              </button>
+            </>
+          ) : (
+            <>
           <NavLink
             to="/signin"
             className={({ isActive }) =>
@@ -101,6 +120,9 @@ export default function Header() {
             {t("nav.signup")}
             <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
           </NavLink>
+
+            </>
+          )}
 
           <button
             type="button"
@@ -134,6 +156,19 @@ export default function Header() {
                 {t(l.key)}
               </NavLink>
             ))}
+            {user ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  signOut();
+                }}
+                className="my-0.5 rounded-lg border-s-2 border-transparent px-3 py-3 text-start text-sm text-muted transition-colors hover:bg-surface2 hover:text-heading"
+              >
+                {t("nav.signout")} ({user.name || user.email})
+              </button>
+            ) : (
+              <>
             <NavLink
               to="/signin"
               onClick={() => setOpen(false)}
@@ -160,6 +195,8 @@ export default function Header() {
             >
               {t("nav.signup")}
             </NavLink>
+              </>
+            )}
           </nav>
         </div>
       ) : null}

@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { fieldBox } from "../lib/ui";
+import { authClient } from "../lib/auth";
 
 type Props = { mode: "signin" | "signup" };
 
@@ -11,22 +12,58 @@ export default function AccountForm({ mode }: Props) {
   const isSignUp = mode === "signup";
   const [showPassword, setShowPassword] = useState(false);
   const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  const navigate = useNavigate();
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const values = new FormData(event.currentTarget);
+    const email = String(values.get("email"));
+    const password = String(values.get("password"));
 
-    if (isSignUp) {
-      const values = new FormData(event.currentTarget);
-      if (values.get("password") !== values.get("confirmPassword")) {
-        setStatus(t("account.passwordMismatch"));
-        return;
-      }
+    if (isSignUp && password !== values.get("confirmPassword")) {
+      setStatus(t("account.passwordMismatch"));
+      return;
     }
 
-    setStatus(t("account.notConnected"));
+    setBusy(true);
+    setStatus("");
+    try {
+      const { error } = isSignUp
+        ? await authClient.signUp.email({
+            email,
+            password,
+            name: `${values.get("firstName")} ${values.get("lastName")}`.trim(),
+          })
+        : await authClient.signIn.email({ email, password });
+
+      if (error) {
+        setStatus(error.message || t("account.genericError"));
+      } else {
+        navigate("/");
+      }
+    } catch {
+      setStatus(t("account.genericError"));
+    } finally {
+      setBusy(false);
+    }
   };
 
-  const showProviderNotice = () => setStatus(t("account.providerNotConnected"));
+  const signInWithGoogle = async () => {
+    setBusy(true);
+    setStatus("");
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: `${window.location.origin}/`,
+      });
+      if (error) setStatus(error.message || t("account.genericError"));
+    } catch {
+      setStatus(t("account.genericError"));
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
     <section className="mx-auto grid w-full max-w-[1164px] gap-8 px-5 pb-14 pt-10 md:px-0 lg:grid-cols-[535px_minmax(0,1fr)] lg:gap-[90px] lg:pt-[62px]">
@@ -121,8 +158,9 @@ export default function AccountForm({ mode }: Props) {
           <div className="mt-6 grid gap-3">
             <button
               type="button"
-              onClick={showProviderNotice}
-              className="relative flex w-full items-center justify-center rounded-lg border border-line bg-surface px-4 py-3 text-sm text-heading transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-surface2 hover:shadow-sm active:translate-y-0"
+              onClick={signInWithGoogle}
+              disabled={busy}
+              className="relative flex w-full items-center justify-center rounded-lg border border-line bg-surface px-4 py-3 text-sm text-heading transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-surface2 hover:shadow-sm active:translate-y-0 disabled:opacity-60"
             >
               <svg
                 viewBox="0 0 48 48"
@@ -147,20 +185,6 @@ export default function AccountForm({ mode }: Props) {
                 />
               </svg>
               <span>{t("account.google")}</span>
-            </button>
-            <button
-              type="button"
-              onClick={showProviderNotice}
-              className="relative flex w-full items-center justify-center rounded-lg border border-line bg-surface px-4 py-3 text-sm text-heading transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-surface2 hover:shadow-sm active:translate-y-0"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                className="absolute start-5 h-[18px] w-[18px] fill-current"
-              >
-                <path d="M16.365 1.43c0 1.14-.416 2.295-1.25 3.463-.996 1.4-2.205 2.197-3.54 2.065-.017-.137-.027-.28-.027-.43 0-1.095.477-2.267 1.32-3.224.42-.485.954-.889 1.6-1.212.645-.316 1.254-.493 1.825-.523.05.247.072.493.072.74zm4.344 14.19c-.275.628-.6 1.207-.973 1.74-.512.732-.93 1.24-1.25 1.53-.497.475-1.03.719-1.6.733-.41 0-.902-.117-1.476-.354-.576-.237-1.105-.353-1.588-.353-.506 0-1.05.116-1.636.353-.586.237-1.06.36-1.42.372-.548.025-1.094-.226-1.64-.75-.346-.306-.782-.833-1.306-1.58-.563-.8-1.026-1.73-1.39-2.79-.389-1.141-.583-2.246-.583-3.314 0-1.223.265-2.279.795-3.166.416-.702.974-1.257 1.676-1.664.702-.407 1.462-.614 2.28-.627.448 0 1.037.14 1.77.414.73.276 1.2.416 1.407.416.155 0 .677-.164 1.56-.49.836-.303 1.542-.428 2.12-.378 1.566.126 2.745.744 3.53 1.858-1.4.848-2.092 2.034-2.078 3.556.012 1.264.468 2.315 1.37 3.151.41.39.869.69 1.376.9-.11.318-.227.62-.355.91z" />
-              </svg>
-              <span>{t("account.apple")}</span>
             </button>
           </div>
 
@@ -195,17 +219,6 @@ export default function AccountForm({ mode }: Props) {
                     />
                   </label>
                 </div>
-                <label className="block text-xs text-ink">
-                  {t("account.phone")}
-                  <input
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    placeholder={t("account.phonePlaceholder")}
-                    className={`${fieldBox} mt-2 transition-all duration-200 focus:ring-2 focus:ring-gold/20`}
-                  />
-                  <span className="mt-1 block text-[10px] text-muted">{t("account.phoneHint")}</span>
-                </label>
               </>
             ) : null}
 
@@ -260,7 +273,8 @@ export default function AccountForm({ mode }: Props) {
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-plum px-5 py-3.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-plum-hover hover:shadow-md active:translate-y-0"
+              disabled={busy}
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-plum px-5 py-3.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-plum-hover hover:shadow-md active:translate-y-0 disabled:opacity-60"
             >
               {isSignUp ? t("account.createAccount") : t("account.continue")}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -275,10 +289,6 @@ export default function AccountForm({ mode }: Props) {
               </p>
             ) : null}
           </form>
-
-          <p className="mt-5 text-start text-[11px] leading-5 text-muted">
-            {t("account.frontendOnly")}
-          </p>
 
           <p className="mt-5 text-center text-sm text-muted">
             {isSignUp ? t("account.haveAccount") : t("account.noAccount")}{" "}
