@@ -2,7 +2,7 @@
   "functions": {
     "main.py": {
       "maxDuration": 30,
-      "excludeFiles": "{data/**,scripts/**,api/tests/**,load_data.py,validate.py,schema.sql,README.md}"
+      "excludeFiles": "{data/raw/**,data/[!a]*,scripts/**,api/tests/**,load_data.py,validate.py,schema.sql,README.md}"
     }
   }
 }
