@@ -1,1 +1,6 @@
+fastapi
+uvicorn
 psycopg[binary]
+psycopg-pool
+networkx
+pytest

@@ -1,0 +1,107 @@
+"""Tests for the ETA and route finding, using a tiny fake network (no database)."""
+import pytest
+
+from api import routing
+
+
+def line(id, headway=None, group=None, name=None):
+    return {"id": id, "name_en": name or f"L{id}", "mode": "metro", "headway_min": headway, "line_group": group}
+
+
+def station(id):
+    return {"id": id, "name_en": f"S{id}", "name_ar": None}
+
+
+def stop(line_id, station_id, seq, minutes):
+    return {"line_id": line_id, "station_id": station_id, "seq": seq, "min_from_prev": minutes}
+
+
+def test_single_line():
+    # S1 --2-- S2 --3-- S3 on one line: 5 minutes, no transfers.
+    net = routing.build_network(
+        [line(1)], [station(1), station(2), station(3)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 2), stop(1, 3, 3, 3)], [])
+    [route] = routing.find_routes(net, 1, 3)
+    assert route["eta_min"] == 5
+    assert route["transfers"] == 0
+    assert route["warnings"] == []
+    assert [s["id"] for s in route["stations"]] == [1, 2, 3]
+    assert len(route["legs"]) == 1
+
+
+def test_one_transfer_costs_walk_plus_half_headway():
+    # L1: S1-S2 (4 min). Walk S2 -> S3 (3 min). L2 (headway 10): S3-S4 (6 min).
+    net = routing.build_network(
+        [line(1, headway=6), line(2, headway=10)],
+        [station(i) for i in (1, 2, 3, 4)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 4), stop(2, 3, 1, None), stop(2, 4, 2, 6)],
+        [{"from_station": 2, "to_station": 3, "walk_min": 3}])
+    route = routing.find_routes(net, 1, 4)[0]
+    assert route["transfers"] == 1
+    assert route["eta_min"] == 4 + 3 + 10 / 2 + 6  # 18
+    assert route["warnings"] == []
+    assert [leg["line_id"] for leg in route["legs"]] == [1, 2]
+    assert route["legs"][1]["change_from_previous"]["type"] == "transfer"
+
+
+def test_branch_change_has_no_penalty():
+    # Lines 1 and 2 are two branches of "Line A" and share S2.
+    # S1-S2 on line 1 (3 min), then S2-S3 on line 2 (4 min). Not a transfer.
+    net = routing.build_network(
+        [line(1, headway=8, group="Line A"), line(2, headway=8, group="Line A")],
+        [station(i) for i in (1, 2, 3)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 3), stop(2, 2, 1, None), stop(2, 3, 2, 4)], [])
+    route = routing.find_routes(net, 1, 3)[0]
+    assert route["transfers"] == 0
+    assert route["eta_min"] == 7
+    assert route["warnings"] == []
+    assert route["legs"][1]["change_from_previous"]["type"] == "branch"
+
+
+def test_transfer_with_missing_walk_and_headway_warns_and_excludes_them():
+    net = routing.build_network(
+        [line(1), line(2, headway=None)],
+        [station(i) for i in (1, 2, 3, 4)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 4), stop(2, 3, 1, None), stop(2, 4, 2, 6)],
+        [{"from_station": 2, "to_station": 3, "walk_min": None}])
+    route = routing.find_routes(net, 1, 4)[0]
+    assert route["eta_min"] == 10  # 4 + 6, nothing guessed for the transfer
+    assert route["transfers"] == 1
+    assert len(route["warnings"]) == 2
+    assert any("Walking time missing" in w for w in route["warnings"])
+    assert any("Headway missing" in w for w in route["warnings"])
+
+
+def test_missing_travel_time_is_never_zero():
+    # The S2 -> S3 segment has no time. It must not be treated as 0 minutes.
+    net = routing.build_network(
+        [line(1)], [station(1), station(2), station(3)],
+        [stop(1, 1, 1, None), stop(1, 2, 2, 2), stop(1, 3, 3, None)], [])
+    with pytest.raises(routing.MissingTimes) as err:
+        routing.find_routes(net, 1, 3)
+    assert "S2 -> S3" in err.value.message
+    assert err.value.segments == [{"line_id": 1, "from": "S2", "to": "S3"}]
+
+
+def test_unknown_station_and_no_connection():
+    net = routing.build_network([line(1), line(2)], [station(1), station(2), station(3), station(4)],
+                                [stop(1, 1, 1, None), stop(1, 2, 2, 1), stop(2, 3, 1, None), stop(2, 4, 2, 1)], [])
+    with pytest.raises(routing.UnknownStation):
+        routing.find_routes(net, 1, 99)
+    with pytest.raises(routing.NoRoute):
+        routing.find_routes(net, 1, 4)
+
+
+def test_fewest_transfers_vs_fastest():
+    # Direct line 1: S1 -> S4 takes 20. Faster with a transfer: line 2 + walk, total 9.
+    net = routing.build_network(
+        [line(1, headway=4), line(2, headway=4)],
+        [station(i) for i in (1, 2, 3, 4, 5)],
+        [stop(1, 1, 1, None), stop(1, 4, 2, 20),
+         stop(2, 1, 1, None), stop(2, 5, 2, 3), stop(2, 2, 3, 2)],
+        [{"from_station": 2, "to_station": 4, "walk_min": 2}])
+    routes = routing.find_routes(net, 1, 4)
+    by_label = {label: r for r in routes for label in r["labels"]}
+    assert by_label["fastest"]["transfers"] == 1
+    assert by_label["fastest"]["eta_min"] < by_label["fewest_transfers"]["eta_min"]
+    assert by_label["fewest_transfers"]["transfers"] == 0
