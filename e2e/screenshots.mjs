@@ -77,7 +77,8 @@ for (const lang of ["en", "ar"]) {
 
   // 4. Fallback card (walking router forced to fail; the plan comes from the real network)
   ({ ctx, page } = await newPage(lang));
-  await page.route("**/plan?*", (r) => r.fulfill({ json: FALLBACK, headers: { "access-control-allow-origin": "*" } }));
+  const planCors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST" };
+  await page.route("**/plan", (r) => r.request().method() === "OPTIONS" ? r.fulfill({ status: 204, headers: planCors }) : r.fulfill({ json: FALLBACK, headers: planCors }));
   await page.route("**/places?*", (r) => r.fulfill({ json: { places: [{ label: "Zamalek", lat: 30.0626, lon: 31.2197 }, { label: "Heliopolis Square", lat: 30.0905, lon: 31.3226 }] }, headers: { "access-control-allow-origin": "*" } }));
   await page.goto(`${BASE}/journey`, { waitUntil: "load" });
   await page.getByRole("combobox").nth(0).fill("Zamalek");

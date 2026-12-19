@@ -37,7 +37,8 @@ for (const lang of ["ar", "en"]) {
     await page.addInitScript((l) => localStorage.setItem("masar-lang", l), lang);
     await page.route("**/stations?*", (r) => r.fulfill({ json: [{ ...sadat, status: "open", lines: [{ name_en: "Line 1", name_ar: "الخط الأول" }] }], headers: cors }));
     await page.route("**/places?*", (r) => r.fulfill({ json: { places: [{ label: "Start", lat: 30.17, lon: 31.24 }] }, headers: cors }));
-    await page.route("**/plan?*", (r) => r.fulfill({ json: { status: "ok", ranking_is_firm: true, message: { code: "only_one_route" }, routes: [route(short)] }, headers: cors }));
+    const planCors = { ...cors, "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST" };
+    await page.route("**/plan", (r) => r.request().method() === "OPTIONS" ? r.fulfill({ status: 204, headers: planCors }) : r.fulfill({ json: { status: "ok", ranking_is_firm: true, message: { code: "only_one_route" }, routes: [route(short)] }, headers: planCors }));
     await page.goto(`${BASE}/journey`, { waitUntil: "load" });
     await page.getByRole("combobox", { name: lang === "ar" ? /من/ : /^from/i }).fill("Start");
     await page.getByRole("button", { name: /^Start$/ }).click();

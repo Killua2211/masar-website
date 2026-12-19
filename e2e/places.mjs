@@ -34,22 +34,27 @@ const okRoute = (legs, bound) => ({
 async function open(lang, handlers) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
   const page = await ctx.newPage();
-  const urls = [];
+  const urls = [], plans = [];
   page.on("request", (r) => urls.push(r.url()));
   await page.addInitScript((l) => localStorage.setItem("masar-lang", l), lang);
   await page.route("**/places?*", (r) =>
     r.fulfill({ json: { places: [{ label: "Tahrir Square, Cairo", lat: 30.046, lon: 31.236 }] }, headers: { "access-control-allow-origin": "*" } }));
   await page.route("**/stations?*", (r) =>
     r.fulfill({ json: [{ ...sadat, status: "open", lines: [{ name_en: "Line 1", name_ar: "الخط الأول" }] }], headers: { "access-control-allow-origin": "*" } }));
-  await page.route("**/plan?*", (r) => r.fulfill({ json: handlers(r.request().url()), headers: { "access-control-allow-origin": "*" } }));
+  await page.route("**/plan", (r) => {
+    const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST" };
+    if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: cors });
+    plans.push(r.request().postData());
+    return r.fulfill({ json: handlers(r.request().url()), headers: cors });
+  });
   await page.goto(`${BASE}/journey`, { waitUntil: "load" });
-  return { page, ctx, urls };
+  return { page, ctx, urls, plans };
 }
 const box = (page, name) => page.getByRole("combobox", { name });
 
 for (const lang of ["en", "ar"]) {
   // 1. Search as you type: nothing before 3 characters, a place after.
-  const { page, ctx, urls } = await open(lang, () => ({
+  const { page, ctx, urls, plans } = await open(lang, () => ({
     status: "ok", ranking_is_firm: true, message: { code: "only_one_route" }, routes: [okRoute([uncovered, metro, walk], true)],
   }));
   const to = box(page, lang === "ar" ? /إلى/ : /^to/i);
@@ -71,9 +76,11 @@ for (const lang of ["en", "ar"]) {
   await page.getByText(lang === "ar" ? /استقل باصًا أو ميكروباصًا أو تاكسيًا/ : /Take a bus, microbus or taxi to this station/).first().waitFor();
   // 3. Standing lines.
   await page.getByText(lang === "ar" ? /يغطي مسار المترو/ : /MASAR covers the Metro, the East Nile Monorail and the LRT/).first().waitFor();
-  await page.getByText(lang === "ar" ? /تُرسل إلى خدمة بحث/ : /Places you search are sent to a search service/).first().waitFor();
+  await page.getByText(lang === "ar" ? /خدمتي البحث ومسارات المشي/ : /sent to search and walking-route services/).first().waitFor();
   await page.getByText(lang === "ar" ? /openrouteservice\.org/ : /openrouteservice\.org/).first().waitFor();
-  assert.ok(urls.some((u) => /\/plan\?.*to_lat=30\.046.*to_label=Tahrir/.test(u) && /from_station=19/.test(u)), "plan call");
+  const sent = plans.map((p) => JSON.parse(p));
+  assert.ok(sent.some((b) => b.to_lat === 30.046 && b.to_label?.startsWith("Tahrir") && b.from_station === 19), "plan call body");
+  assert.ok(!urls.some((u) => /\/plan\?|to_lat|from_lat/.test(u)), "coordinates must not be in any URL");
   console.log(`ok  ${lang}: place search (3+ chars), uncovered leg, at-least text, notes`);
   await ctx.close();
 }

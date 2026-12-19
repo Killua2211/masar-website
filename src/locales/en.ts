@@ -221,7 +221,7 @@ export const en = {
     locate: {
       button: "Use my location",
       locating: "Finding your location...",
-      privacy: "Your location stays on your device and isn't saved.",
+      privacy: "Your location is used only to plan this trip. MASAR doesn't save it.",
       found: "Nearest station: {{name}}, about {{distance}} away (straight-line, approximate).",
       none: "No MASAR station near you",
       denied: "Location permission was denied. Allow it in your browser settings, or type a station.",
@@ -252,7 +252,7 @@ export const en = {
     warnUncovered: "Part of this trip is not covered by MASAR. The time shown doesn't include it.",
     warnWalkFallback: "Walking times were estimated from distance because the walking-route service was busy.",
     warnWalkPlain: "Walking times are estimates.",
-    privacyPlaces: "Places you search are sent to a search service to find them. Your location isn't saved.",
+    privacyPlaces: "Places you search, and the walk from them to a station, are sent to search and walking-route services. MASAR doesn't save them.",
     attribution: "Map and place data © OpenStreetMap contributors. Place search by Photon, walking routes by openrouteservice.org.",
     uncoveredNotCounted: "This leg is not included in the total.",
     errNotFound: "We couldn't find a way to connect these two stations.",

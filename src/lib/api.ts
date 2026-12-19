@@ -115,13 +115,17 @@ export async function fetchAllStations(signal: AbortSignal): Promise<Station[]> 
 
 // Door to door: each end is a station or a searched place. Only places the user chose to search for are sent.
 export async function planRoute(from: Point, to: Point, signal: AbortSignal): Promise<PlanResult> {
+  // The trip goes in a POST body, so coordinates never appear in a URL (URLs end up in server logs).
   const end = (prefix: string, p: Point) =>
-    isPlace(p)
-      ? `${prefix}_lat=${p.lat}&${prefix}_lon=${p.lon}&${prefix}_label=${encodeURIComponent(p.label)}`
-      : `${prefix}_station=${p.id}`;
+    isPlace(p) ? { [`${prefix}_lat`]: p.lat, [`${prefix}_lon`]: p.lon, [`${prefix}_label`]: p.label } : { [`${prefix}_station`]: p.id };
   let res: Response;
   try {
-    res = await fetch(`${API_URL}/plan?${end("from", from)}&${end("to", to)}`, { signal });
+    res = await fetch(`${API_URL}/plan`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...end("from", from), ...end("to", to) }),
+      signal,
+    });
   } catch (error) {
     if (signal.aborted) throw error;
     return { ok: false, kind: "network" };

@@ -6,7 +6,7 @@ import pytest
 from api import config, main, places
 
 
-def call(path, query="", headers=None, method="GET"):
+def call(path, query="", headers=None, method="GET", body=b""):
     """Run one request through the whole app (middleware included) and return (status, headers, body)."""
     scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": method, "scheme": "https",
              "path": path, "raw_path": path.encode(), "query_string": query.encode(), "root_path": "",
@@ -15,7 +15,7 @@ def call(path, query="", headers=None, method="GET"):
     out = {"status": None, "headers": {}, "body": b""}
 
     async def receive():
-        return {"type": "http.request", "body": b"", "more_body": False}
+        return {"type": "http.request", "body": body, "more_body": False}
 
     async def send(message):
         if message["type"] == "http.response.start":
@@ -98,3 +98,33 @@ def test_cors_allows_the_website_and_localhost_only():
     bad = call("/health", headers={"Origin": "https://evil.example"})[1]
     assert ok.get("access-control-allow-origin") == "https://masar-website-zeta.vercel.app"
     assert "access-control-allow-origin" not in bad
+
+
+def test_post_plan_takes_the_trip_in_the_body_and_the_url_has_no_coordinates(monkeypatch):
+    import json
+    sent = {}
+
+    def fake_plan(net, origin, dest, walker):
+        sent.update(origin=origin, dest=dest)
+        return {"status": "ok", "routes": []}
+    monkeypatch.setattr(main.planner, "plan", fake_plan)
+    monkeypatch.setattr(main, "get_network", lambda: None)
+    payload = json.dumps({"from_lat": 30.05, "from_lon": 31.23, "from_label": "a\u0000b", "to_station": 1}).encode()
+    status, headers, body = call("/plan", method="POST", body=payload,
+                                 headers={"content-type": "application/json", "origin": "https://masar-website-zeta.vercel.app"})
+    assert status == 200 and '"ok"' in body
+    assert sent["origin"] == {"lat": 30.05, "lon": 31.23, "label": "ab"} and sent["dest"] == {"station_id": 1}
+    assert headers["access-control-allow-origin"] == "https://masar-website-zeta.vercel.app"
+
+
+def test_post_plan_preflight_is_allowed():
+    status, headers, _ = call("/plan", method="OPTIONS", headers={
+        "origin": "https://masar-website-zeta.vercel.app", "access-control-request-method": "POST",
+        "access-control-request-headers": "content-type"})
+    assert status == 200 and "POST" in headers["access-control-allow-methods"]
+
+
+def test_post_plan_bad_coordinates_are_a_400():
+    status, _, _ = call("/plan", method="POST", body=b'{"from_lat": 99, "from_lon": 31, "to_station": 1}',
+                        headers={"content-type": "application/json"})
+    assert status == 400

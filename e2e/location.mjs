@@ -40,7 +40,7 @@ const button = (page) => page.getByRole("button", { name: /use my location|اس�
   await page.getByText(/nearest station: attaba.*line 3.*about \d+ m away.*approximate/i).waitFor({ timeout: 30000 });
   assert.equal(await page.evaluate(() => window.__geoCalls), 1);
   assert.match(await page.getByRole("combobox", { name: /from/i }).inputValue(), /attaba/i);
-  await page.getByText(/your location stays on your device and isn't saved/i).waitFor();
+  await page.getByText(/your location is used only to plan this trip\. masar doesn't save it/i).waitFor();
   // The field can still be edited afterwards.
   await page.getByRole("combobox", { name: /from/i }).fill("Dokki");
   assert.equal(await page.getByText(/nearest station:/i).count(), 0);

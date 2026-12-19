@@ -18,6 +18,7 @@ from urllib.parse import unquote
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 from starlette.middleware.base import BaseHTTPMiddleware
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
@@ -113,7 +114,7 @@ app.add_middleware(BaseHTTPMiddleware, dispatch=guard)  # added before CORS, so 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -333,13 +334,34 @@ def _end(prefix, station, lat, lon, label):
     return {"lat": lat, "lon": lon, "label": (label or "")[:150] or None}
 
 
-@app.get("/plan")
+class PlanBody(BaseModel):
+    """The trip as a JSON body, so coordinates are not part of any URL (URLs end up in server logs)."""
+    from_station: int | None = None
+    from_lat: float | None = None
+    from_lon: float | None = None
+    from_label: str | None = None
+    to_station: int | None = None
+    to_lat: float | None = None
+    to_lon: float | None = None
+    to_label: str | None = None
+
+
+@app.post("/plan")
+def plan_journey_post(request: Request, body: PlanBody):
+    """Door-to-door trip. Preferred form: the coordinates travel in the body."""
+    clean = lambda s: s.replace("\x00", "") if s else s
+    return plan_journey(request, body.from_station, body.from_lat, body.from_lon, clean(body.from_label),
+                        body.to_station, body.to_lat, body.to_lon, clean(body.to_label))
+
+
+@app.get("/plan", deprecated=True)
 def plan_journey(request: Request,
                  from_station: int | None = None, from_lat: float | None = None, from_lon: float | None = None,
                  from_label: str | None = None,
                  to_station: int | None = None, to_lat: float | None = None, to_lon: float | None = None,
                  to_label: str | None = None):
-    """Door-to-door: walk (or uncovered leg) + MASAR route + walk. Each end is a station or a point."""
+    """Door-to-door: walk (or uncovered leg) + MASAR route + walk. Each end is a station or a point.
+    GET is deprecated (coordinates in the URL) and will be removed after the next release; use POST."""
     _limit("plan", request)
     origin = _end("from", from_station, from_lat, from_lon, from_label)
     dest = _end("to", to_station, to_lat, to_lon, to_label)
