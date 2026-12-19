@@ -1,0 +1,8 @@
+[out:json][timeout:120];
+(
+  relation["route"="bus"]["name"~"BRT|Bus Rapid|Ring Road|الدائري",i](29.75,31.05,30.45,31.95);
+  relation["route"="bus"]["network"~"BRT",i](29.75,31.05,30.45,31.95);
+);
+out body;
+>;
+out body qt;

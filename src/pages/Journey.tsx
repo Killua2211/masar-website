@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpDown } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import PageHero from "../components/PageHero";
 import StationPicker from "../components/StationPicker";
@@ -24,11 +25,22 @@ export default function Journey() {
   const [result, setResult] = useState<PlanResult | null>(null);
   const [selected, setSelected] = useState(0);
   const controller = useRef<AbortController | null>(null);
+  const arrived = useLocation().state as { from?: Station; to?: Station } | null;
 
   useEffect(() => () => controller.current?.abort(), []);
 
-  const plan = async () => {
-    if (!from || !to) return;
+  // Coming from the home page planner: fill both boxes and plan straight away.
+  useEffect(() => {
+    if (arrived?.from && arrived?.to && apiConfigured) {
+      setFrom(arrived.from);
+      setTo(arrived.to);
+      void plan(arrived.from, arrived.to);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const plan = async (start: Station | null = from, end: Station | null = to) => {
+    if (!start || !end) return;
     controller.current?.abort();
     controller.current = new AbortController();
     setLoading(true);
@@ -38,7 +50,7 @@ export default function Journey() {
     // The free server sleeps when idle, so the first call can take a while.
     const slowTimer = setTimeout(() => setSlow(true), 4000);
     try {
-      setResult(await planRoute(from.id, to.id, controller.current.signal));
+      setResult(await planRoute(start.id, end.id, controller.current.signal));
     } catch {
       /* cancelled by a newer request */
     } finally {
@@ -84,7 +96,7 @@ export default function Journey() {
               </div>
               <button
                 type="button"
-                onClick={plan}
+                onClick={() => plan()}
                 disabled={!from || !to || loading || !apiConfigured}
                 className={`${btnPrimary} mt-5 w-full justify-center py-3 disabled:opacity-60`}
               >

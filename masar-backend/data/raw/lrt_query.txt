@@ -1,0 +1,9 @@
+[out:json][timeout:120];
+(
+  relation["route"~"light_rail|train|monorail|subway"]["name"~"LRT|Light|light|Capital|العاصمة|الكهربائي|خفيف",i](29.75,31.05,30.45,31.95);
+  relation["route"~"light_rail|train"]["network"~"LRT|NAT|Light",i](29.75,31.05,30.45,31.95);
+  relation["route"~"light_rail|train"]["operator"~"NAT|Tunnels|الأنفاق",i](29.75,31.05,30.45,31.95);
+);
+out body;
+>;
+out body qt;

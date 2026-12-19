@@ -37,6 +37,7 @@ export default function Footer() {
             <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 text-sm">
               {[
                 ["/", "nav.plan"],
+                ["/journey", "nav.journey"],
                 ["/stations", "nav.stations"],
                 ["/card", "nav.card"],
                 ["/tickets", "nav.tickets"],
@@ -83,6 +84,7 @@ export default function Footer() {
           <span>MASAR · {t("brand.city")}</span>
           <span>© {year} MASAR | مسار</span>
         </div>
+        <p className="border-t border-line pt-4 text-xs leading-6 text-muted">{t("footer.disclaimer")}</p>
       </div>
     </footer>
   );
