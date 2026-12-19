@@ -20,7 +20,7 @@ SEARCH_LIMIT = 6
 
 # Outside services (keys come from environment variables, never from this file).
 PHOTON_URL = "https://photon.komoot.io/api/"
-ORS_URL = "https://api.openrouteservice.org/v2/directions/foot-walking/geojson"
+ORS_URL = "https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson"  # api.openrouteservice.org was retired (HTTP 410)
 HTTP_TIMEOUT_S = 6
 
 # Caching and limits (kept in memory, per server instance).
