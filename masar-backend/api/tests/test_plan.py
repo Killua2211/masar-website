@@ -164,10 +164,76 @@ def test_a_start_two_km_away_shows_the_walking_time_and_the_short_ride_suggestio
     assert route["eta_min"] == route["breakdown"]["masar_min"] and route["breakdown"]["walk_min"] == 0
 
 
-def test_the_3_km_cutoff(city):
-    just_under = planner.plan(city, pt(-2900, -300), {"station_id": 3}, fake_walker)["routes"][0]["legs"][0]
-    just_over = planner.plan(city, pt(-3100, -300), {"station_id": 3}, fake_walker)["routes"][0]["legs"][0]
-    assert just_under["walk_estimate_min"] and just_over["walk_estimate_min"] is None
+def counting(walker):
+    calls = []
+    def wrapped(*a):
+        calls.append(a)
+        return walker(*a)
+    wrapped.calls = calls
+    return wrapped
+
+
+def test_over_3_km_straight_line_does_not_call_the_router(city):
+    walker = counting(fake_walker)
+    leg = planner.plan(city, pt(-3100, -300), {"station_id": 3}, walker)["routes"][0]["legs"][0]
+    assert walker.calls == [] and leg["type"] == "uncovered" and leg["walk_estimate_min"] is None
+    assert leg["text_en"] == config.UNCOVERED_LONG_EN
+
+
+def test_3_km_or_less_straight_line_asks_the_router(city):
+    walker = counting(fake_walker)
+    planner.plan(city, pt(-2000, -300), {"station_id": 3}, walker)
+    assert len(walker.calls) == 1
+
+
+def test_a_long_walking_route_gets_the_bus_text_even_if_the_straight_line_is_short(city):
+    # The Maadi case: 1.96 km straight line, but the router says the walk is 7,154 m (86 min).
+    def long_walk(lat1, lon1, lat2, lon2):
+        return {"distance_m": 7154, "minutes": 85.9, "geometry": [[lon1, lat1], [lon2, lat2]]}
+    result = planner.plan(city, pt(-1955, -300), {"station_id": 3}, long_walk)
+    leg = result["routes"][0]["legs"][0]
+    assert leg["type"] == "uncovered" and leg["walk_estimate_min"] is None and leg["time_method"] is None
+    assert leg["text_en"] == config.UNCOVERED_LONG_EN and leg["text_ar"] == config.UNCOVERED_LONG_AR
+    assert "86 min" not in all_text(result) and "86 دقيقة" not in all_text(result) and "85.9" not in all_text(result)
+
+
+def test_router_distance_decides_between_walk_and_short_uncovered(city):
+    def fixed(meters):
+        return lambda lat1, lon1, lat2, lon2: {"distance_m": meters, "minutes": meters / 80, "geometry": []}
+    leg = lambda m: planner.plan(city, pt(-1000, -300), {"station_id": 3}, fixed(m))["routes"][0]["legs"][0]
+    assert leg(1400)["type"] == "walk"
+    short = leg(2200)
+    assert short["type"] == "uncovered" and short["walk_estimate_min"] == pytest.approx(27.5) and "28 min" in short["text_en"]
+    assert leg(3100)["walk_estimate_min"] is None
+
+
+@pytest.mark.parametrize("error", [places.WalkError("unavailable", 429, "Rate limit exceeded"),
+                                   places.WalkError("unavailable", 503, None), places.WalkError("timeout")])
+def test_a_busy_router_falls_back_to_a_distance_estimate(city, error):
+    def busy(*a):
+        raise error
+    result = planner.plan(city, pt(-1000, -300), {"station_id": 3}, busy)  # still returns
+    route = result["routes"][0]
+    leg = route["legs"][0]
+    straight = leg["straight_line_m"]
+    assert leg["type"] == "walk" and leg["time_method"] == "estimate" and leg["estimated_from_distance"] is True
+    assert leg["minutes"] == pytest.approx(straight * 1.3 / 80 + 1, abs=0.15)
+    assert config.WALK_FALLBACK_WARNING in route["warnings"]
+    assert config.WALK_FALLBACK_WARNING == "Walking times were estimated from distance because the walking-route service was busy."
+
+
+def test_other_walking_errors_still_stop_the_trip(city):
+    for kind in ("not_configured", "no_route"):
+        def broken(*a, kind=kind):
+            raise places.WalkError(kind)
+        with pytest.raises(places.WalkError):
+            planner.plan(city, pt(-1000, -300), {"station_id": 3}, broken)
+
+
+def test_at_most_two_stations_per_end_so_at_most_four_router_requests(city):
+    walker = counting(fake_walker)
+    planner.plan(city, pt(0, 0), pt(6000, 0), walker)
+    assert len(walker.calls) <= 2 * config.STATIONS_PER_END == 4
 
 
 def test_a_start_twenty_km_away_is_outside_coverage(city):
@@ -205,13 +271,6 @@ def test_uncovered_ends_are_only_used_when_nothing_is_walkable(city):
     # near the stations (400 m): walking legs only, never an uncovered leg
     result = planner.plan(city, pt(-400, 0), pt(6400, 0), fake_walker)
     assert all(l["type"] != "uncovered" for r in result["routes"] for l in r["legs"])
-
-
-def test_walker_failure_propagates(city):
-    def broken(*a):
-        raise places.WalkError("timeout")
-    with pytest.raises(places.WalkError):
-        planner.plan(city, pt(-1000, -300), {"station_id": 3}, broken)
 
 
 # ------------------------------------------------------------- geocoding service

@@ -205,6 +205,18 @@ def find_places(request: Request, q: str = Query(min_length=1, max_length=100), 
         raise HTTPException(503, {"kind": "search_down", "message": "The place search is not available right now."})
 
 
+@app.get("/walk-limits")
+def walk_limits(request: Request):
+    """The walking service's own rate-limit headers (limit, remaining, reset), from one tiny real request.
+    Shows quotas only; the key is never part of it."""
+    _limit("plan", request)
+    try:
+        places.walk_route(30.0444, 31.2357, 30.0450, 31.2360)  # about 70 m in central Cairo
+    except places.WalkError as e:
+        return {"ok": False, "kind": e.kind, "upstream_status": e.status, "limits": dict(places.last_limits)}
+    return {"ok": True, "limits": dict(places.last_limits)}
+
+
 def _end(prefix, station, lat, lon, label):
     if station is not None:
         return {"station_id": station}

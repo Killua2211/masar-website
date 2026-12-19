@@ -43,6 +43,7 @@ export type AccessLeg = {
   minutes: number | null; // null for "uncovered": no time is ever invented
   time_method: "estimate" | null;
   geometry: [number, number][] | null; // [lon, lat] pairs, walking legs only
+  estimated_from_distance?: boolean; // the router was busy: time estimated from the distance
   walk_estimate_min?: number | null; // uncovered legs of 1.5-3 km: walking time shown, not counted in the total
   text_en?: string;
   text_ar?: string;

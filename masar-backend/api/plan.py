@@ -10,7 +10,7 @@ Nothing here ever names a bus line, a microbus line or a fare.
 """
 import math
 
-from . import config, routing
+from . import config, places, routing
 
 
 class OutsideCoverage(Exception):
@@ -44,28 +44,47 @@ def _candidates(net, end, spec):
     return [(sid, m) for m, sid in ranked if m <= config.WALK_MAX_M][:config.STATIONS_PER_END]
 
 
+def _walk(walker, ends, straight_m):
+    """Walking distance and time from the router. If the router is busy or down (429, 5xx, timeout), estimate from the
+    straight-line distance instead and say so. Returns (distance_m, minutes, geometry, estimated_from_distance)."""
+    try:
+        w = walker(ends[0]["lat"], ends[0]["lon"], ends[1]["lat"], ends[1]["lon"])
+        return w["distance_m"], w["minutes"], w["geometry"], False
+    except places.WalkError as e:
+        if e.kind not in ("timeout", "unavailable"):
+            raise
+        distance = straight_m * config.ROAD_FACTOR
+        minutes = round(distance / config.WALK_M_PER_MIN + config.WALK_EXTRA_MIN, 1)
+        return round(distance), minutes, None, True
+
+
 def _access_leg(net, role, spec, station_id, straight_m, walker):
+    """The leg between a searched place and a station. The straight line decides whether the router is called at all
+    (over SHORT_UNCOVERED_MAX_M it is not); then the walking distance decides the type:
+      up to WALK_MAX_M              walk (counted in the total)
+      up to SHORT_UNCOVERED_MAX_M   uncovered, with the walking time and the short-ride text (not counted)
+      more                          uncovered, bus text, no walking time"""
     station = routing._station(net, station_id)
     point = {"lat": spec["lat"], "lon": spec["lon"], "label": spec.get("label")}
     ends = (point, station) if role == "access" else (station, point)
-    if straight_m <= config.WALK_MAX_M:
-        w = walker(ends[0]["lat"], ends[0]["lon"], ends[1]["lat"], ends[1]["lon"])
-        return {"type": "walk", "role": role, "from": ends[0], "to": ends[1], "distance_m": w["distance_m"],
-                "straight_line_m": round(straight_m), "minutes": w["minutes"], "time_method": "estimate",
-                "geometry": w["geometry"]}
-    leg = {"type": "uncovered", "role": role, "from": ends[0], "to": ends[1], "distance_m": round(straight_m),
-           "straight_line_m": round(straight_m), "minutes": None, "time_method": None, "geometry": None,
-           "walk_estimate_min": None, "label_en": config.UNCOVERED_LABEL_EN, "label_ar": config.UNCOVERED_LABEL_AR}
+    base = {"role": role, "from": ends[0], "to": ends[1], "straight_line_m": round(straight_m), "estimated_from_distance": False}
     if straight_m <= config.SHORT_UNCOVERED_MAX_M:
-        # Short enough to walk: show the router's walking time as information. "minutes" stays empty so the
-        # total (a lower bound) never includes it.
-        w = walker(ends[0]["lat"], ends[0]["lon"], ends[1]["lat"], ends[1]["lon"])
-        n = round(w["minutes"])
-        leg.update(walk_estimate_min=w["minutes"], time_method="estimate", distance_m=w["distance_m"],
-                   text_en=config.UNCOVERED_SHORT_EN.format(n=n), text_ar=config.UNCOVERED_SHORT_AR.format(n=n))
-    else:
-        leg.update(text_en=config.UNCOVERED_LONG_EN, text_ar=config.UNCOVERED_LONG_AR)
-    return leg
+        distance, minutes, geometry, estimated = _walk(walker, ends, straight_m)
+        base["estimated_from_distance"] = estimated
+        if distance <= config.WALK_MAX_M:
+            return {**base, "type": "walk", "distance_m": distance, "minutes": minutes, "time_method": "estimate",
+                    "geometry": geometry}
+        if distance <= config.SHORT_UNCOVERED_MAX_M:
+            n = round(minutes)
+            return {**base, "type": "uncovered", "distance_m": distance, "minutes": None, "time_method": "estimate",
+                    "geometry": None, "walk_estimate_min": minutes,
+                    "label_en": config.UNCOVERED_LABEL_EN, "label_ar": config.UNCOVERED_LABEL_AR,
+                    "text_en": config.UNCOVERED_SHORT_EN.format(n=n), "text_ar": config.UNCOVERED_SHORT_AR.format(n=n)}
+    # Too far to walk (by the straight line, or by the router's walking distance): the bus text, and no walking time.
+    return {**base, "type": "uncovered", "distance_m": round(straight_m), "minutes": None, "time_method": None,
+            "geometry": None, "walk_estimate_min": None,
+            "label_en": config.UNCOVERED_LABEL_EN, "label_ar": config.UNCOVERED_LABEL_AR,
+            "text_en": config.UNCOVERED_LONG_EN, "text_ar": config.UNCOVERED_LONG_AR}
 
 
 def _material_key(route):
@@ -137,11 +156,24 @@ def plan(net, origin, dest, walker, now_lines=None):
             warnings.append(config_walk_warning())
         if uncovered:
             warnings.append(UNCOVERED_WARNING)
+        if any(l.get("estimated_from_distance") for l in legs):
+            warnings.append(config.WALK_FALLBACK_WARNING)
         routes.append({
             "eta_min": round(m["eta_min"] + walk_min, 1), "eta_is_lower_bound": bool(reasons),
             "lower_bound_reasons": reasons, "transfers": m["transfers"], "warnings": warnings,
             "breakdown": {"walk_min": walk_min, "masar_min": m["eta_min"], "uncovered_legs": sum(l["type"] == "uncovered" for l in legs)},
             "stations": m["stations"], "legs": legs, "labels": []})
+
+    # Routes with an untimed uncovered leg cannot be compared fairly with fully covered ones. If any route is fully
+    # covered, only those are kept; if none is, only the routes through the nearest station at each end.
+    def uncovered_count(r):
+        return sum(l["type"] == "uncovered" for l in r["legs"])
+    if any(uncovered_count(r) == 0 for r in routes):
+        routes = [r for r in routes if uncovered_count(r) == 0]
+    else:
+        nearest = [(starts[0][0] if "lat" in origin else None), (ends[0][0] if "lat" in dest else None)]
+        same = [r for r in routes if (nearest[0] in (None, r["stations"][0]["id"])) and (nearest[1] in (None, r["stations"][-1]["id"]))]
+        routes = same or routes
 
     routes.sort(key=lambda r: (r["eta_min"], r["transfers"]))
     unique, seen = [], set()

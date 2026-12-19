@@ -2,9 +2,9 @@
 
 # How far (straight line) a start or destination may be from the nearest OPEN station.
 WALK_MAX_M = 1500          # up to this: a walking leg from the walking router, counted in the total
-SHORT_UNCOVERED_MAX_M = 3000   # up to this: "uncovered", but the walking time is shown (not counted in the total)
+SHORT_UNCOVERED_MAX_M = 3000   # straight line over this: no router call, bus text. Up to this the router decides (see plan.py)
 UNCOVERED_MAX_M = 15000    # up to this: "uncovered", distance only, no time. Beyond it: outside MASAR coverage
-STATIONS_PER_END = 3       # how many nearby stations are tried at each end
+STATIONS_PER_END = 2       # how many nearby stations are tried at each end (each one costs a walking-router request)
 
 # Which alternatives are worth showing.
 ALT_MAX_RATIO = 1.5            # an alternative may take at most 1.5x the fastest route's time...
@@ -28,6 +28,13 @@ GEOCODE_CACHE_S = 3600
 WALK_CACHE_S = 86400
 CACHE_MAX_ENTRIES = 500
 RATE_LIMITS = {"places": (30, 60), "plan": (20, 60)}  # (requests, per seconds) per IP
+
+# When the walking router is busy (429, 5xx, timeout) a walking time is estimated from the distance:
+# distance x ROAD_FACTOR / WALK_M_PER_MIN + WALK_EXTRA_MIN, marked time_method = "estimate".
+ROAD_FACTOR = 1.3
+WALK_M_PER_MIN = 80
+WALK_EXTRA_MIN = 1
+WALK_FALLBACK_WARNING = "Walking times were estimated from distance because the walking-route service was busy."
 
 # The fixed texts. They only say "bus, microbus or taxi" in general: never a line, a stop, a fare or a ride time.
 # {n} is the walking time from the walking router.

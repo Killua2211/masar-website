@@ -244,6 +244,7 @@ export const en = {
     errWalk: "The walking-route service didn't answer, so the walking part can't be shown. Try again in a moment.",
     errLimit: "Too many requests. Wait a minute and try again.",
     warnUncovered: "Part of this trip is not covered by MASAR. The time shown doesn't include it.",
+    warnWalkFallback: "Walking times were estimated from distance because the walking-route service was busy.",
     warnWalkPlain: "Walking times are estimates.",
     privacyPlaces: "Places you search are sent to a search service to find them. Your location isn't saved.",
     attribution: "Map and place data © OpenStreetMap contributors. Place search by Photon, walking routes by openrouteservice.org.",

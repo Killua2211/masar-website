@@ -71,9 +71,21 @@ def check_rate(name, ip):
                 _hits.pop(k, None)
 
 
+last_limits = {}  # the walking service's rate-limit headers from its latest answer (numbers only, no key)
+
+
 def _fetch_json(request):
     with urllib.request.urlopen(request, timeout=config.HTTP_TIMEOUT_S) as response:
+        _remember_limits(response.headers)
         return json.load(response)
+
+
+def _remember_limits(headers):
+    found = {k.lower(): v for k, v in headers.items() if "ratelimit" in k.lower() or "rate-limit" in k.lower() or k.lower() == "retry-after"}
+    if found:
+        with _lock:
+            last_limits.clear()
+            last_limits.update(found)
 
 
 # -------------------------------------------------------------------- geocoding
@@ -156,6 +168,7 @@ def walk_route(lat1, lon1, lat2, lon2):
     try:
         data = _fetch_json(request)
     except urllib.error.HTTPError as e:
+        _remember_limits(e.headers)
         # 404 / 2010: no walkable road near one of the points. Other codes: the service is unhappy.
         raise WalkError("no_route" if e.code in (404, 400) else "unavailable", e.code, _first_line(e, api_key))
     except TimeoutError:

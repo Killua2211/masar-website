@@ -126,13 +126,15 @@ export default function JourneyMap({ route, outside = null }: { route: RouteOpti
       if (isAccess(leg)) {
         const a = leg.from;
         const b = leg.to;
-        if (leg.type === "walk" && leg.geometry) {
+        if (leg.type === "walk") {
+          // No router geometry when the walk was estimated from the distance: draw a straight line.
+          const line = leg.geometry ?? [[a.lon, a.lat], [b.lon, b.lat]];
           legFeatures.push({
             type: "Feature",
             properties: { color: LEG_COLORS[1], kind: "walk" },
-            geometry: { type: "LineString", coordinates: leg.geometry },
+            geometry: { type: "LineString", coordinates: line },
           });
-          leg.geometry.forEach(([lon, lat]) => bounds.extend([lon, lat]));
+          line.forEach(([lon, lat]) => bounds.extend([lon, lat]));
         } else if (leg.type === "uncovered") {
           legFeatures.push({
             type: "Feature",
