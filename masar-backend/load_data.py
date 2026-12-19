@@ -69,8 +69,9 @@ def main():
 
             # 2. Insert parents first, then the tables that point to them.
             cur.executemany(
-                "INSERT INTO lines VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(mode)s,"
-                " %(headway_min)s, %(first_train)s, %(last_train)s)", lines)
+                "INSERT INTO lines (id, name_en, name_ar, mode, headway_min, first_train,"
+                " last_train, line_group) VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(mode)s,"
+                " %(headway_min)s, %(first_train)s, %(last_train)s, %(line_group)s)", lines)
             cur.executemany(
                 "INSERT INTO stations VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(lat)s, %(lon)s)",
                 stations)

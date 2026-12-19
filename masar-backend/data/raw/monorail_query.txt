@@ -1,0 +1,9 @@
+[out:json][timeout:120];
+(
+  relation["route"="monorail"](29.75,31.05,30.25,31.80);
+  node["railway"="station"]["monorail"="yes"](29.75,31.05,30.25,31.80);
+  node["station"="monorail"](29.75,31.05,30.25,31.80);
+);
+out body;
+>;
+out body qt;

@@ -13,7 +13,7 @@ import psycopg
 
 # A rectangle that roughly covers Cairo and Giza.
 LAT_MIN, LAT_MAX = 29.75, 30.25
-LON_MIN, LON_MAX = 31.05, 31.60
+LON_MIN, LON_MAX = 31.05, 31.85  # east edge covers the New Administrative Capital
 
 
 def main():

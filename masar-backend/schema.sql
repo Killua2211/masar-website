@@ -14,9 +14,10 @@ CREATE TABLE lines (
     name_ar     TEXT,
     mode        TEXT NOT NULL CHECK (mode IN ('metro', 'monorail', 'lrt', 'brt')),
     -- headway_min, first_train, last_train may be empty (NULL) until a source gives them
-    headway_min INTEGER CHECK (headway_min > 0),  -- minutes between vehicles
+    headway_min REAL CHECK (headway_min > 0),  -- minutes between vehicles
     first_train TIME,
-    last_train  TIME
+    last_train  TIME,
+    line_group  TEXT  -- optional: lines that share a name (e.g. two branches of Line 3)
 );
 
 -- One row per physical station.

@@ -1,5 +1,6 @@
-id,name_en,name_ar,mode,headway_min,first_train,last_train,source
-1,Line 1,الخط الأول,metro,,,,osm
-2,Line 2,الخط الثاني,metro,,,,osm
-3,Line 3 (Adly Mansour - Rod El Farag Axis),الخط الثالث (عدلى منصور - محور روض الفرج),metro,,,,osm
-4,Line 3 (Adly Mansour - Cairo University branch),الخط الثالث (عدلى منصور - جامعة القاهرة),metro,,,,osm
+id,name_en,name_ar,mode,headway_min,first_train,last_train,line_group,source
+1,Line 1,الخط الأول,metro,,,,Line 1,osm
+2,Line 2,الخط الثاني,metro,,,,Line 2,osm
+3,Line 3 (Adly Mansour - Rod El Farag Axis),الخط الثالث (عدلى منصور - محور روض الفرج),metro,,,,Line 3,osm
+4,Line 3 (Adly Mansour - Cairo University branch),الخط الثالث (عدلى منصور - جامعة القاهرة),metro,,,,Line 3,osm
+5,East Nile Monorail (Stadium - New Capital),خط مونوريل شرق النيل,monorail,,,,East Nile Monorail,osm

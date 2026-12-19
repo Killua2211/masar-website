@@ -1,0 +1,10601 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-19T03:52:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 7984340761,
+  "lat": 30.1121924,
+  "lon": 31.3984162,
+  "tags": {
+    "monorail": "yes",
+    "name": "TB2 & TB3",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 7984340765,
+  "lat": 30.1248681,
+  "lon": 31.4030778,
+  "tags": {
+    "monorail": "yes",
+    "name": "Air Mall",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 7984340768,
+  "lat": 30.1164661,
+  "lon": 31.4013746,
+  "tags": {
+    "monorail": "yes",
+    "name": "Car Park",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 7984340772,
+  "lat": 30.1272785,
+  "lon": 31.4032495,
+  "tags": {
+    "monorail": "yes",
+    "name": "TB1",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 8153887919,
+  "lat": 30.0080352,
+  "lon": 31.7255828,
+  "tags": {
+    "alt_name": "فندق الماسة",
+    "monorail": "yes",
+    "name": "مدينة الفنون والثقافة",
+    "name:ar": "مدينة الفنون والثقافة",
+    "name:en": "Art and Culture City",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "19",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 8153887924,
+  "lat": 30.0079394,
+  "lon": 31.7448129,
+  "tags": {
+    "alt_name": "حي الوزارات",
+    "monorail": "yes",
+    "name": "الحي الحكومي",
+    "name:ar": "الحي الحكومي",
+    "name:en": "Governmental District",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 12250242514,
+  "lat": 30.0172912,
+  "lon": 31.6891649,
+  "tags": {
+    "alt_name": "البرج الايقوني",
+    "monorail": "yes",
+    "name": "حي المال والأعمال",
+    "name:en": "Central Business District",
+    "network": "مونوريل وديان",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "18",
+    "wikidata": "Q138818847"
+  }
+},
+{
+  "type": "node",
+  "id": 12250242530,
+  "lat": 29.9953102,
+  "lon": 31.7501020,
+  "tags": {
+    "alt_name": "العاصمة الادارية",
+    "monorail": "yes",
+    "name": "مسجد مصر",
+    "name:ar": "مسجد مصر",
+    "name:en": "Misr Mosque",
+    "network": "مونوريل وديان",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "21",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 12250242531,
+  "lat": 30.0079754,
+  "lon": 31.7448167,
+  "tags": {
+    "alt_name": "حي الوزارات",
+    "monorail": "yes",
+    "name": "الحي الحكومي",
+    "name:ar": "الحي الحكومي",
+    "name:en": "Governmental District",
+    "network": "مونوريل وديان",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "20",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 12250242532,
+  "lat": 30.0080729,
+  "lon": 31.7255853,
+  "tags": {
+    "alt_name": "فندق الماسة",
+    "monorail": "yes",
+    "name": "مدينة الفنون و الثقافة",
+    "name:ar": "مدينة الفنون و الثقافة",
+    "name:en": "Arts and Culture City",
+    "network": "مونوريل وديان",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "19",
+    "station": "monorail",
+    "wikidata": "Q138818849"
+  }
+},
+{
+  "type": "node",
+  "id": 12250337774,
+  "lat": 30.0192072,
+  "lon": 31.3833207,
+  "tags": {
+    "monorail": "yes",
+    "name": "المشير طنطاوي",
+    "name:en": "Moushir Tantawi",
+    "network": "مونوريل",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "7",
+    "station": "monorail",
+    "wikidata": "Q138818834"
+  }
+},
+{
+  "type": "node",
+  "id": 12799901547,
+  "lat": 30.0628697,
+  "lon": 31.1697811,
+  "tags": {
+    "level": "2",
+    "monorail": "yes",
+    "name": "محطة الدائري",
+    "operator": "الهيئة القومية للانفاق و مقاولون العرب",
+    "public_transport": "station",
+    "railway": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 12799901548,
+  "lat": 30.0628856,
+  "lon": 31.1697833,
+  "tags": {
+    "level": "2",
+    "monorail": "yes",
+    "name": "محطة الدائري",
+    "operator": "مقاولون العرب",
+    "public_transport": "station",
+    "railway": "station"
+  }
+},
+{
+  "type": "relation",
+  "id": 11728293,
+  "members": [
+    {
+      "type": "node",
+      "ref": 1640389016,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 7984340766,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1097799466,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5287067161,
+      "role": "stop"
+    },
+    {
+      "type": "way",
+      "ref": 856302458,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 239802703,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 856302459,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "duration": "5",
+    "from": "TB1",
+    "name": "MiniMetro",
+    "public_transport:version": "2",
+    "route": "monorail",
+    "to": "TB2 & TB3",
+    "type": "route",
+    "via": "Car Park",
+    "wikidata": "Q125142832"
+  }
+},
+{
+  "type": "relation",
+  "id": 11728294,
+  "members": [
+    {
+      "type": "node",
+      "ref": 5287067161,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1097799466,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 7984340766,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1640389016,
+      "role": "stop"
+    },
+    {
+      "type": "way",
+      "ref": 856302459,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 94507202,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 856302458,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "duration": "5",
+    "from": "TB2 & TB3",
+    "name": "MiniMetro",
+    "public_transport:version": "2",
+    "route": "monorail",
+    "to": "TB1",
+    "type": "route",
+    "via": "Car Park",
+    "wikidata": "Q125142832"
+  }
+},
+{
+  "type": "relation",
+  "id": 13186211,
+  "members": [
+    {
+      "type": "node",
+      "ref": 8153781067,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 13691445047,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206848818,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206826987,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206833925,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206732996,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206762833,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206733005,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206759934,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206666398,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206658463,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204816178,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204802781,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204780997,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204760500,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204707793,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 8153887878,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204710521,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 8153887919,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 8153887924,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204326294,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 9887149546,
+      "role": "stop"
+    },
+    {
+      "type": "way",
+      "ref": 1494299304,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318991495,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318991496,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318986791,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318989140,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318989138,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318988510,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318988509,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318986792,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1492245283,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1492245284,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 876056365,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318977636,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318977635,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318972156,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318972155,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318972157,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318969943,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318969942,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318966192,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318966191,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318965026,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318965025,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318765345,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318765344,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318763175,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318763174,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318761124,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318761123,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318756547,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318756546,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318752794,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318753339,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318753341,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318752793,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318751020,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318784129,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318784130,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318751019,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318750138,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318750137,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 967833344,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318748473,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318748472,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318747618,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318747617,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318745816,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318745815,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318732495,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "colour": "#00309A",
+    "name": "خط مونوريل شرق النيل",
+    "name:en": "East Nile line: Stadium → New Capital",
+    "name:fr": "ligne de monorail du Nil oriental",
+    "network": "مونوريل القاهرة",
+    "public_transport:version": "2",
+    "route": "monorail",
+    "type": "route",
+    "wikidata": "Q138807842"
+  }
+},
+{
+  "type": "relation",
+  "id": 20384125,
+  "members": [
+    {
+      "type": "node",
+      "ref": 12204487645,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204326295,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204679423,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204679331,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204710522,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204707225,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204707792,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204760499,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204780998,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204802780,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12204816177,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206658462,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206666397,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206697336,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206733004,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206762834,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206732997,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206833926,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206826988,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206848819,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 13691445046,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 12206899290,
+      "role": "stop"
+    },
+    {
+      "type": "way",
+      "ref": 1318732492,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318732491,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318745814,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318745817,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318747616,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318747619,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318748470,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318748471,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318750134,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318750135,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318750136,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318750139,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318751018,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318784132,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318784131,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318751021,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318752792,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318753342,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318753340,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318752795,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318756544,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318756545,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318761118,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318761119,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318761120,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318761121,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318761122,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318763173,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318763176,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318765341,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318765342,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318765343,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318965023,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318965024,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318965027,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318966190,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318966193,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318969940,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318969941,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318972153,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318972154,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318977633,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318977634,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318980666,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318980668,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1492245285,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318986790,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318986793,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318988508,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318988511,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318986788,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318989137,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318991497,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318991498,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318994569,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318994570,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1318994574,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "colour": "#00309A",
+    "name": "خط مونوريل شرق النيل",
+    "name:en": "East Nile line: New Capital → Stadium",
+    "name:fr": "ligne de monorail du Nil oriental",
+    "network": "مونوريل القاهرة",
+    "network:wikidata": "Q104850852",
+    "public_transport:version": "2",
+    "route": "monorail",
+    "type": "route",
+    "wikidata": "Q138807842"
+  }
+},
+{
+  "type": "node",
+  "id": 8153781116,
+  "lat": 30.0442409,
+  "lon": 31.3258233
+},
+{
+  "type": "node",
+  "id": 12206824734,
+  "lat": 30.0448901,
+  "lon": 31.3252808
+},
+{
+  "type": "node",
+  "id": 12206824781,
+  "lat": 30.0442725,
+  "lon": 31.3258668
+},
+{
+  "type": "node",
+  "id": 7237045184,
+  "lat": 30.0489643,
+  "lon": 31.3213563
+},
+{
+  "type": "node",
+  "id": 7237119189,
+  "lat": 30.0487830,
+  "lon": 31.3214696
+},
+{
+  "type": "node",
+  "id": 8153781103,
+  "lat": 30.0513815,
+  "lon": 31.3218507
+},
+{
+  "type": "node",
+  "id": 8153781104,
+  "lat": 30.0511178,
+  "lon": 31.3210849
+},
+{
+  "type": "node",
+  "id": 8153781105,
+  "lat": 30.0509411,
+  "lon": 31.3208527
+},
+{
+  "type": "node",
+  "id": 8153781106,
+  "lat": 30.0508317,
+  "lon": 31.3207745
+},
+{
+  "type": "node",
+  "id": 8153781109,
+  "lat": 30.0503937,
+  "lon": 31.3207109
+},
+{
+  "type": "node",
+  "id": 8153781110,
+  "lat": 30.0502233,
+  "lon": 31.3207738
+},
+{
+  "type": "node",
+  "id": 8153781111,
+  "lat": 30.0494988,
+  "lon": 31.3211084
+},
+{
+  "type": "node",
+  "id": 8153781112,
+  "lat": 30.0484797,
+  "lon": 31.3217166
+},
+{
+  "type": "node",
+  "id": 8153781113,
+  "lat": 30.0474600,
+  "lon": 31.3226868
+},
+{
+  "type": "node",
+  "id": 8153781114,
+  "lat": 30.0466615,
+  "lon": 31.3234700
+},
+{
+  "type": "node",
+  "id": 8153781115,
+  "lat": 30.0454244,
+  "lon": 31.3246763
+},
+{
+  "type": "node",
+  "id": 10238244859,
+  "lat": 30.0505695,
+  "lon": 31.3206940
+},
+{
+  "type": "node",
+  "id": 12206824735,
+  "lat": 30.0454636,
+  "lon": 31.3247162
+},
+{
+  "type": "node",
+  "id": 12206824736,
+  "lat": 30.0466976,
+  "lon": 31.3235132
+},
+{
+  "type": "node",
+  "id": 12206824737,
+  "lat": 30.0486484,
+  "lon": 31.3216397
+},
+{
+  "type": "node",
+  "id": 12206824738,
+  "lat": 30.0488041,
+  "lon": 31.3215243
+},
+{
+  "type": "node",
+  "id": 12206824739,
+  "lat": 30.0489846,
+  "lon": 31.3214130
+},
+{
+  "type": "node",
+  "id": 12206824740,
+  "lat": 30.0491860,
+  "lon": 31.3213111
+},
+{
+  "type": "node",
+  "id": 12206824741,
+  "lat": 30.0502499,
+  "lon": 31.3208175
+},
+{
+  "type": "node",
+  "id": 12206824742,
+  "lat": 30.0504158,
+  "lon": 31.3207666
+},
+{
+  "type": "node",
+  "id": 12206824743,
+  "lat": 30.0505656,
+  "lon": 31.3207545
+},
+{
+  "type": "node",
+  "id": 12206824744,
+  "lat": 30.0508291,
+  "lon": 31.3208376
+},
+{
+  "type": "node",
+  "id": 12206824745,
+  "lat": 30.0509127,
+  "lon": 31.3208994
+},
+{
+  "type": "node",
+  "id": 12206824746,
+  "lat": 30.0511483,
+  "lon": 31.3212896
+},
+{
+  "type": "node",
+  "id": 12206824747,
+  "lat": 30.0514884,
+  "lon": 31.3223357
+},
+{
+  "type": "node",
+  "id": 13674803776,
+  "lat": 30.0511985,
+  "lon": 31.3212705
+},
+{
+  "type": "node",
+  "id": 13674803777,
+  "lat": 30.0510765,
+  "lon": 31.3211238
+},
+{
+  "type": "node",
+  "id": 13674803778,
+  "lat": 30.0509987,
+  "lon": 31.3209975
+},
+{
+  "type": "node",
+  "id": 13674803779,
+  "lat": 30.0510231,
+  "lon": 31.3209436
+},
+{
+  "type": "node",
+  "id": 13674803780,
+  "lat": 30.0507045,
+  "lon": 31.3207193
+},
+{
+  "type": "node",
+  "id": 13674803781,
+  "lat": 30.0506923,
+  "lon": 31.3207831
+},
+{
+  "type": "node",
+  "id": 13674803782,
+  "lat": 30.0491693,
+  "lon": 31.3212587
+},
+{
+  "type": "node",
+  "id": 13674803783,
+  "lat": 30.0486232,
+  "lon": 31.3215876
+},
+{
+  "type": "node",
+  "id": 13674803784,
+  "lat": 30.0485060,
+  "lon": 31.3217637
+},
+{
+  "type": "node",
+  "id": 13674803785,
+  "lat": 30.0474854,
+  "lon": 31.3227411
+},
+{
+  "type": "node",
+  "id": 356270140,
+  "lat": 30.0521888,
+  "lon": 31.3242766
+},
+{
+  "type": "node",
+  "id": 8153781094,
+  "lat": 30.0550621,
+  "lon": 31.3245186
+},
+{
+  "type": "node",
+  "id": 8153781095,
+  "lat": 30.0532963,
+  "lon": 31.3247943
+},
+{
+  "type": "node",
+  "id": 8153781097,
+  "lat": 30.0526370,
+  "lon": 31.3247889
+},
+{
+  "type": "node",
+  "id": 8153781098,
+  "lat": 30.0525185,
+  "lon": 31.3247145
+},
+{
+  "type": "node",
+  "id": 8153781099,
+  "lat": 30.0524176,
+  "lon": 31.3246258
+},
+{
+  "type": "node",
+  "id": 8153781100,
+  "lat": 30.0520809,
+  "lon": 31.3239728
+},
+{
+  "type": "node",
+  "id": 8153781102,
+  "lat": 30.0515987,
+  "lon": 31.3225079
+},
+{
+  "type": "node",
+  "id": 10238244853,
+  "lat": 30.0523404,
+  "lon": 31.3245410
+},
+{
+  "type": "node",
+  "id": 12206824748,
+  "lat": 30.0518739,
+  "lon": 31.3235024
+},
+{
+  "type": "node",
+  "id": 12206824749,
+  "lat": 30.0521478,
+  "lon": 31.3243179
+},
+{
+  "type": "node",
+  "id": 12206824750,
+  "lat": 30.0522779,
+  "lon": 31.3245632
+},
+{
+  "type": "node",
+  "id": 12206824751,
+  "lat": 30.0524706,
+  "lon": 31.3247698
+},
+{
+  "type": "node",
+  "id": 12206824752,
+  "lat": 30.0526110,
+  "lon": 31.3248569
+},
+{
+  "type": "node",
+  "id": 12206824753,
+  "lat": 30.0527525,
+  "lon": 31.3249093
+},
+{
+  "type": "node",
+  "id": 12206824754,
+  "lat": 30.0530057,
+  "lon": 31.3249240
+},
+{
+  "type": "node",
+  "id": 12206824755,
+  "lat": 30.0533061,
+  "lon": 31.3248714
+},
+{
+  "type": "node",
+  "id": 12206824756,
+  "lat": 30.0541953,
+  "lon": 31.3247225
+},
+{
+  "type": "node",
+  "id": 12206848816,
+  "lat": 30.0541883,
+  "lon": 31.3246514
+},
+{
+  "type": "node",
+  "id": 12206848818,
+  "lat": 30.0537765,
+  "lon": 31.3247217,
+  "tags": {
+    "alt_name": "نوري خطاب",
+    "monorail": "yes",
+    "name": "جامعة الازهر",
+    "name:ar": "جامعة الازهر",
+    "name:en": "El Azhar University",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 12206848819,
+  "lat": 30.0537795,
+  "lon": 31.3247973,
+  "tags": {
+    "alt_name": "نوري خطاب",
+    "monorail": "yes",
+    "name": "جامعة الازهر",
+    "name:ar": "جامعة الازهر",
+    "name:en": "El Azhar University",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "3",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12206858536,
+  "lat": 30.0557186,
+  "lon": 31.3244234
+},
+{
+  "type": "node",
+  "id": 12206858537,
+  "lat": 30.0563962,
+  "lon": 31.3243276
+},
+{
+  "type": "node",
+  "id": 12206858538,
+  "lat": 30.0570095,
+  "lon": 31.3242300
+},
+{
+  "type": "node",
+  "id": 12206858554,
+  "lat": 30.0571154,
+  "lon": 31.3242825
+},
+{
+  "type": "node",
+  "id": 13669304998,
+  "lat": 30.0527658,
+  "lon": 31.3248294
+},
+{
+  "type": "node",
+  "id": 13669304999,
+  "lat": 30.0528951,
+  "lon": 31.3248421
+},
+{
+  "type": "node",
+  "id": 13674803770,
+  "lat": 30.0520331,
+  "lon": 31.3239958
+},
+{
+  "type": "node",
+  "id": 13674803771,
+  "lat": 30.0523700,
+  "lon": 31.3246716
+},
+{
+  "type": "node",
+  "id": 13674803772,
+  "lat": 30.0530055,
+  "lon": 31.3248419
+},
+{
+  "type": "node",
+  "id": 13674803773,
+  "lat": 30.0528619,
+  "lon": 31.3249236
+},
+{
+  "type": "node",
+  "id": 13674803774,
+  "lat": 30.0522071,
+  "lon": 31.3244539
+},
+{
+  "type": "node",
+  "id": 13674803775,
+  "lat": 30.0522561,
+  "lon": 31.3244147
+},
+{
+  "type": "node",
+  "id": 13978126436,
+  "lat": 30.0536962,
+  "lon": 31.3247338,
+  "tags": {
+    "name": "محطه3 افتتاح السبت٢٧يونيو٢٠٢٦",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 7237119196,
+  "lat": 30.0436896,
+  "lon": 31.3263668
+},
+{
+  "type": "node",
+  "id": 7237119198,
+  "lat": 30.0435275,
+  "lon": 31.3265611
+},
+{
+  "type": "node",
+  "id": 7237119202,
+  "lat": 30.0433691,
+  "lon": 31.3270559
+},
+{
+  "type": "node",
+  "id": 7237119203,
+  "lat": 30.0433732,
+  "lon": 31.3272676
+},
+{
+  "type": "node",
+  "id": 8153789417,
+  "lat": 30.0434409,
+  "lon": 31.3267256
+},
+{
+  "type": "node",
+  "id": 8153789418,
+  "lat": 30.0435704,
+  "lon": 31.3290145
+},
+{
+  "type": "node",
+  "id": 8153789419,
+  "lat": 30.0438230,
+  "lon": 31.3314031
+},
+{
+  "type": "node",
+  "id": 8153789420,
+  "lat": 30.0439581,
+  "lon": 31.3326905
+},
+{
+  "type": "node",
+  "id": 12206824727,
+  "lat": 30.0437714,
+  "lon": 31.3304144
+},
+{
+  "type": "node",
+  "id": 12206824728,
+  "lat": 30.0434773,
+  "lon": 31.3277766
+},
+{
+  "type": "node",
+  "id": 12206824729,
+  "lat": 30.0434273,
+  "lon": 31.3272602
+},
+{
+  "type": "node",
+  "id": 12206824730,
+  "lat": 30.0434331,
+  "lon": 31.3270363
+},
+{
+  "type": "node",
+  "id": 12206824731,
+  "lat": 30.0434611,
+  "lon": 31.3268672
+},
+{
+  "type": "node",
+  "id": 12206824732,
+  "lat": 30.0436085,
+  "lon": 31.3265507
+},
+{
+  "type": "node",
+  "id": 12206824733,
+  "lat": 30.0437176,
+  "lon": 31.3264127
+},
+{
+  "type": "node",
+  "id": 12206826985,
+  "lat": 30.0437165,
+  "lon": 31.3304226
+},
+{
+  "type": "node",
+  "id": 12206826986,
+  "lat": 30.0438759,
+  "lon": 31.3313957
+},
+{
+  "type": "node",
+  "id": 12206826987,
+  "lat": 30.0437679,
+  "lon": 31.3309116,
+  "tags": {
+    "alt_name": "الحى السابع",
+    "monorail": "yes",
+    "name": "الحي السابع",
+    "name:ar": "الحي السابع",
+    "name:en": "The Seventh District",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 12206826988,
+  "lat": 30.0438219,
+  "lon": 31.3308874,
+  "tags": {
+    "alt_name": "الحى السابع",
+    "monorail": "yes",
+    "name": "الحي السابع",
+    "name:ar": "الحي السابع",
+    "name:en": "The Seventh District",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 13674803786,
+  "lat": 30.0435213,
+  "lon": 31.3266945
+},
+{
+  "type": "node",
+  "id": 13674803787,
+  "lat": 30.0433976,
+  "lon": 31.3268830
+},
+{
+  "type": "node",
+  "id": 13674803788,
+  "lat": 30.0436171,
+  "lon": 31.3290027
+},
+{
+  "type": "node",
+  "id": 8153789421,
+  "lat": 30.0443302,
+  "lon": 31.3360921
+},
+{
+  "type": "node",
+  "id": 12206824725,
+  "lat": 30.0443503,
+  "lon": 31.3357883
+},
+{
+  "type": "node",
+  "id": 12206824726,
+  "lat": 30.0440253,
+  "lon": 31.3327909
+},
+{
+  "type": "node",
+  "id": 8153789422,
+  "lat": 30.0446989,
+  "lon": 31.3394732
+},
+{
+  "type": "node",
+  "id": 12206824723,
+  "lat": 30.0448948,
+  "lon": 31.3408644
+},
+{
+  "type": "node",
+  "id": 12206824724,
+  "lat": 30.0447440,
+  "lon": 31.3394601
+},
+{
+  "type": "node",
+  "id": 12206833901,
+  "lat": 30.0449527,
+  "lon": 31.3417997
+},
+{
+  "type": "node",
+  "id": 12206824722,
+  "lat": 30.0452105,
+  "lon": 31.3437531
+},
+{
+  "type": "node",
+  "id": 12206833902,
+  "lat": 30.0451405,
+  "lon": 31.3435546
+},
+{
+  "type": "node",
+  "id": 12206824720,
+  "lat": 30.0458734,
+  "lon": 31.3496915
+},
+{
+  "type": "node",
+  "id": 12206824721,
+  "lat": 30.0455587,
+  "lon": 31.3468928
+},
+{
+  "type": "node",
+  "id": 12206833903,
+  "lat": 30.0453972,
+  "lon": 31.3458972
+},
+{
+  "type": "node",
+  "id": 12206833904,
+  "lat": 30.0455081,
+  "lon": 31.3469001
+},
+{
+  "type": "node",
+  "id": 12206833906,
+  "lat": 30.0459651,
+  "lon": 31.3511597
+},
+{
+  "type": "node",
+  "id": 12206833924,
+  "lat": 30.0454488,
+  "lon": 31.3458897
+},
+{
+  "type": "node",
+  "id": 12206833925,
+  "lat": 30.0454520,
+  "lon": 31.3463929,
+  "tags": {
+    "alt_name": "ذاكر حسين",
+    "alt_name:ar": "ذاكر حسين",
+    "alt_name:en": "Zaker Hussein",
+    "monorail": "yes",
+    "name": "المشير احمد اسماعيل",
+    "name:ar": "المشير احمد اسماعيل",
+    "name:en": "El Musheer Ahmed Ismail",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "5"
+  }
+},
+{
+  "type": "node",
+  "id": 12206833926,
+  "lat": 30.0455015,
+  "lon": 31.3463850,
+  "tags": {
+    "alt_name": "ذاكر حسين",
+    "alt_name:ar": "ذاكر حسين",
+    "alt_name:en": "Zaker Hussein",
+    "monorail": "yes",
+    "name": "المشير احمد اسماعيل",
+    "name:ar": "المشير احمد اسماعيل",
+    "name:en": "El Musheer Ahmed Ismail",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "5"
+  }
+},
+{
+  "type": "node",
+  "id": 12206858539,
+  "lat": 30.0583114,
+  "lon": 31.3240123
+},
+{
+  "type": "node",
+  "id": 12206858540,
+  "lat": 30.0589689,
+  "lon": 31.3239140
+},
+{
+  "type": "node",
+  "id": 12206858541,
+  "lat": 30.0593073,
+  "lon": 31.3238598
+},
+{
+  "type": "node",
+  "id": 12206858542,
+  "lat": 30.0596800,
+  "lon": 31.3237877
+},
+{
+  "type": "node",
+  "id": 12206858543,
+  "lat": 30.0599125,
+  "lon": 31.3237243
+},
+{
+  "type": "node",
+  "id": 12206858544,
+  "lat": 30.0603434,
+  "lon": 31.3235645
+},
+{
+  "type": "node",
+  "id": 12206858545,
+  "lat": 30.0607273,
+  "lon": 31.3233897
+},
+{
+  "type": "node",
+  "id": 12206858546,
+  "lat": 30.0614560,
+  "lon": 31.3229874
+},
+{
+  "type": "node",
+  "id": 12206858547,
+  "lat": 30.0625289,
+  "lon": 31.3223697
+},
+{
+  "type": "node",
+  "id": 12206858548,
+  "lat": 30.0630562,
+  "lon": 31.3220580
+},
+{
+  "type": "node",
+  "id": 12206858549,
+  "lat": 30.0638849,
+  "lon": 31.3215682
+},
+{
+  "type": "node",
+  "id": 12206858555,
+  "lat": 30.0590991,
+  "lon": 31.3239740
+},
+{
+  "type": "node",
+  "id": 12206858556,
+  "lat": 30.0595843,
+  "lon": 31.3238855
+},
+{
+  "type": "node",
+  "id": 12206858557,
+  "lat": 30.0597990,
+  "lon": 31.3238332
+},
+{
+  "type": "node",
+  "id": 12206858558,
+  "lat": 30.0601263,
+  "lon": 31.3237340
+},
+{
+  "type": "node",
+  "id": 12206858559,
+  "lat": 30.0603782,
+  "lon": 31.3236387
+},
+{
+  "type": "node",
+  "id": 12206858560,
+  "lat": 30.0607601,
+  "lon": 31.3234643
+},
+{
+  "type": "node",
+  "id": 12206858561,
+  "lat": 30.0614855,
+  "lon": 31.3230634
+},
+{
+  "type": "node",
+  "id": 12206858562,
+  "lat": 30.0630804,
+  "lon": 31.3221126
+},
+{
+  "type": "node",
+  "id": 12206858563,
+  "lat": 30.0639108,
+  "lon": 31.3216268
+},
+{
+  "type": "node",
+  "id": 13691445046,
+  "lat": 30.0634980,
+  "lon": 31.3218683,
+  "tags": {
+    "alt_name": "محطة هشام بركات;هشام بركات",
+    "alt_name:ar": "محطة هشام بركات;هشام بركات",
+    "alt_name:en": "Hesham Barakat Station;Hesham Barakat",
+    "monorail": "yes",
+    "name": "محطة مونوريل هشام بركات",
+    "name:ar": "محطة مونوريل هشام بركات",
+    "name:en": "Hesham Barakat Monorail Station",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 13691445047,
+  "lat": 30.0634704,
+  "lon": 31.3218132,
+  "tags": {
+    "alt_name": "محطة هشام بركات;هشام بركات",
+    "alt_name:ar": "محطة هشام بركات;هشام بركات",
+    "alt_name:en": "Hesham Barakat Station;Hesham Barakat",
+    "monorail": "yes",
+    "name": "محطة مونوريل هشام بركات",
+    "name:ar": "محطة مونوريل هشام بركات",
+    "name:en": "Hesham Barakat Monorail Station",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 12206899250,
+  "lat": 30.0687453,
+  "lon": 31.3193434
+},
+{
+  "type": "node",
+  "id": 12206899252,
+  "lat": 30.0691806,
+  "lon": 31.3191789
+},
+{
+  "type": "node",
+  "id": 12206899254,
+  "lat": 30.0694607,
+  "lon": 31.3190715
+},
+{
+  "type": "node",
+  "id": 12206899256,
+  "lat": 30.0696858,
+  "lon": 31.3189642
+},
+{
+  "type": "node",
+  "id": 12206899258,
+  "lat": 30.0699135,
+  "lon": 31.3188488
+},
+{
+  "type": "node",
+  "id": 12206899260,
+  "lat": 30.0701592,
+  "lon": 31.3186875
+},
+{
+  "type": "node",
+  "id": 12206899264,
+  "lat": 30.0680674,
+  "lon": 31.3195989
+},
+{
+  "type": "node",
+  "id": 12206899276,
+  "lat": 30.0687594,
+  "lon": 31.3194049
+},
+{
+  "type": "node",
+  "id": 12206899277,
+  "lat": 30.0691819,
+  "lon": 31.3192573
+},
+{
+  "type": "node",
+  "id": 12206899278,
+  "lat": 30.0694790,
+  "lon": 31.3191447
+},
+{
+  "type": "node",
+  "id": 12206899279,
+  "lat": 30.0697181,
+  "lon": 31.3190267
+},
+{
+  "type": "node",
+  "id": 12206899280,
+  "lat": 30.0699363,
+  "lon": 31.3189140
+},
+{
+  "type": "node",
+  "id": 12206899281,
+  "lat": 30.0701777,
+  "lon": 31.3187611
+},
+{
+  "type": "node",
+  "id": 12206899282,
+  "lat": 30.0711687,
+  "lon": 31.3180377
+},
+{
+  "type": "node",
+  "id": 12206899289,
+  "lat": 30.0711332,
+  "lon": 31.3179723
+},
+{
+  "type": "node",
+  "id": 12206899291,
+  "lat": 30.0710657,
+  "lon": 31.3180262,
+  "tags": {
+    "railway": "switch",
+    "railway:switch": "default"
+  }
+},
+{
+  "type": "node",
+  "id": 12206899292,
+  "lat": 30.0707144,
+  "lon": 31.3183693,
+  "tags": {
+    "railway": "switch",
+    "railway:switch": "default"
+  }
+},
+{
+  "type": "node",
+  "id": 13669198841,
+  "lat": 30.0706391,
+  "lon": 31.3184243
+},
+{
+  "type": "node",
+  "id": 7228063338,
+  "lat": 30.0660733,
+  "lon": 31.3203518
+},
+{
+  "type": "node",
+  "id": 8153781077,
+  "lat": 30.0665747,
+  "lon": 31.3201570
+},
+{
+  "type": "node",
+  "id": 8153781078,
+  "lat": 30.0654308,
+  "lon": 31.3207124
+},
+{
+  "type": "node",
+  "id": 8153781079,
+  "lat": 30.0648148,
+  "lon": 31.3210603
+},
+{
+  "type": "node",
+  "id": 12206899266,
+  "lat": 30.0674673,
+  "lon": 31.3198307
+},
+{
+  "type": "node",
+  "id": 12206899272,
+  "lat": 30.0660923,
+  "lon": 31.3204134
+},
+{
+  "type": "node",
+  "id": 12206899273,
+  "lat": 30.0665751,
+  "lon": 31.3202202
+},
+{
+  "type": "node",
+  "id": 12206899274,
+  "lat": 30.0674804,
+  "lon": 31.3198930
+},
+{
+  "type": "node",
+  "id": 12206899275,
+  "lat": 30.0680816,
+  "lon": 31.3196677
+},
+{
+  "type": "node",
+  "id": 13669304996,
+  "lat": 30.0657482,
+  "lon": 31.3205975
+},
+{
+  "type": "node",
+  "id": 13669304997,
+  "lat": 30.0657268,
+  "lon": 31.3205426
+},
+{
+  "type": "node",
+  "id": 8153781067,
+  "lat": 30.0715785,
+  "lon": 31.3176433,
+  "tags": {
+    "alt_name": "محطة استاد القاهرة;محطة الاستاد;مونوريل الاستاد;استاد القاهرة;ستاد القاهرة;محطة مونوريل ستاد القاهرة;محطة ستاد القاهرة",
+    "alt_name:ar": "محطة استاد القاهرة;محطة الاستاد;مونوريل الاستاد;استاد القاهرة;ستاد القاهرة;محطة مونوريل ستاد القاهرة;محطة ستاد القاهرة",
+    "alt_name:en": "Cairo Stadium Station;Cairo Stadium",
+    "monorail": "yes",
+    "name": "محطة مونوريل استاد القاهرة",
+    "name:ar": "محطة مونوريل استاد القاهرة",
+    "name:en": "Cairo Stadium Monorail Station",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 12206899290,
+  "lat": 30.0716116,
+  "lon": 31.3177130,
+  "tags": {
+    "alt_name": "محطة استاد القاهرة;محطة الاستاد;مونوريل الاستاد;استاد القاهرة;ستاد القاهرة;محطة مونوريل ستاد القاهرة;محطة ستاد القاهرة",
+    "alt_name:ar": "محطة استاد القاهرة;محطة الاستاد;مونوريل الاستاد;استاد القاهرة;ستاد القاهرة;محطة مونوريل ستاد القاهرة;محطة ستاد القاهرة",
+    "alt_name:en": "Cairo Stadium Station;Cairo Stadium",
+    "monorail": "yes",
+    "name": "محطة مونوريل استاد القاهرة",
+    "name:ar": "محطة مونوريل استاد القاهرة",
+    "name:en": "Cairo Stadium Monorail Station",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 8153789458,
+  "lat": 30.0253186,
+  "lon": 31.3538782
+},
+{
+  "type": "node",
+  "id": 8153789460,
+  "lat": 30.0249111,
+  "lon": 31.3539844
+},
+{
+  "type": "node",
+  "id": 8153789461,
+  "lat": 30.0245219,
+  "lon": 31.3542056
+},
+{
+  "type": "node",
+  "id": 8153789462,
+  "lat": 30.0243764,
+  "lon": 31.3543367
+},
+{
+  "type": "node",
+  "id": 8153789463,
+  "lat": 30.0241699,
+  "lon": 31.3545769
+},
+{
+  "type": "node",
+  "id": 8153789464,
+  "lat": 30.0238736,
+  "lon": 31.3551228
+},
+{
+  "type": "node",
+  "id": 8153789465,
+  "lat": 30.0237799,
+  "lon": 31.3555777
+},
+{
+  "type": "node",
+  "id": 8153789466,
+  "lat": 30.0237610,
+  "lon": 31.3558594
+},
+{
+  "type": "node",
+  "id": 8153789468,
+  "lat": 30.0238157,
+  "lon": 31.3564577
+},
+{
+  "type": "node",
+  "id": 8153789469,
+  "lat": 30.0239676,
+  "lon": 31.3570672
+},
+{
+  "type": "node",
+  "id": 8153789470,
+  "lat": 30.0242389,
+  "lon": 31.3581021
+},
+{
+  "type": "node",
+  "id": 8153789471,
+  "lat": 30.0244391,
+  "lon": 31.3588831
+},
+{
+  "type": "node",
+  "id": 10238244863,
+  "lat": 30.0237686,
+  "lon": 31.3561234
+},
+{
+  "type": "node",
+  "id": 10238244864,
+  "lat": 30.0240403,
+  "lon": 31.3547613
+},
+{
+  "type": "node",
+  "id": 10238244865,
+  "lat": 30.0238128,
+  "lon": 31.3553547
+},
+{
+  "type": "node",
+  "id": 12206732967,
+  "lat": 30.0249300,
+  "lon": 31.3540564
+},
+{
+  "type": "node",
+  "id": 12206732984,
+  "lat": 30.0253270,
+  "lon": 31.3539549
+},
+{
+  "type": "node",
+  "id": 13674844158,
+  "lat": 30.0239477,
+  "lon": 31.3549394
+},
+{
+  "type": "node",
+  "id": 13674844159,
+  "lat": 30.0247235,
+  "lon": 31.3540676
+},
+{
+  "type": "node",
+  "id": 13674844160,
+  "lat": 30.0251126,
+  "lon": 31.3539193
+},
+{
+  "type": "node",
+  "id": 13674844161,
+  "lat": 30.0251232,
+  "lon": 31.3539956
+},
+{
+  "type": "node",
+  "id": 13674844178,
+  "lat": 30.0240057,
+  "lon": 31.3570540
+},
+{
+  "type": "node",
+  "id": 13674844179,
+  "lat": 30.0238107,
+  "lon": 31.3561257
+},
+{
+  "type": "node",
+  "id": 13674844180,
+  "lat": 30.0238588,
+  "lon": 31.3564509
+},
+{
+  "type": "node",
+  "id": 13674844181,
+  "lat": 30.0238595,
+  "lon": 31.3553655
+},
+{
+  "type": "node",
+  "id": 13674844182,
+  "lat": 30.0238216,
+  "lon": 31.3555808
+},
+{
+  "type": "node",
+  "id": 13674844183,
+  "lat": 30.0238068,
+  "lon": 31.3558479
+},
+{
+  "type": "node",
+  "id": 13674844184,
+  "lat": 30.0240814,
+  "lon": 31.3548037
+},
+{
+  "type": "node",
+  "id": 13674844185,
+  "lat": 30.0239904,
+  "lon": 31.3549703
+},
+{
+  "type": "node",
+  "id": 13674844186,
+  "lat": 30.0239187,
+  "lon": 31.3551476
+},
+{
+  "type": "node",
+  "id": 13674844187,
+  "lat": 30.0245478,
+  "lon": 31.3542632
+},
+{
+  "type": "node",
+  "id": 13674844188,
+  "lat": 30.0244085,
+  "lon": 31.3543910
+},
+{
+  "type": "node",
+  "id": 13674844189,
+  "lat": 30.0242386,
+  "lon": 31.3545862
+},
+{
+  "type": "node",
+  "id": 13674844190,
+  "lat": 30.0247524,
+  "lon": 31.3541367
+},
+{
+  "type": "node",
+  "id": 7227391152,
+  "lat": 30.0245688,
+  "lon": 31.3619270
+},
+{
+  "type": "node",
+  "id": 7227391155,
+  "lat": 30.0246593,
+  "lon": 31.3599187
+},
+{
+  "type": "node",
+  "id": 7227391158,
+  "lat": 30.0247022,
+  "lon": 31.3604053
+},
+{
+  "type": "node",
+  "id": 7227391160,
+  "lat": 30.0246603,
+  "lon": 31.3613926
+},
+{
+  "type": "node",
+  "id": 7227391161,
+  "lat": 30.0245433,
+  "lon": 31.3592807
+},
+{
+  "type": "node",
+  "id": 7227391162,
+  "lat": 30.0245106,
+  "lon": 31.3621776
+},
+{
+  "type": "node",
+  "id": 8153789472,
+  "lat": 30.0246949,
+  "lon": 31.3610085
+},
+{
+  "type": "node",
+  "id": 8153789473,
+  "lat": 30.0241954,
+  "lon": 31.3634276
+},
+{
+  "type": "node",
+  "id": 8153789474,
+  "lat": 30.0237003,
+  "lon": 31.3654631
+},
+{
+  "type": "node",
+  "id": 12206732965,
+  "lat": 30.0242355,
+  "lon": 31.3634458
+},
+{
+  "type": "node",
+  "id": 12206732966,
+  "lat": 30.0245524,
+  "lon": 31.3621933
+},
+{
+  "type": "node",
+  "id": 13674844163,
+  "lat": 30.0246054,
+  "lon": 31.3595963
+},
+{
+  "type": "node",
+  "id": 13674844164,
+  "lat": 30.0246847,
+  "lon": 31.3601590
+},
+{
+  "type": "node",
+  "id": 13674844166,
+  "lat": 30.0246157,
+  "lon": 31.3616726
+},
+{
+  "type": "node",
+  "id": 13674844167,
+  "lat": 30.0246116,
+  "lon": 31.3619452
+},
+{
+  "type": "node",
+  "id": 13674844168,
+  "lat": 30.0247131,
+  "lon": 31.3614043
+},
+{
+  "type": "node",
+  "id": 13674844169,
+  "lat": 30.0246671,
+  "lon": 31.3616768
+},
+{
+  "type": "node",
+  "id": 13674844170,
+  "lat": 30.0247028,
+  "lon": 31.3607440
+},
+{
+  "type": "node",
+  "id": 13674844171,
+  "lat": 30.0247487,
+  "lon": 31.3604005
+},
+{
+  "type": "node",
+  "id": 13674844172,
+  "lat": 30.0247520,
+  "lon": 31.3607197
+},
+{
+  "type": "node",
+  "id": 13674844173,
+  "lat": 30.0247475,
+  "lon": 31.3610136
+},
+{
+  "type": "node",
+  "id": 13674844174,
+  "lat": 30.0247023,
+  "lon": 31.3599104
+},
+{
+  "type": "node",
+  "id": 13674844175,
+  "lat": 30.0247302,
+  "lon": 31.3601554
+},
+{
+  "type": "node",
+  "id": 13674844176,
+  "lat": 30.0245823,
+  "lon": 31.3592638
+},
+{
+  "type": "node",
+  "id": 13674844177,
+  "lat": 30.0246458,
+  "lon": 31.3595804
+},
+{
+  "type": "node",
+  "id": 8153789457,
+  "lat": 30.0255613,
+  "lon": 31.3538574
+},
+{
+  "type": "node",
+  "id": 10238244861,
+  "lat": 30.0290966,
+  "lon": 31.3542211
+},
+{
+  "type": "node",
+  "id": 12206732985,
+  "lat": 30.0255626,
+  "lon": 31.3539294
+},
+{
+  "type": "node",
+  "id": 12206732986,
+  "lat": 30.0258147,
+  "lon": 31.3539356
+},
+{
+  "type": "node",
+  "id": 12206732987,
+  "lat": 30.0291040,
+  "lon": 31.3543023
+},
+{
+  "type": "node",
+  "id": 12206732988,
+  "lat": 30.0318605,
+  "lon": 31.3546482
+},
+{
+  "type": "node",
+  "id": 13674844157,
+  "lat": 30.0273812,
+  "lon": 31.3540960
+},
+{
+  "type": "node",
+  "id": 13674844162,
+  "lat": 30.0258299,
+  "lon": 31.3538659
+},
+{
+  "type": "node",
+  "id": 8153789475,
+  "lat": 30.0228619,
+  "lon": 31.3687697
+},
+{
+  "type": "node",
+  "id": 8153789476,
+  "lat": 30.0223901,
+  "lon": 31.3706205
+},
+{
+  "type": "node",
+  "id": 12206732963,
+  "lat": 30.0226667,
+  "lon": 31.3698591
+},
+{
+  "type": "node",
+  "id": 12206732964,
+  "lat": 30.0234447,
+  "lon": 31.3667799
+},
+{
+  "type": "node",
+  "id": 8153789477,
+  "lat": 30.0218775,
+  "lon": 31.3726211
+},
+{
+  "type": "node",
+  "id": 8153789478,
+  "lat": 30.0213658,
+  "lon": 31.3746964
+},
+{
+  "type": "node",
+  "id": 8153789479,
+  "lat": 30.0210005,
+  "lon": 31.3761379
+},
+{
+  "type": "node",
+  "id": 8153789480,
+  "lat": 30.0205880,
+  "lon": 31.3777462
+},
+{
+  "type": "node",
+  "id": 12206732960,
+  "lat": 30.0206254,
+  "lon": 31.3779030
+},
+{
+  "type": "node",
+  "id": 12206732961,
+  "lat": 30.0214104,
+  "lon": 31.3748131
+},
+{
+  "type": "node",
+  "id": 12206732962,
+  "lat": 30.0220908,
+  "lon": 31.3720960
+},
+{
+  "type": "node",
+  "id": 8153789485,
+  "lat": 30.0186936,
+  "lon": 31.3852082
+},
+{
+  "type": "node",
+  "id": 8153789486,
+  "lat": 30.0182390,
+  "lon": 31.3870047
+},
+{
+  "type": "node",
+  "id": 8153789487,
+  "lat": 30.0178239,
+  "lon": 31.3886342
+},
+{
+  "type": "node",
+  "id": 8153789488,
+  "lat": 30.0172616,
+  "lon": 31.3908798
+},
+{
+  "type": "node",
+  "id": 12206762827,
+  "lat": 30.0173235,
+  "lon": 31.3908983
+},
+{
+  "type": "node",
+  "id": 12206762828,
+  "lat": 30.0178832,
+  "lon": 31.3886801
+},
+{
+  "type": "node",
+  "id": 12206762829,
+  "lat": 30.0183036,
+  "lon": 31.3870440
+},
+{
+  "type": "node",
+  "id": 8153789489,
+  "lat": 30.0169559,
+  "lon": 31.3920512
+},
+{
+  "type": "node",
+  "id": 8153789490,
+  "lat": 30.0164760,
+  "lon": 31.3939296
+},
+{
+  "type": "node",
+  "id": 8153789492,
+  "lat": 30.0163577,
+  "lon": 31.3944333
+},
+{
+  "type": "node",
+  "id": 8153789493,
+  "lat": 30.0162526,
+  "lon": 31.3950706
+},
+{
+  "type": "node",
+  "id": 8153789494,
+  "lat": 30.0162053,
+  "lon": 31.3954226
+},
+{
+  "type": "node",
+  "id": 8153789495,
+  "lat": 30.0161843,
+  "lon": 31.3958444
+},
+{
+  "type": "node",
+  "id": 8153789496,
+  "lat": 30.0161738,
+  "lon": 31.3962692
+},
+{
+  "type": "node",
+  "id": 8153789497,
+  "lat": 30.0161659,
+  "lon": 31.3969732
+},
+{
+  "type": "node",
+  "id": 8153789498,
+  "lat": 30.0161712,
+  "lon": 31.3979473
+},
+{
+  "type": "node",
+  "id": 12206762819,
+  "lat": 30.0162575,
+  "lon": 31.3979337
+},
+{
+  "type": "node",
+  "id": 12206762820,
+  "lat": 30.0162552,
+  "lon": 31.3962761
+},
+{
+  "type": "node",
+  "id": 12206762821,
+  "lat": 30.0162668,
+  "lon": 31.3958416
+},
+{
+  "type": "node",
+  "id": 12206762822,
+  "lat": 30.0162877,
+  "lon": 31.3954285
+},
+{
+  "type": "node",
+  "id": 12206762823,
+  "lat": 30.0163318,
+  "lon": 31.3950665
+},
+{
+  "type": "node",
+  "id": 12206762824,
+  "lat": 30.0164340,
+  "lon": 31.3944710
+},
+{
+  "type": "node",
+  "id": 12206762825,
+  "lat": 30.0165548,
+  "lon": 31.3939480
+},
+{
+  "type": "node",
+  "id": 12206762826,
+  "lat": 30.0170285,
+  "lon": 31.3920785
+},
+{
+  "type": "node",
+  "id": 8153789500,
+  "lat": 30.0161878,
+  "lon": 31.3998952
+},
+{
+  "type": "node",
+  "id": 12206759917,
+  "lat": 30.0161895,
+  "lon": 31.4042441
+},
+{
+  "type": "node",
+  "id": 12206759919,
+  "lat": 30.0161917,
+  "lon": 31.4015796
+},
+{
+  "type": "node",
+  "id": 12206762816,
+  "lat": 30.0162691,
+  "lon": 31.4028610
+},
+{
+  "type": "node",
+  "id": 12206762817,
+  "lat": 30.0162668,
+  "lon": 31.4015842
+},
+{
+  "type": "node",
+  "id": 12206762818,
+  "lat": 30.0162621,
+  "lon": 31.3998891
+},
+{
+  "type": "node",
+  "id": 8153789481,
+  "lat": 30.0202132,
+  "lon": 31.3792392
+},
+{
+  "type": "node",
+  "id": 8153789482,
+  "lat": 30.0197919,
+  "lon": 31.3808937
+},
+{
+  "type": "node",
+  "id": 8153789483,
+  "lat": 30.0192905,
+  "lon": 31.3827940
+},
+{
+  "type": "node",
+  "id": 8153789484,
+  "lat": 30.0190292,
+  "lon": 31.3838482
+},
+{
+  "type": "node",
+  "id": 12206732959,
+  "lat": 30.0198892,
+  "lon": 31.3808293
+},
+{
+  "type": "node",
+  "id": 12206762830,
+  "lat": 30.0189120,
+  "lon": 31.3846461
+},
+{
+  "type": "node",
+  "id": 12206762831,
+  "lat": 30.0191066,
+  "lon": 31.3838745
+},
+{
+  "type": "node",
+  "id": 12206762832,
+  "lat": 30.0193758,
+  "lon": 31.3828229
+},
+{
+  "type": "node",
+  "id": 12206762833,
+  "lat": 30.0191612,
+  "lon": 31.3833071,
+  "tags": {
+    "monorail": "yes",
+    "name": "المشير طنطاوي",
+    "name:en": "Moushir Tantawi",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 12206762834,
+  "lat": 30.0192403,
+  "lon": 31.3833359,
+  "tags": {
+    "monorail": "yes",
+    "name": "المشير طنطاوي",
+    "name:en": "Moushir Tantawi",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 8153789448,
+  "lat": 30.0360667,
+  "lon": 31.3550998
+},
+{
+  "type": "node",
+  "id": 8570871230,
+  "lat": 30.0335490,
+  "lon": 31.3547779
+},
+{
+  "type": "node",
+  "id": 12206732989,
+  "lat": 30.0333605,
+  "lon": 31.3548280
+},
+{
+  "type": "node",
+  "id": 12206732990,
+  "lat": 30.0353923,
+  "lon": 31.3550961
+},
+{
+  "type": "node",
+  "id": 12206732991,
+  "lat": 30.0372592,
+  "lon": 31.3553349
+},
+{
+  "type": "node",
+  "id": 8153789437,
+  "lat": 30.0449081,
+  "lon": 31.3556164
+},
+{
+  "type": "node",
+  "id": 8153789439,
+  "lat": 30.0447662,
+  "lon": 31.3557471
+},
+{
+  "type": "node",
+  "id": 8153789440,
+  "lat": 30.0444821,
+  "lon": 31.3559212
+},
+{
+  "type": "node",
+  "id": 8153789441,
+  "lat": 30.0443200,
+  "lon": 31.3559696
+},
+{
+  "type": "node",
+  "id": 12206732992,
+  "lat": 30.0387103,
+  "lon": 31.3554955
+},
+{
+  "type": "node",
+  "id": 12206732993,
+  "lat": 30.0397139,
+  "lon": 31.3556025
+},
+{
+  "type": "node",
+  "id": 12206732994,
+  "lat": 30.0397203,
+  "lon": 31.3555250
+},
+{
+  "type": "node",
+  "id": 12206732995,
+  "lat": 30.0387168,
+  "lon": 31.3554174
+},
+{
+  "type": "node",
+  "id": 12206732996,
+  "lat": 30.0392354,
+  "lon": 31.3554780,
+  "tags": {
+    "alt_name": "المنطقة الحرة",
+    "monorail": "yes",
+    "name": "جيهان السادات",
+    "name:ar": "جيهان السادات",
+    "name:en": "Jehan el Sadat",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "6"
+  }
+},
+{
+  "type": "node",
+  "id": 12206732997,
+  "lat": 30.0392314,
+  "lon": 31.3555457,
+  "tags": {
+    "alt_name": "المنطقة الحرة",
+    "monorail": "yes",
+    "name": "جيهان السادات",
+    "name:ar": "جيهان السادات",
+    "name:en": "Jehan el Sadat",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "6"
+  }
+},
+{
+  "type": "node",
+  "id": 12206824709,
+  "lat": 30.0412520,
+  "lon": 31.3556911
+},
+{
+  "type": "node",
+  "id": 12206824710,
+  "lat": 30.0412436,
+  "lon": 31.3557748
+},
+{
+  "type": "node",
+  "id": 12206824711,
+  "lat": 30.0428992,
+  "lon": 31.3559323
+},
+{
+  "type": "node",
+  "id": 12206824712,
+  "lat": 30.0441099,
+  "lon": 31.3560390
+},
+{
+  "type": "node",
+  "id": 12206824713,
+  "lat": 30.0443236,
+  "lon": 31.3560295
+},
+{
+  "type": "node",
+  "id": 12206824714,
+  "lat": 30.0446533,
+  "lon": 31.3559021
+},
+{
+  "type": "node",
+  "id": 12206824715,
+  "lat": 30.0449447,
+  "lon": 31.3556528
+},
+{
+  "type": "node",
+  "id": 12206833916,
+  "lat": 30.0441214,
+  "lon": 31.3559844
+},
+{
+  "type": "node",
+  "id": 12206833918,
+  "lat": 30.0429114,
+  "lon": 31.3558695
+},
+{
+  "type": "node",
+  "id": 12206877876,
+  "lat": 30.0398596,
+  "lon": 31.3555404,
+  "tags": {
+    "railway": "switch",
+    "railway:switch": "default"
+  }
+},
+{
+  "type": "node",
+  "id": 12206877877,
+  "lat": 30.0403331,
+  "lon": 31.3556644,
+  "tags": {
+    "railway": "switch",
+    "railway:switch": "default"
+  }
+},
+{
+  "type": "node",
+  "id": 13674844145,
+  "lat": 30.0446259,
+  "lon": 31.3558556
+},
+{
+  "type": "node",
+  "id": 13674844146,
+  "lat": 30.0444954,
+  "lon": 31.3559799
+},
+{
+  "type": "node",
+  "id": 13674844147,
+  "lat": 30.0447902,
+  "lon": 31.3558023
+},
+{
+  "type": "node",
+  "id": 13674844148,
+  "lat": 30.0403369,
+  "lon": 31.3555888
+},
+{
+  "type": "node",
+  "id": 8153789430,
+  "lat": 30.0460706,
+  "lon": 31.3542862
+},
+{
+  "type": "node",
+  "id": 8153789431,
+  "lat": 30.0459708,
+  "lon": 31.3544000
+},
+{
+  "type": "node",
+  "id": 8153789435,
+  "lat": 30.0456089,
+  "lon": 31.3548067
+},
+{
+  "type": "node",
+  "id": 12206824716,
+  "lat": 30.0460023,
+  "lon": 31.3544457
+},
+{
+  "type": "node",
+  "id": 12206824717,
+  "lat": 30.0461021,
+  "lon": 31.3543304
+},
+{
+  "type": "node",
+  "id": 12206824718,
+  "lat": 30.0462832,
+  "lon": 31.3537846
+},
+{
+  "type": "node",
+  "id": 12206824719,
+  "lat": 30.0461810,
+  "lon": 31.3527077
+},
+{
+  "type": "node",
+  "id": 12206833908,
+  "lat": 30.0462385,
+  "lon": 31.3537804
+},
+{
+  "type": "node",
+  "id": 12206833910,
+  "lat": 30.0462114,
+  "lon": 31.3539793
+},
+{
+  "type": "node",
+  "id": 12206833919,
+  "lat": 30.0462552,
+  "lon": 31.3539892
+},
+{
+  "type": "node",
+  "id": 13674844141,
+  "lat": 30.0462302,
+  "lon": 31.3535769
+},
+{
+  "type": "node",
+  "id": 13674844142,
+  "lat": 30.0462787,
+  "lon": 31.3535668
+},
+{
+  "type": "node",
+  "id": 13674844143,
+  "lat": 30.0461480,
+  "lon": 31.3541570
+},
+{
+  "type": "node",
+  "id": 13674844144,
+  "lat": 30.0461970,
+  "lon": 31.3541722
+},
+{
+  "type": "node",
+  "id": 8153789508,
+  "lat": 30.0161882,
+  "lon": 31.4084764
+},
+{
+  "type": "node",
+  "id": 8153789509,
+  "lat": 30.0162021,
+  "lon": 31.4108125
+},
+{
+  "type": "node",
+  "id": 12206705498,
+  "lat": 30.0162805,
+  "lon": 31.4107925
+},
+{
+  "type": "node",
+  "id": 12206705499,
+  "lat": 30.0162769,
+  "lon": 31.4094972
+},
+{
+  "type": "node",
+  "id": 12206705500,
+  "lat": 30.0162763,
+  "lon": 31.4084765
+},
+{
+  "type": "node",
+  "id": 12206733001,
+  "lat": 30.0161971,
+  "lon": 31.4094997
+},
+{
+  "type": "node",
+  "id": 12206733004,
+  "lat": 30.0162766,
+  "lon": 31.4089713,
+  "tags": {
+    "alt_name": "كايرو فيستيفال",
+    "monorail": "yes",
+    "name": "وان ناينتي (1 - 90)",
+    "name:ar": "وان ناينتي (1 - 90)",
+    "name:en": "One Ninety (1 - 90)",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "8"
+  }
+},
+{
+  "type": "node",
+  "id": 12206733005,
+  "lat": 30.0161925,
+  "lon": 31.4089740,
+  "tags": {
+    "alt_name": "كايرو فيستيفال",
+    "monorail": "yes",
+    "name": "وان ناينتي (1 - 90)",
+    "name:ar": "وان ناينتي (1 - 90)",
+    "name:en": "One Ninety (1 - 90)",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "8"
+  }
+},
+{
+  "type": "node",
+  "id": 12206759915,
+  "lat": 30.0161961,
+  "lon": 31.4052247
+},
+{
+  "type": "node",
+  "id": 12206762815,
+  "lat": 30.0162877,
+  "lon": 31.4052320
+},
+{
+  "type": "node",
+  "id": 12206705492,
+  "lat": 30.0162230,
+  "lon": 31.4174632
+},
+{
+  "type": "node",
+  "id": 12206705493,
+  "lat": 30.0161789,
+  "lon": 31.4168061
+},
+{
+  "type": "node",
+  "id": 12206705494,
+  "lat": 30.0161649,
+  "lon": 31.4163125
+},
+{
+  "type": "node",
+  "id": 12206705495,
+  "lat": 30.0162137,
+  "lon": 31.4155588
+},
+{
+  "type": "node",
+  "id": 12206705496,
+  "lat": 30.0161905,
+  "lon": 31.4145852
+},
+{
+  "type": "node",
+  "id": 12206705497,
+  "lat": 30.0161742,
+  "lon": 31.4121980
+},
+{
+  "type": "node",
+  "id": 12206759920,
+  "lat": 30.0160948,
+  "lon": 31.4121953
+},
+{
+  "type": "node",
+  "id": 12206759921,
+  "lat": 30.0161114,
+  "lon": 31.4145805
+},
+{
+  "type": "node",
+  "id": 12206759922,
+  "lat": 30.0161269,
+  "lon": 31.4155579
+},
+{
+  "type": "node",
+  "id": 12206759923,
+  "lat": 30.0160804,
+  "lon": 31.4163230
+},
+{
+  "type": "node",
+  "id": 12206759924,
+  "lat": 30.0160928,
+  "lon": 31.4168051
+},
+{
+  "type": "node",
+  "id": 12206759925,
+  "lat": 30.0161465,
+  "lon": 31.4174746
+},
+{
+  "type": "node",
+  "id": 10238244869,
+  "lat": 30.0162111,
+  "lon": 31.4180143
+},
+{
+  "type": "node",
+  "id": 12206705488,
+  "lat": 30.0163089,
+  "lon": 31.4235813
+},
+{
+  "type": "node",
+  "id": 12206705489,
+  "lat": 30.0163066,
+  "lon": 31.4209635
+},
+{
+  "type": "node",
+  "id": 12206705490,
+  "lat": 30.0163089,
+  "lon": 31.4184395
+},
+{
+  "type": "node",
+  "id": 12206705491,
+  "lat": 30.0162903,
+  "lon": 31.4180050
+},
+{
+  "type": "node",
+  "id": 12206759926,
+  "lat": 30.0162223,
+  "lon": 31.4184400
+},
+{
+  "type": "node",
+  "id": 12206759927,
+  "lat": 30.0162193,
+  "lon": 31.4203789
+},
+{
+  "type": "node",
+  "id": 12206759928,
+  "lat": 30.0162176,
+  "lon": 31.4215567
+},
+{
+  "type": "node",
+  "id": 12206759929,
+  "lat": 30.0162241,
+  "lon": 31.4235817
+},
+{
+  "type": "node",
+  "id": 12206759930,
+  "lat": 30.0162327,
+  "lon": 31.4243848
+},
+{
+  "type": "node",
+  "id": 10238244871,
+  "lat": 30.0162227,
+  "lon": 31.4301560
+},
+{
+  "type": "node",
+  "id": 12206705486,
+  "lat": 30.0163252,
+  "lon": 31.4290155
+},
+{
+  "type": "node",
+  "id": 12206705487,
+  "lat": 30.0163136,
+  "lon": 31.4267597
+},
+{
+  "type": "node",
+  "id": 12206759931,
+  "lat": 30.0162352,
+  "lon": 31.4268417
+},
+{
+  "type": "node",
+  "id": 12206759932,
+  "lat": 30.0162331,
+  "lon": 31.4290208
+},
+{
+  "type": "node",
+  "id": 12206697332,
+  "lat": 30.0163299,
+  "lon": 31.4357011
+},
+{
+  "type": "node",
+  "id": 12206697333,
+  "lat": 30.0163252,
+  "lon": 31.4344280
+},
+{
+  "type": "node",
+  "id": 12206697334,
+  "lat": 30.0163184,
+  "lon": 31.4333437
+},
+{
+  "type": "node",
+  "id": 12206697336,
+  "lat": 30.0163218,
+  "lon": 31.4338853,
+  "tags": {
+    "alt_name": "Air Force Specialized Hospital",
+    "monorail": "yes",
+    "name": "المستشفى الجوي",
+    "name:ar": "المستشفى الجوي",
+    "name:en": "Air Force Hospital",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "9"
+  }
+},
+{
+  "type": "node",
+  "id": 12206705485,
+  "lat": 30.0163089,
+  "lon": 31.4317352
+},
+{
+  "type": "node",
+  "id": 12206733006,
+  "lat": 30.0163174,
+  "lon": 31.4331783
+},
+{
+  "type": "node",
+  "id": 12206733007,
+  "lat": 30.0162356,
+  "lon": 31.4326739
+},
+{
+  "type": "node",
+  "id": 12206759933,
+  "lat": 30.0162436,
+  "lon": 31.4333435
+},
+{
+  "type": "node",
+  "id": 12206759934,
+  "lat": 30.0162496,
+  "lon": 31.4338852,
+  "tags": {
+    "alt_name": "Air Force Specialized Hospital",
+    "monorail": "yes",
+    "name": "المستشفى الجوي",
+    "name:ar": "المستشفى الجوي",
+    "name:en": "Air Force Hospital",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "9"
+  }
+},
+{
+  "type": "node",
+  "id": 12206759935,
+  "lat": 30.0162525,
+  "lon": 31.4344278
+},
+{
+  "type": "node",
+  "id": 12206759936,
+  "lat": 30.0162498,
+  "lon": 31.4356961
+},
+{
+  "type": "node",
+  "id": 12206697331,
+  "lat": 30.0163508,
+  "lon": 31.4414625
+},
+{
+  "type": "node",
+  "id": 12206759937,
+  "lat": 30.0162724,
+  "lon": 31.4414580
+},
+{
+  "type": "node",
+  "id": 8153886225,
+  "lat": 30.0163149,
+  "lon": 31.4453414
+},
+{
+  "type": "node",
+  "id": 8153886226,
+  "lat": 30.0164083,
+  "lon": 31.4456729
+},
+{
+  "type": "node",
+  "id": 8153886227,
+  "lat": 30.0165261,
+  "lon": 31.4459287
+},
+{
+  "type": "node",
+  "id": 8153886228,
+  "lat": 30.0167432,
+  "lon": 31.4462788
+},
+{
+  "type": "node",
+  "id": 10238244874,
+  "lat": 30.0170045,
+  "lon": 31.4466215
+},
+{
+  "type": "node",
+  "id": 12206697324,
+  "lat": 30.0187290,
+  "lon": 31.4485516
+},
+{
+  "type": "node",
+  "id": 12206697325,
+  "lat": 30.0173564,
+  "lon": 31.4469181
+},
+{
+  "type": "node",
+  "id": 12206697326,
+  "lat": 30.0170638,
+  "lon": 31.4465587
+},
+{
+  "type": "node",
+  "id": 12206697327,
+  "lat": 30.0168060,
+  "lon": 31.4462315
+},
+{
+  "type": "node",
+  "id": 12206697328,
+  "lat": 30.0166016,
+  "lon": 31.4458882
+},
+{
+  "type": "node",
+  "id": 12206697329,
+  "lat": 30.0164902,
+  "lon": 31.4456494
+},
+{
+  "type": "node",
+  "id": 12206697330,
+  "lat": 30.0163369,
+  "lon": 31.4449682
+},
+{
+  "type": "node",
+  "id": 12206697338,
+  "lat": 30.0162575,
+  "lon": 31.4449682
+},
+{
+  "type": "node",
+  "id": 12206697339,
+  "lat": 30.0163957,
+  "lon": 31.4453308
+},
+{
+  "type": "node",
+  "id": 8153886231,
+  "lat": 30.0193011,
+  "lon": 31.4493636
+},
+{
+  "type": "node",
+  "id": 12206697323,
+  "lat": 30.0193607,
+  "lon": 31.4492785
+},
+{
+  "type": "node",
+  "id": 8153886232,
+  "lat": 30.0208905,
+  "lon": 31.4511149
+},
+{
+  "type": "node",
+  "id": 8153886233,
+  "lat": 30.0214897,
+  "lon": 31.4518109
+},
+{
+  "type": "node",
+  "id": 8153886234,
+  "lat": 30.0226202,
+  "lon": 31.4531528
+},
+{
+  "type": "node",
+  "id": 8153886235,
+  "lat": 30.0233358,
+  "lon": 31.4539896
+},
+{
+  "type": "node",
+  "id": 8153886236,
+  "lat": 30.0239877,
+  "lon": 31.4547349
+},
+{
+  "type": "node",
+  "id": 8153886237,
+  "lat": 30.0243183,
+  "lon": 31.4551159
+},
+{
+  "type": "node",
+  "id": 8153886238,
+  "lat": 30.0246540,
+  "lon": 31.4556003
+},
+{
+  "type": "node",
+  "id": 8153886240,
+  "lat": 30.0248867,
+  "lon": 31.4560402
+},
+{
+  "type": "node",
+  "id": 8153886241,
+  "lat": 30.0251013,
+  "lon": 31.4565541
+},
+{
+  "type": "node",
+  "id": 8153886243,
+  "lat": 30.0252546,
+  "lon": 31.4570358
+},
+{
+  "type": "node",
+  "id": 10753613416,
+  "lat": 30.0217845,
+  "lon": 31.4521638
+},
+{
+  "type": "node",
+  "id": 12206697315,
+  "lat": 30.0253268,
+  "lon": 31.4570113
+},
+{
+  "type": "node",
+  "id": 12206697316,
+  "lat": 30.0251689,
+  "lon": 31.4565124
+},
+{
+  "type": "node",
+  "id": 12206697317,
+  "lat": 30.0249506,
+  "lon": 31.4559867
+},
+{
+  "type": "node",
+  "id": 12206697318,
+  "lat": 30.0247137,
+  "lon": 31.4555468
+},
+{
+  "type": "node",
+  "id": 12206697319,
+  "lat": 30.0243746,
+  "lon": 31.4550479
+},
+{
+  "type": "node",
+  "id": 12206697320,
+  "lat": 30.0236571,
+  "lon": 31.4542191
+},
+{
+  "type": "node",
+  "id": 12206697321,
+  "lat": 30.0222079,
+  "lon": 31.4525052
+},
+{
+  "type": "node",
+  "id": 12206697322,
+  "lat": 30.0208284,
+  "lon": 31.4508932
+},
+{
+  "type": "node",
+  "id": 1097799476,
+  "lat": 30.1134614,
+  "lon": 31.3982601
+},
+{
+  "type": "node",
+  "id": 5291105483,
+  "lat": 30.1136627,
+  "lon": 31.3982892
+},
+{
+  "type": "node",
+  "id": 7984340763,
+  "lat": 30.1131970,
+  "lon": 31.3982606
+},
+{
+  "type": "node",
+  "id": 7984340764,
+  "lat": 30.1128003,
+  "lon": 31.3982820
+},
+{
+  "type": "node",
+  "id": 1097799466,
+  "lat": 30.1164212,
+  "lon": 31.4014035,
+  "tags": {
+    "monorail": "yes",
+    "name": "Car Park",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 1097799502,
+  "lat": 30.1143006,
+  "lon": 31.3985620
+},
+{
+  "type": "node",
+  "id": 1097799517,
+  "lat": 30.1167831,
+  "lon": 31.4019020
+},
+{
+  "type": "node",
+  "id": 1097799536,
+  "lat": 30.1138197,
+  "lon": 31.3983221
+},
+{
+  "type": "node",
+  "id": 1097799544,
+  "lat": 30.1153325,
+  "lon": 31.3998599
+},
+{
+  "type": "node",
+  "id": 1640388949,
+  "lat": 30.1140648,
+  "lon": 31.3984184
+},
+{
+  "type": "node",
+  "id": 2475717600,
+  "lat": 30.1158153,
+  "lon": 31.4005013
+},
+{
+  "type": "node",
+  "id": 2475717603,
+  "lat": 30.1161658,
+  "lon": 31.4008044
+},
+{
+  "type": "node",
+  "id": 2475717605,
+  "lat": 30.1146927,
+  "lon": 31.3989732
+},
+{
+  "type": "node",
+  "id": 2475717623,
+  "lat": 30.1165281,
+  "lon": 31.4013432,
+  "tags": {
+    "monorail": "yes",
+    "name": "Car Park",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 2475717650,
+  "lat": 30.1168834,
+  "lon": 31.4018582
+},
+{
+  "type": "node",
+  "id": 5287067161,
+  "lat": 30.1122355,
+  "lon": 31.3984052,
+  "tags": {
+    "monorail": "yes",
+    "name": "TB2 & TB3",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 5291105484,
+  "lat": 30.1139694,
+  "lon": 31.3983737
+},
+{
+  "type": "node",
+  "id": 5291105485,
+  "lat": 30.1141655,
+  "lon": 31.3984798
+},
+{
+  "type": "node",
+  "id": 5291105486,
+  "lat": 30.1144323,
+  "lon": 31.3986719
+},
+{
+  "type": "node",
+  "id": 5291105487,
+  "lat": 30.1145691,
+  "lon": 31.3988177
+},
+{
+  "type": "node",
+  "id": 5291105488,
+  "lat": 30.1148851,
+  "lon": 31.3992459
+},
+{
+  "type": "node",
+  "id": 5291105489,
+  "lat": 30.1159368,
+  "lon": 31.4005614
+},
+{
+  "type": "node",
+  "id": 5291105490,
+  "lat": 30.1160641,
+  "lon": 31.4006890
+},
+{
+  "type": "node",
+  "id": 7984340762,
+  "lat": 30.1126262,
+  "lon": 31.3983142
+},
+{
+  "type": "node",
+  "id": 7984340767,
+  "lat": 30.1156825,
+  "lon": 31.4003145,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 7984340769,
+  "lat": 30.1158327,
+  "lon": 31.4004664
+},
+{
+  "type": "node",
+  "id": 1097799473,
+  "lat": 30.1202177,
+  "lon": 31.4027052,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 1097799516,
+  "lat": 30.1185892,
+  "lon": 31.4027049
+},
+{
+  "type": "node",
+  "id": 1097799547,
+  "lat": 30.1228195,
+  "lon": 31.4027480
+},
+{
+  "type": "node",
+  "id": 1640388951,
+  "lat": 30.1171011,
+  "lon": 31.4022269
+},
+{
+  "type": "node",
+  "id": 1640388953,
+  "lat": 30.1198324,
+  "lon": 31.4027331
+},
+{
+  "type": "node",
+  "id": 2475717589,
+  "lat": 30.1176012,
+  "lon": 31.4024995
+},
+{
+  "type": "node",
+  "id": 2475717590,
+  "lat": 30.1175683,
+  "lon": 31.4025571
+},
+{
+  "type": "node",
+  "id": 2475717596,
+  "lat": 30.1198387,
+  "lon": 31.4026508
+},
+{
+  "type": "node",
+  "id": 2475717606,
+  "lat": 30.1180937,
+  "lon": 31.4026289
+},
+{
+  "type": "node",
+  "id": 2475717637,
+  "lat": 30.1178672,
+  "lon": 31.4025904
+},
+{
+  "type": "node",
+  "id": 2475717640,
+  "lat": 30.1171503,
+  "lon": 31.4021714
+},
+{
+  "type": "node",
+  "id": 2475717652,
+  "lat": 30.1185818,
+  "lon": 31.4026406
+},
+{
+  "type": "node",
+  "id": 2475717653,
+  "lat": 30.1173411,
+  "lon": 31.4023492
+},
+{
+  "type": "node",
+  "id": 2475717661,
+  "lat": 30.1180851,
+  "lon": 31.4026943
+},
+{
+  "type": "node",
+  "id": 7984340770,
+  "lat": 30.1173292,
+  "lon": 31.4024180
+},
+{
+  "type": "node",
+  "id": 7984340771,
+  "lat": 30.1178559,
+  "lon": 31.4026594
+},
+{
+  "type": "node",
+  "id": 7984340773,
+  "lat": 30.1231815,
+  "lon": 31.4027546
+},
+{
+  "type": "node",
+  "id": 7984340774,
+  "lat": 30.1234912,
+  "lon": 31.4027841
+},
+{
+  "type": "node",
+  "id": 1097799506,
+  "lat": 30.1268015,
+  "lon": 31.4031854
+},
+{
+  "type": "node",
+  "id": 1097799511,
+  "lat": 30.1254465,
+  "lon": 31.4030232
+},
+{
+  "type": "node",
+  "id": 1640388974,
+  "lat": 30.1239520,
+  "lon": 31.4028324
+},
+{
+  "type": "node",
+  "id": 1640388985,
+  "lat": 30.1244770,
+  "lon": 31.4028956
+},
+{
+  "type": "node",
+  "id": 1640389016,
+  "lat": 30.1272557,
+  "lon": 31.4032468,
+  "tags": {
+    "monorail": "yes",
+    "name": "TB1",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 7984340766,
+  "lat": 30.1248714,
+  "lon": 31.4029523,
+  "tags": {
+    "monorail": "yes",
+    "name": "Air Mall",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 8153887930,
+  "lat": 29.9956073,
+  "lon": 31.7497110
+},
+{
+  "type": "node",
+  "id": 8186608937,
+  "lat": 29.9941002,
+  "lon": 31.7512805
+},
+{
+  "type": "node",
+  "id": 8953945652,
+  "lat": 29.9937822,
+  "lon": 31.7520235
+},
+{
+  "type": "node",
+  "id": 8953945653,
+  "lat": 29.9938174,
+  "lon": 31.7516790
+},
+{
+  "type": "node",
+  "id": 8953945654,
+  "lat": 29.9969419,
+  "lon": 31.7487745
+},
+{
+  "type": "node",
+  "id": 8953945655,
+  "lat": 29.9982950,
+  "lon": 31.7479686
+},
+{
+  "type": "node",
+  "id": 10161613096,
+  "lat": 29.9938753,
+  "lon": 31.7515389
+},
+{
+  "type": "node",
+  "id": 10161613097,
+  "lat": 29.9937992,
+  "lon": 31.7518717
+},
+{
+  "type": "node",
+  "id": 10238253855,
+  "lat": 29.9989832,
+  "lon": 31.7476729
+},
+{
+  "type": "node",
+  "id": 12204326287,
+  "lat": 29.9938512,
+  "lon": 31.7520449
+},
+{
+  "type": "node",
+  "id": 12204326288,
+  "lat": 29.9938721,
+  "lon": 31.7517928
+},
+{
+  "type": "node",
+  "id": 12204326289,
+  "lat": 29.9939301,
+  "lon": 31.7516024
+},
+{
+  "type": "node",
+  "id": 12204326290,
+  "lat": 29.9940626,
+  "lon": 31.7514468
+},
+{
+  "type": "node",
+  "id": 12204326291,
+  "lat": 29.9949689,
+  "lon": 31.7505172
+},
+{
+  "type": "node",
+  "id": 12204326292,
+  "lat": 29.9956724,
+  "lon": 31.7497974
+},
+{
+  "type": "node",
+  "id": 12204326293,
+  "lat": 29.9949083,
+  "lon": 31.7504406
+},
+{
+  "type": "node",
+  "id": 12204326294,
+  "lat": 29.9952755,
+  "lon": 31.7500573,
+  "tags": {
+    "alt_name": "العاصمة الادارية",
+    "monorail": "yes",
+    "name": "مسجد مصر",
+    "name:ar": "مسجد مصر",
+    "name:en": "Misr Mosque",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 12204326295,
+  "lat": 29.9953350,
+  "lon": 31.7501425,
+  "tags": {
+    "alt_name": "العاصمة الادارية",
+    "monorail": "yes",
+    "name": "مسجد مصر",
+    "name:ar": "مسجد مصر",
+    "name:en": "Misr Mosque",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 12204679403,
+  "lat": 29.9961822,
+  "lon": 31.7492216
+},
+{
+  "type": "node",
+  "id": 12204679404,
+  "lat": 29.9962159,
+  "lon": 31.7493225
+},
+{
+  "type": "node",
+  "id": 12204679405,
+  "lat": 29.9983159,
+  "lon": 31.7480699
+},
+{
+  "type": "node",
+  "id": 8153887933,
+  "lat": 29.9941889,
+  "lon": 31.7529987
+},
+{
+  "type": "node",
+  "id": 8153887934,
+  "lat": 29.9960852,
+  "lon": 31.7557583
+},
+{
+  "type": "node",
+  "id": 8953945651,
+  "lat": 29.9938862,
+  "lon": 31.7525386
+},
+{
+  "type": "node",
+  "id": 10161613098,
+  "lat": 29.9938026,
+  "lon": 31.7523083
+},
+{
+  "type": "node",
+  "id": 10161613099,
+  "lat": 29.9940227,
+  "lon": 31.7527715
+},
+{
+  "type": "node",
+  "id": 12204326281,
+  "lat": 29.9974773,
+  "lon": 31.7577097
+},
+{
+  "type": "node",
+  "id": 12204326282,
+  "lat": 29.9956445,
+  "lon": 31.7550356
+},
+{
+  "type": "node",
+  "id": 12204326283,
+  "lat": 29.9942228,
+  "lon": 31.7529515
+},
+{
+  "type": "node",
+  "id": 12204326284,
+  "lat": 29.9940695,
+  "lon": 31.7527396
+},
+{
+  "type": "node",
+  "id": 12204326285,
+  "lat": 29.9939464,
+  "lon": 31.7525224
+},
+{
+  "type": "node",
+  "id": 12204326286,
+  "lat": 29.9938814,
+  "lon": 31.7523480
+},
+{
+  "type": "node",
+  "id": 8153887928,
+  "lat": 30.0010423,
+  "lon": 31.7470149
+},
+{
+  "type": "node",
+  "id": 8953945656,
+  "lat": 29.9996552,
+  "lon": 31.7474145
+},
+{
+  "type": "node",
+  "id": 8953945657,
+  "lat": 30.0046214,
+  "lon": 31.7468780
+},
+{
+  "type": "node",
+  "id": 8953945658,
+  "lat": 30.0032045,
+  "lon": 31.7467922
+},
+{
+  "type": "node",
+  "id": 8953945659,
+  "lat": 30.0023451,
+  "lon": 31.7468136
+},
+{
+  "type": "node",
+  "id": 10238253854,
+  "lat": 30.0027182,
+  "lon": 31.7467842
+},
+{
+  "type": "node",
+  "id": 12204679406,
+  "lat": 29.9991591,
+  "lon": 31.7477024
+},
+{
+  "type": "node",
+  "id": 12204679407,
+  "lat": 29.9996794,
+  "lon": 31.7475039
+},
+{
+  "type": "node",
+  "id": 12204679408,
+  "lat": 30.0010522,
+  "lon": 31.7471097
+},
+{
+  "type": "node",
+  "id": 12204679409,
+  "lat": 30.0023600,
+  "lon": 31.7469058
+},
+{
+  "type": "node",
+  "id": 12204679410,
+  "lat": 30.0027293,
+  "lon": 31.7468763
+},
+{
+  "type": "node",
+  "id": 12204679411,
+  "lat": 30.0031033,
+  "lon": 31.7468763
+},
+{
+  "type": "node",
+  "id": 12204679412,
+  "lat": 30.0046200,
+  "lon": 31.7469702
+},
+{
+  "type": "node",
+  "id": 12204326279,
+  "lat": 30.0010615,
+  "lon": 31.7629535
+},
+{
+  "type": "node",
+  "id": 12204326280,
+  "lat": 29.9993240,
+  "lon": 31.7604188
+},
+{
+  "type": "node",
+  "id": 8153887935,
+  "lat": 30.0030898,
+  "lon": 31.7660339
+},
+{
+  "type": "node",
+  "id": 8153887936,
+  "lat": 30.0037350,
+  "lon": 31.7669270
+},
+{
+  "type": "node",
+  "id": 12204282956,
+  "lat": 30.0055314,
+  "lon": 31.7695190,
+  "tags": {
+    "railway": "switch",
+    "railway:switch": "default"
+  }
+},
+{
+  "type": "node",
+  "id": 12204282957,
+  "lat": 30.0053081,
+  "lon": 31.7690451,
+  "tags": {
+    "railway": "switch",
+    "railway:switch": "default"
+  }
+},
+{
+  "type": "node",
+  "id": 12204282958,
+  "lat": 30.0056570,
+  "lon": 31.7695367
+},
+{
+  "type": "node",
+  "id": 12204282959,
+  "lat": 30.0050595,
+  "lon": 31.7686911
+},
+{
+  "type": "node",
+  "id": 12204282960,
+  "lat": 30.0047065,
+  "lon": 31.7682163
+},
+{
+  "type": "node",
+  "id": 12204282961,
+  "lat": 30.0055884,
+  "lon": 31.7695999
+},
+{
+  "type": "node",
+  "id": 12204282964,
+  "lat": 30.0056301,
+  "lon": 31.7696603
+},
+{
+  "type": "node",
+  "id": 12204326277,
+  "lat": 30.0041833,
+  "lon": 31.7674730
+},
+{
+  "type": "node",
+  "id": 8153886244,
+  "lat": 30.0253791,
+  "lon": 31.4576398
+},
+{
+  "type": "node",
+  "id": 8153886245,
+  "lat": 30.0254473,
+  "lon": 31.4583110
+},
+{
+  "type": "node",
+  "id": 8153886246,
+  "lat": 30.0254435,
+  "lon": 31.4592631
+},
+{
+  "type": "node",
+  "id": 8153886249,
+  "lat": 30.0254458,
+  "lon": 31.4604847
+},
+{
+  "type": "node",
+  "id": 12206666394,
+  "lat": 30.0255108,
+  "lon": 31.4619760
+},
+{
+  "type": "node",
+  "id": 12206666395,
+  "lat": 30.0255252,
+  "lon": 31.4604848
+},
+{
+  "type": "node",
+  "id": 12206666396,
+  "lat": 30.0255253,
+  "lon": 31.4592633
+},
+{
+  "type": "node",
+  "id": 12206666397,
+  "lat": 30.0255253,
+  "lon": 31.4599160,
+  "tags": {
+    "monorail": "yes",
+    "name": "النرجس",
+    "name:ar": "النرجس",
+    "name:en": "El Narges",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "10"
+  }
+},
+{
+  "type": "node",
+  "id": 12206666398,
+  "lat": 30.0254447,
+  "lon": 31.4599107,
+  "tags": {
+    "monorail": "yes",
+    "name": "النرجس",
+    "name:ar": "النرجس",
+    "name:en": "El Narges",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "10"
+  }
+},
+{
+  "type": "node",
+  "id": 12206697313,
+  "lat": 30.0255335,
+  "lon": 31.4583121
+},
+{
+  "type": "node",
+  "id": 12206697314,
+  "lat": 30.0254591,
+  "lon": 31.4576201
+},
+{
+  "type": "node",
+  "id": 8153886250,
+  "lat": 30.0254224,
+  "lon": 31.4661354
+},
+{
+  "type": "node",
+  "id": 8153886251,
+  "lat": 30.0254062,
+  "lon": 31.4697202
+},
+{
+  "type": "node",
+  "id": 12206666391,
+  "lat": 30.0254923,
+  "lon": 31.4702613
+},
+{
+  "type": "node",
+  "id": 12206666392,
+  "lat": 30.0254923,
+  "lon": 31.4674798
+},
+{
+  "type": "node",
+  "id": 12206666393,
+  "lat": 30.0254969,
+  "lon": 31.4648862
+},
+{
+  "type": "node",
+  "id": 12206666399,
+  "lat": 30.0253184,
+  "lon": 31.4834872
+},
+{
+  "type": "node",
+  "id": 8153886252,
+  "lat": 30.0253949,
+  "lon": 31.4717615
+},
+{
+  "type": "node",
+  "id": 8153886253,
+  "lat": 30.0253776,
+  "lon": 31.4746327
+},
+{
+  "type": "node",
+  "id": 12206666389,
+  "lat": 30.0254667,
+  "lon": 31.4754782
+},
+{
+  "type": "node",
+  "id": 12206666390,
+  "lat": 30.0254760,
+  "lon": 31.4730776
+},
+{
+  "type": "node",
+  "id": 8153886254,
+  "lat": 30.0253400,
+  "lon": 31.4789275
+},
+{
+  "type": "node",
+  "id": 12206666386,
+  "lat": 30.0254133,
+  "lon": 31.4834175
+},
+{
+  "type": "node",
+  "id": 12206666387,
+  "lat": 30.0254272,
+  "lon": 31.4805020
+},
+{
+  "type": "node",
+  "id": 12206666388,
+  "lat": 30.0254365,
+  "lon": 31.4780665
+},
+{
+  "type": "node",
+  "id": 10238244875,
+  "lat": 30.0253025,
+  "lon": 31.4856912
+},
+{
+  "type": "node",
+  "id": 8153886257,
+  "lat": 30.0252969,
+  "lon": 31.4939523
+},
+{
+  "type": "node",
+  "id": 8153886258,
+  "lat": 30.0252843,
+  "lon": 31.4965874
+},
+{
+  "type": "node",
+  "id": 10238244876,
+  "lat": 30.0253096,
+  "lon": 31.4901035
+},
+{
+  "type": "node",
+  "id": 12206658457,
+  "lat": 30.0253097,
+  "lon": 31.4912420
+},
+{
+  "type": "node",
+  "id": 12206658463,
+  "lat": 30.0253097,
+  "lon": 31.4906551,
+  "tags": {
+    "alt_name": "الجامعة الامريكية",
+    "monorail": "yes",
+    "name": "المستثمرين",
+    "name:ar": "المستثمرين",
+    "name:en": "Investors",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "11"
+  }
+},
+{
+  "type": "node",
+  "id": 12206666384,
+  "lat": 30.0253970,
+  "lon": 31.4880658
+},
+{
+  "type": "node",
+  "id": 12206666385,
+  "lat": 30.0253947,
+  "lon": 31.4856223
+},
+{
+  "type": "node",
+  "id": 12206658450,
+  "lat": 30.0253631,
+  "lon": 31.4964084
+},
+{
+  "type": "node",
+  "id": 12206658451,
+  "lat": 30.0253724,
+  "lon": 31.4945255
+},
+{
+  "type": "node",
+  "id": 12206658452,
+  "lat": 30.0253956,
+  "lon": 31.4917763
+},
+{
+  "type": "node",
+  "id": 12206658453,
+  "lat": 30.0254026,
+  "lon": 31.4912424
+},
+{
+  "type": "node",
+  "id": 12206658454,
+  "lat": 30.0254052,
+  "lon": 31.4901038
+},
+{
+  "type": "node",
+  "id": 12206658462,
+  "lat": 30.0254039,
+  "lon": 31.4906578,
+  "tags": {
+    "alt_name": "الجامعة الامريكية",
+    "monorail": "yes",
+    "name": "المستثمرين",
+    "name:ar": "المستثمرين",
+    "name:en": "Investors",
+    "network": "مونوريل",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "11"
+  }
+},
+{
+  "type": "node",
+  "id": 8153886259,
+  "lat": 30.0252341,
+  "lon": 31.4975741
+},
+{
+  "type": "node",
+  "id": 8153886260,
+  "lat": 30.0251769,
+  "lon": 31.4980618
+},
+{
+  "type": "node",
+  "id": 8153886261,
+  "lat": 30.0250651,
+  "lon": 31.4986103
+},
+{
+  "type": "node",
+  "id": 8153886262,
+  "lat": 30.0248644,
+  "lon": 31.4992561
+},
+{
+  "type": "node",
+  "id": 8153886263,
+  "lat": 30.0236264,
+  "lon": 31.5023226
+},
+{
+  "type": "node",
+  "id": 10238244877,
+  "lat": 30.0252722,
+  "lon": 31.4970960
+},
+{
+  "type": "node",
+  "id": 12206658446,
+  "lat": 30.0241276,
+  "lon": 31.5013357
+},
+{
+  "type": "node",
+  "id": 12206658447,
+  "lat": 30.0249311,
+  "lon": 31.4992838
+},
+{
+  "type": "node",
+  "id": 12206658448,
+  "lat": 30.0251332,
+  "lon": 31.4986347
+},
+{
+  "type": "node",
+  "id": 12206658449,
+  "lat": 30.0253097,
+  "lon": 31.4975859
+},
+{
+  "type": "node",
+  "id": 12206658455,
+  "lat": 30.0252496,
+  "lon": 31.4980859
+},
+{
+  "type": "node",
+  "id": 8153886264,
+  "lat": 30.0225690,
+  "lon": 31.5046636
+},
+{
+  "type": "node",
+  "id": 8153886265,
+  "lat": 30.0218275,
+  "lon": 31.5062041
+},
+{
+  "type": "node",
+  "id": 8153886266,
+  "lat": 30.0210940,
+  "lon": 31.5075832
+},
+{
+  "type": "node",
+  "id": 8153886267,
+  "lat": 30.0200204,
+  "lon": 31.5095453
+},
+{
+  "type": "node",
+  "id": 12206658441,
+  "lat": 30.0214182,
+  "lon": 31.5073298
+},
+{
+  "type": "node",
+  "id": 12206658442,
+  "lat": 30.0218130,
+  "lon": 31.5064420
+},
+{
+  "type": "node",
+  "id": 12206658443,
+  "lat": 30.0214613,
+  "lon": 31.5068932,
+  "tags": {
+    "railway": "switch",
+    "railway:switch": "default"
+  }
+},
+{
+  "type": "node",
+  "id": 12206658444,
+  "lat": 30.0226483,
+  "lon": 31.5047099
+},
+{
+  "type": "node",
+  "id": 12206658445,
+  "lat": 30.0233404,
+  "lon": 31.5031971
+},
+{
+  "type": "node",
+  "id": 12206658456,
+  "lat": 30.0253489,
+  "lon": 31.4970922
+},
+{
+  "type": "node",
+  "id": 8153886277,
+  "lat": 30.0116033,
+  "lon": 31.5215571
+},
+{
+  "type": "node",
+  "id": 8153886278,
+  "lat": 30.0115105,
+  "lon": 31.5216745
+},
+{
+  "type": "node",
+  "id": 8153886279,
+  "lat": 30.0113893,
+  "lon": 31.5219491
+},
+{
+  "type": "node",
+  "id": 8153886280,
+  "lat": 30.0113272,
+  "lon": 31.5221613
+},
+{
+  "type": "node",
+  "id": 8153886281,
+  "lat": 30.0113064,
+  "lon": 31.5224139
+},
+{
+  "type": "node",
+  "id": 8153886282,
+  "lat": 30.0113462,
+  "lon": 31.5226958
+},
+{
+  "type": "node",
+  "id": 12204816168,
+  "lat": 30.0114053,
+  "lon": 31.5226796
+},
+{
+  "type": "node",
+  "id": 12204816169,
+  "lat": 30.0113635,
+  "lon": 31.5224113
+},
+{
+  "type": "node",
+  "id": 12204816170,
+  "lat": 30.0113890,
+  "lon": 31.5221592
+},
+{
+  "type": "node",
+  "id": 12204816171,
+  "lat": 30.0114633,
+  "lon": 31.5219151
+},
+{
+  "type": "node",
+  "id": 12204816172,
+  "lat": 30.0115911,
+  "lon": 31.5216925
+},
+{
+  "type": "node",
+  "id": 12204816173,
+  "lat": 30.0121531,
+  "lon": 31.5210085
+},
+{
+  "type": "node",
+  "id": 8153886269,
+  "lat": 30.0184569,
+  "lon": 31.5121777
+},
+{
+  "type": "node",
+  "id": 8153886270,
+  "lat": 30.0177359,
+  "lon": 31.5133389
+},
+{
+  "type": "node",
+  "id": 8153886271,
+  "lat": 30.0170488,
+  "lon": 31.5143746
+},
+{
+  "type": "node",
+  "id": 8153886272,
+  "lat": 30.0162582,
+  "lon": 31.5155254
+},
+{
+  "type": "node",
+  "id": 12206658438,
+  "lat": 30.0167292,
+  "lon": 31.5150116
+},
+{
+  "type": "node",
+  "id": 12206658439,
+  "lat": 30.0180832,
+  "lon": 31.5129436
+},
+{
+  "type": "node",
+  "id": 8153886273,
+  "lat": 30.0156815,
+  "lon": 31.5163303
+},
+{
+  "type": "node",
+  "id": 8153886274,
+  "lat": 30.0146568,
+  "lon": 31.5177046
+},
+{
+  "type": "node",
+  "id": 8153886275,
+  "lat": 30.0135442,
+  "lon": 31.5191255
+},
+{
+  "type": "node",
+  "id": 8153886276,
+  "lat": 30.0124754,
+  "lon": 31.5204770
+},
+{
+  "type": "node",
+  "id": 12204816174,
+  "lat": 30.0129500,
+  "lon": 31.5200130
+},
+{
+  "type": "node",
+  "id": 12204816175,
+  "lat": 30.0136111,
+  "lon": 31.5192018
+},
+{
+  "type": "node",
+  "id": 12204816176,
+  "lat": 30.0128895,
+  "lon": 31.5199409
+},
+{
+  "type": "node",
+  "id": 12204816177,
+  "lat": 30.0132909,
+  "lon": 31.5195947,
+  "tags": {
+    "alt_name": "اعمار",
+    "monorail": "yes",
+    "name": "اللوتس",
+    "name:ar": "اللوتس",
+    "name:en": "Al Lotus",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "12"
+  }
+},
+{
+  "type": "node",
+  "id": 12204816178,
+  "lat": 30.0132219,
+  "lon": 31.5195311,
+  "tags": {
+    "alt_name": "اعمار",
+    "monorail": "yes",
+    "name": "اللوتس",
+    "name:ar": "اللوتس",
+    "name:en": "Al Lotus",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "12"
+  }
+},
+{
+  "type": "node",
+  "id": 12206658436,
+  "lat": 30.0144904,
+  "lon": 31.5180774
+},
+{
+  "type": "node",
+  "id": 12206658437,
+  "lat": 30.0155959,
+  "lon": 31.5166102
+},
+{
+  "type": "node",
+  "id": 8153886284,
+  "lat": 30.0114681,
+  "lon": 31.5230149
+},
+{
+  "type": "node",
+  "id": 8153886285,
+  "lat": 30.0116491,
+  "lon": 31.5232302
+},
+{
+  "type": "node",
+  "id": 8153886286,
+  "lat": 30.0120009,
+  "lon": 31.5234861
+},
+{
+  "type": "node",
+  "id": 12204816165,
+  "lat": 30.0118791,
+  "lon": 31.5233233
+},
+{
+  "type": "node",
+  "id": 12204816166,
+  "lat": 30.0116631,
+  "lon": 31.5231409
+},
+{
+  "type": "node",
+  "id": 12204816167,
+  "lat": 30.0115214,
+  "lon": 31.5229505
+},
+{
+  "type": "node",
+  "id": 8153886287,
+  "lat": 30.0125688,
+  "lon": 31.5239014
+},
+{
+  "type": "node",
+  "id": 8153886288,
+  "lat": 30.0145235,
+  "lon": 31.5252842
+},
+{
+  "type": "node",
+  "id": 8153886289,
+  "lat": 30.0164078,
+  "lon": 31.5264138
+},
+{
+  "type": "node",
+  "id": 8153886290,
+  "lat": 30.0177441,
+  "lon": 31.5270684
+},
+{
+  "type": "node",
+  "id": 8153886291,
+  "lat": 30.0186116,
+  "lon": 31.5274376
+},
+{
+  "type": "node",
+  "id": 10238253832,
+  "lat": 30.0139793,
+  "lon": 31.5249167
+},
+{
+  "type": "node",
+  "id": 10238253833,
+  "lat": 30.0154346,
+  "lon": 31.5258740
+},
+{
+  "type": "node",
+  "id": 12204816159,
+  "lat": 30.0186376,
+  "lon": 31.5273788
+},
+{
+  "type": "node",
+  "id": 12204816160,
+  "lat": 30.0173974,
+  "lon": 31.5268155
+},
+{
+  "type": "node",
+  "id": 12204816161,
+  "lat": 30.0160155,
+  "lon": 31.5261262
+},
+{
+  "type": "node",
+  "id": 12204816162,
+  "lat": 30.0151701,
+  "lon": 31.5256246
+},
+{
+  "type": "node",
+  "id": 12204816163,
+  "lat": 30.0140483,
+  "lon": 31.5248709
+},
+{
+  "type": "node",
+  "id": 12204816164,
+  "lat": 30.0125387,
+  "lon": 31.5237873
+},
+{
+  "type": "node",
+  "id": 8153886268,
+  "lat": 30.0194866,
+  "lon": 31.5104845
+},
+{
+  "type": "node",
+  "id": 12206658440,
+  "lat": 30.0197995,
+  "lon": 31.5102909
+},
+{
+  "type": "node",
+  "id": 12206658458,
+  "lat": 30.0192290,
+  "lon": 31.5110829
+},
+{
+  "type": "node",
+  "id": 12206658459,
+  "lat": 30.0200842,
+  "lon": 31.5097845,
+  "tags": {
+    "railway": "switch",
+    "railway:switch": "default"
+  }
+},
+{
+  "type": "node",
+  "id": 8153886292,
+  "lat": 30.0196726,
+  "lon": 31.5278067
+},
+{
+  "type": "node",
+  "id": 8153886293,
+  "lat": 30.0201434,
+  "lon": 31.5279616
+},
+{
+  "type": "node",
+  "id": 8153886294,
+  "lat": 30.0211541,
+  "lon": 31.5282432
+},
+{
+  "type": "node",
+  "id": 8153886295,
+  "lat": 30.0218903,
+  "lon": 31.5284278
+},
+{
+  "type": "node",
+  "id": 8153886296,
+  "lat": 30.0226389,
+  "lon": 31.5285914
+},
+{
+  "type": "node",
+  "id": 8153886297,
+  "lat": 30.0231329,
+  "lon": 31.5286825
+},
+{
+  "type": "node",
+  "id": 8153886298,
+  "lat": 30.0238922,
+  "lon": 31.5288099
+},
+{
+  "type": "node",
+  "id": 8153886299,
+  "lat": 30.0244729,
+  "lon": 31.5288858
+},
+{
+  "type": "node",
+  "id": 12204816155,
+  "lat": 30.0238118,
+  "lon": 31.5287226
+},
+{
+  "type": "node",
+  "id": 12204816156,
+  "lat": 30.0225438,
+  "lon": 31.5284973
+},
+{
+  "type": "node",
+  "id": 12204816157,
+  "lat": 30.0219330,
+  "lon": 31.5283605
+},
+{
+  "type": "node",
+  "id": 12204816158,
+  "lat": 30.0200751,
+  "lon": 31.5278616
+},
+{
+  "type": "node",
+  "id": 8153886300,
+  "lat": 30.0253816,
+  "lon": 31.5290266
+},
+{
+  "type": "node",
+  "id": 8153886301,
+  "lat": 30.0257698,
+  "lon": 31.5290877
+},
+{
+  "type": "node",
+  "id": 8153886302,
+  "lat": 30.0260064,
+  "lon": 31.5291270
+},
+{
+  "type": "node",
+  "id": 8153886303,
+  "lat": 30.0262873,
+  "lon": 31.5292107
+},
+{
+  "type": "node",
+  "id": 8153886304,
+  "lat": 30.0265055,
+  "lon": 31.5293485
+},
+{
+  "type": "node",
+  "id": 12204816151,
+  "lat": 30.0265056,
+  "lon": 31.5292617
+},
+{
+  "type": "node",
+  "id": 12204816152,
+  "lat": 30.0263013,
+  "lon": 31.5291303
+},
+{
+  "type": "node",
+  "id": 12204816153,
+  "lat": 30.0260342,
+  "lon": 31.5290391
+},
+{
+  "type": "node",
+  "id": 12204816154,
+  "lat": 30.0257857,
+  "lon": 31.5289962
+},
+{
+  "type": "node",
+  "id": 8153886305,
+  "lat": 30.0267108,
+  "lon": 31.5295629
+},
+{
+  "type": "node",
+  "id": 8153886306,
+  "lat": 30.0268437,
+  "lon": 31.5297906
+},
+{
+  "type": "node",
+  "id": 8153886307,
+  "lat": 30.0269031,
+  "lon": 31.5299468
+},
+{
+  "type": "node",
+  "id": 8153886308,
+  "lat": 30.0269397,
+  "lon": 31.5301211
+},
+{
+  "type": "node",
+  "id": 8153886309,
+  "lat": 30.0269553,
+  "lon": 31.5303073
+},
+{
+  "type": "node",
+  "id": 8153886310,
+  "lat": 30.0269613,
+  "lon": 31.5305135
+},
+{
+  "type": "node",
+  "id": 8153886312,
+  "lat": 30.0269716,
+  "lon": 31.5316441
+},
+{
+  "type": "node",
+  "id": 8153886313,
+  "lat": 30.0269596,
+  "lon": 31.5336942
+},
+{
+  "type": "node",
+  "id": 8153886314,
+  "lat": 30.0269484,
+  "lon": 31.5348885
+},
+{
+  "type": "node",
+  "id": 10238253835,
+  "lat": 30.0269643,
+  "lon": 31.5326067
+},
+{
+  "type": "node",
+  "id": 12204802778,
+  "lat": 30.0270433,
+  "lon": 31.5336952
+},
+{
+  "type": "node",
+  "id": 12204802779,
+  "lat": 30.0270455,
+  "lon": 31.5326078
+},
+{
+  "type": "node",
+  "id": 12204802780,
+  "lat": 30.0270446,
+  "lon": 31.5330388,
+  "tags": {
+    "alt_name": "النافورة",
+    "monorail": "yes",
+    "name": "جولدن سكوير",
+    "name:ar": "جولدن سكوير",
+    "name:en": "Golden Square",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "13"
+  }
+},
+{
+  "type": "node",
+  "id": 12204802781,
+  "lat": 30.0269625,
+  "lon": 31.5330363,
+  "tags": {
+    "alt_name": "النافورة",
+    "monorail": "yes",
+    "name": "جولدن سكوير",
+    "name:ar": "جولدن سكوير",
+    "name:en": "Golden Square",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "13"
+  }
+},
+{
+  "type": "node",
+  "id": 12204816145,
+  "lat": 30.0270304,
+  "lon": 31.5317159
+},
+{
+  "type": "node",
+  "id": 12204816146,
+  "lat": 30.0270258,
+  "lon": 31.5304767
+},
+{
+  "type": "node",
+  "id": 12204816147,
+  "lat": 30.0270072,
+  "lon": 31.5301790
+},
+{
+  "type": "node",
+  "id": 12204816148,
+  "lat": 30.0269492,
+  "lon": 31.5298947
+},
+{
+  "type": "node",
+  "id": 12204816149,
+  "lat": 30.0268516,
+  "lon": 31.5296533
+},
+{
+  "type": "node",
+  "id": 12204816150,
+  "lat": 30.0266914,
+  "lon": 31.5294360
+},
+{
+  "type": "node",
+  "id": 8153886315,
+  "lat": 30.0269384,
+  "lon": 31.5377420
+},
+{
+  "type": "node",
+  "id": 8153886316,
+  "lat": 30.0269313,
+  "lon": 31.5390023
+},
+{
+  "type": "node",
+  "id": 8153887817,
+  "lat": 30.0269235,
+  "lon": 31.5413917
+},
+{
+  "type": "node",
+  "id": 12204802775,
+  "lat": 30.0269806,
+  "lon": 31.5418097
+},
+{
+  "type": "node",
+  "id": 12204802776,
+  "lat": 30.0269969,
+  "lon": 31.5388753
+},
+{
+  "type": "node",
+  "id": 12204802777,
+  "lat": 30.0270108,
+  "lon": 31.5364694
+},
+{
+  "type": "node",
+  "id": 8153887818,
+  "lat": 30.0269065,
+  "lon": 31.5450563
+},
+{
+  "type": "node",
+  "id": 8153887819,
+  "lat": 30.0268924,
+  "lon": 31.5488145
+},
+{
+  "type": "node",
+  "id": 12204802773,
+  "lat": 30.0269527,
+  "lon": 31.5476408
+},
+{
+  "type": "node",
+  "id": 12204802774,
+  "lat": 30.0269644,
+  "lon": 31.5445884
+},
+{
+  "type": "node",
+  "id": 8153887820,
+  "lat": 30.0268597,
+  "lon": 31.5529977
+},
+{
+  "type": "node",
+  "id": 12204802771,
+  "lat": 30.0269318,
+  "lon": 31.5531715
+},
+{
+  "type": "node",
+  "id": 12204802772,
+  "lat": 30.0269411,
+  "lon": 31.5506341
+},
+{
+  "type": "node",
+  "id": 8153887821,
+  "lat": 30.0268560,
+  "lon": 31.5568254
+},
+{
+  "type": "node",
+  "id": 12204780994,
+  "lat": 30.0269104,
+  "lon": 31.5613455
+},
+{
+  "type": "node",
+  "id": 12204780995,
+  "lat": 30.0269133,
+  "lon": 31.5598132
+},
+{
+  "type": "node",
+  "id": 12204780996,
+  "lat": 30.0268430,
+  "lon": 31.5598124
+},
+{
+  "type": "node",
+  "id": 12204780997,
+  "lat": 30.0268383,
+  "lon": 31.5605902,
+  "tags": {
+    "alt_name": "الربوة",
+    "monorail": "yes",
+    "name": "بيت الوطن",
+    "name:ar": "بيت الوطن",
+    "name:en": "Beit el Watan",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "14"
+  }
+},
+{
+  "type": "node",
+  "id": 12204780998,
+  "lat": 30.0269118,
+  "lon": 31.5605821,
+  "tags": {
+    "alt_name": "الربوة",
+    "monorail": "yes",
+    "name": "بيت الوطن",
+    "name:ar": "بيت الوطن",
+    "name:en": "Beit el Watan",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "14"
+  }
+},
+{
+  "type": "node",
+  "id": 12204780999,
+  "lat": 30.0268312,
+  "lon": 31.5615719
+},
+{
+  "type": "node",
+  "id": 12204781000,
+  "lat": 30.0269049,
+  "lon": 31.5620466
+},
+{
+  "type": "node",
+  "id": 12204802768,
+  "lat": 30.0268337,
+  "lon": 31.5613446
+},
+{
+  "type": "node",
+  "id": 12204802769,
+  "lat": 30.0269063,
+  "lon": 31.5589463
+},
+{
+  "type": "node",
+  "id": 12204802770,
+  "lat": 30.0269179,
+  "lon": 31.5557947
+},
+{
+  "type": "node",
+  "id": 8153887823,
+  "lat": 30.0268256,
+  "lon": 31.5657107
+},
+{
+  "type": "node",
+  "id": 10238253836,
+  "lat": 30.0268228,
+  "lon": 31.5623494
+},
+{
+  "type": "node",
+  "id": 12204780991,
+  "lat": 30.0268778,
+  "lon": 31.5675559
+},
+{
+  "type": "node",
+  "id": 12204780992,
+  "lat": 30.0268848,
+  "lon": 31.5649676
+},
+{
+  "type": "node",
+  "id": 12204780993,
+  "lat": 30.0269010,
+  "lon": 31.5625455
+},
+{
+  "type": "node",
+  "id": 8153887824,
+  "lat": 30.0268033,
+  "lon": 31.5697161
+},
+{
+  "type": "node",
+  "id": 8153887825,
+  "lat": 30.0267775,
+  "lon": 31.5727374
+},
+{
+  "type": "node",
+  "id": 12204780989,
+  "lat": 30.0268430,
+  "lon": 31.5732797
+},
+{
+  "type": "node",
+  "id": 12204780990,
+  "lat": 30.0268569,
+  "lon": 31.5705546
+},
+{
+  "type": "node",
+  "id": 8153887829,
+  "lat": 30.0253088,
+  "lon": 31.5871514
+},
+{
+  "type": "node",
+  "id": 10238253837,
+  "lat": 30.0246704,
+  "lon": 31.5882998
+},
+{
+  "type": "node",
+  "id": 6423692083,
+  "lat": 30.0267436,
+  "lon": 31.5815430
+},
+{
+  "type": "node",
+  "id": 8153887826,
+  "lat": 30.0267650,
+  "lon": 31.5784872
+},
+{
+  "type": "node",
+  "id": 12204780986,
+  "lat": 30.0268082,
+  "lon": 31.5816938
+},
+{
+  "type": "node",
+  "id": 12204780987,
+  "lat": 30.0268198,
+  "lon": 31.5788426
+},
+{
+  "type": "node",
+  "id": 12204780988,
+  "lat": 30.0268291,
+  "lon": 31.5758922
+},
+{
+  "type": "node",
+  "id": 6423692084,
+  "lat": 30.0266673,
+  "lon": 31.5828465
+},
+{
+  "type": "node",
+  "id": 6423692387,
+  "lat": 30.0260094,
+  "lon": 31.5856665
+},
+{
+  "type": "node",
+  "id": 6423694519,
+  "lat": 30.0264612,
+  "lon": 31.5840713
+},
+{
+  "type": "node",
+  "id": 8153887828,
+  "lat": 30.0262227,
+  "lon": 31.5850449
+},
+{
+  "type": "node",
+  "id": 12204780978,
+  "lat": 30.0253707,
+  "lon": 31.5871789
+},
+{
+  "type": "node",
+  "id": 12204780979,
+  "lat": 30.0257399,
+  "lon": 31.5864440
+},
+{
+  "type": "node",
+  "id": 12204780980,
+  "lat": 30.0260650,
+  "lon": 31.5856823
+},
+{
+  "type": "node",
+  "id": 12204780981,
+  "lat": 30.0262671,
+  "lon": 31.5851109
+},
+{
+  "type": "node",
+  "id": 12204780982,
+  "lat": 30.0264877,
+  "lon": 31.5842848
+},
+{
+  "type": "node",
+  "id": 12204780983,
+  "lat": 30.0266502,
+  "lon": 31.5834641
+},
+{
+  "type": "node",
+  "id": 12204780984,
+  "lat": 30.0267338,
+  "lon": 31.5828633
+},
+{
+  "type": "node",
+  "id": 12204780985,
+  "lat": 30.0267826,
+  "lon": 31.5823214
+},
+{
+  "type": "node",
+  "id": 12204801001,
+  "lat": 30.0267299,
+  "lon": 31.5821282
+},
+{
+  "type": "node",
+  "id": 12204801002,
+  "lat": 30.0265805,
+  "lon": 31.5834669
+},
+{
+  "type": "node",
+  "id": 12204801003,
+  "lat": 30.0256847,
+  "lon": 31.5864067
+},
+{
+  "type": "node",
+  "id": 8153887831,
+  "lat": 30.0244226,
+  "lon": 31.5887374
+},
+{
+  "type": "node",
+  "id": 8153887833,
+  "lat": 30.0223683,
+  "lon": 31.5924233
+},
+{
+  "type": "node",
+  "id": 8153887835,
+  "lat": 30.0212293,
+  "lon": 31.5945284
+},
+{
+  "type": "node",
+  "id": 10238253838,
+  "lat": 30.0213855,
+  "lon": 31.5941523
+},
+{
+  "type": "node",
+  "id": 10238253839,
+  "lat": 30.0211387,
+  "lon": 31.5948231
+},
+{
+  "type": "node",
+  "id": 12204780972,
+  "lat": 30.0212137,
+  "lon": 31.5948554
+},
+{
+  "type": "node",
+  "id": 12204780973,
+  "lat": 30.0212997,
+  "lon": 31.5945765
+},
+{
+  "type": "node",
+  "id": 12204780974,
+  "lat": 30.0214483,
+  "lon": 31.5942009
+},
+{
+  "type": "node",
+  "id": 12204780975,
+  "lat": 30.0218570,
+  "lon": 31.5934687
+},
+{
+  "type": "node",
+  "id": 12204780976,
+  "lat": 30.0230623,
+  "lon": 31.5913283
+},
+{
+  "type": "node",
+  "id": 12204780977,
+  "lat": 30.0242792,
+  "lon": 31.5891396
+},
+{
+  "type": "node",
+  "id": 8153887836,
+  "lat": 30.0210710,
+  "lon": 31.5951638
+},
+{
+  "type": "node",
+  "id": 8153887837,
+  "lat": 30.0210998,
+  "lon": 31.5958600
+},
+{
+  "type": "node",
+  "id": 8153887838,
+  "lat": 30.0213092,
+  "lon": 31.5965122
+},
+{
+  "type": "node",
+  "id": 8153887842,
+  "lat": 30.0235721,
+  "lon": 31.5982987
+},
+{
+  "type": "node",
+  "id": 9153189440,
+  "lat": 30.0223378,
+  "lon": 31.5974790
+},
+{
+  "type": "node",
+  "id": 9153189441,
+  "lat": 30.0217107,
+  "lon": 31.5969908
+},
+{
+  "type": "node",
+  "id": 10238253840,
+  "lat": 30.0210571,
+  "lon": 31.5955012
+},
+{
+  "type": "node",
+  "id": 10238253841,
+  "lat": 30.0212053,
+  "lon": 31.5962258
+},
+{
+  "type": "node",
+  "id": 10238253842,
+  "lat": 30.0214953,
+  "lon": 31.5967620
+},
+{
+  "type": "node",
+  "id": 12204760490,
+  "lat": 30.0242603,
+  "lon": 31.5985174
+},
+{
+  "type": "node",
+  "id": 12204760491,
+  "lat": 30.0242131,
+  "lon": 31.5986387
+},
+{
+  "type": "node",
+  "id": 12204760492,
+  "lat": 30.0252155,
+  "lon": 31.5990138
+},
+{
+  "type": "node",
+  "id": 12204760493,
+  "lat": 30.0251704,
+  "lon": 31.5991298
+},
+{
+  "type": "node",
+  "id": 12204760499,
+  "lat": 30.0247722,
+  "lon": 31.5987834,
+  "tags": {
+    "alt_name": "الدائري الاوسطي",
+    "monorail": "yes",
+    "name": "مسجد الفتاح العليم",
+    "name:ar": "مسجد الفتاح العليم",
+    "name:en": "Al Fattah al Alim Mosque",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "15"
+  }
+},
+{
+  "type": "node",
+  "id": 12204760500,
+  "lat": 30.0247237,
+  "lon": 31.5989006,
+  "tags": {
+    "alt_name": "الدائري الاوسطي",
+    "monorail": "yes",
+    "name": "مسجد الفتاح العليم",
+    "name:ar": "مسجد الفتاح العليم",
+    "name:en": "Al Fattah al Alim Mosque",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "15"
+  }
+},
+{
+  "type": "node",
+  "id": 12204780963,
+  "lat": 30.0236116,
+  "lon": 31.5982082
+},
+{
+  "type": "node",
+  "id": 12204780964,
+  "lat": 30.0224156,
+  "lon": 31.5974303
+},
+{
+  "type": "node",
+  "id": 12204780965,
+  "lat": 30.0217583,
+  "lon": 31.5969207
+},
+{
+  "type": "node",
+  "id": 12204780966,
+  "lat": 30.0215412,
+  "lon": 31.5966820
+},
+{
+  "type": "node",
+  "id": 12204780967,
+  "lat": 30.0213670,
+  "lon": 31.5964513
+},
+{
+  "type": "node",
+  "id": 12204780968,
+  "lat": 30.0211812,
+  "lon": 31.5958478
+},
+{
+  "type": "node",
+  "id": 12204780969,
+  "lat": 30.0212579,
+  "lon": 31.5961442
+},
+{
+  "type": "node",
+  "id": 12204780970,
+  "lat": 30.0211371,
+  "lon": 31.5954884
+},
+{
+  "type": "node",
+  "id": 12204780971,
+  "lat": 30.0211510,
+  "lon": 31.5951719
+},
+{
+  "type": "node",
+  "id": 8153887845,
+  "lat": 30.0265244,
+  "lon": 31.5999465
+},
+{
+  "type": "node",
+  "id": 8153887846,
+  "lat": 30.0276143,
+  "lon": 31.6010326
+},
+{
+  "type": "node",
+  "id": 9153189439,
+  "lat": 30.0258627,
+  "lon": 31.5995322
+},
+{
+  "type": "node",
+  "id": 12204760494,
+  "lat": 30.0265619,
+  "lon": 31.5998439
+},
+{
+  "type": "node",
+  "id": 12204760495,
+  "lat": 30.0272642,
+  "lon": 31.6004830
+},
+{
+  "type": "node",
+  "id": 12204760496,
+  "lat": 30.0272106,
+  "lon": 31.6005370
+},
+{
+  "type": "node",
+  "id": 12204760498,
+  "lat": 30.0276656,
+  "lon": 31.6009528
+},
+{
+  "type": "node",
+  "id": 8153887856,
+  "lat": 30.0240701,
+  "lon": 31.6116998
+},
+{
+  "type": "node",
+  "id": 8153887857,
+  "lat": 30.0227689,
+  "lon": 31.6139789
+},
+{
+  "type": "node",
+  "id": 12204760476,
+  "lat": 30.0228166,
+  "lon": 31.6140338
+},
+{
+  "type": "node",
+  "id": 12204760477,
+  "lat": 30.0241333,
+  "lon": 31.6117352
+},
+{
+  "type": "node",
+  "id": 8153887847,
+  "lat": 30.0284182,
+  "lon": 31.6019566
+},
+{
+  "type": "node",
+  "id": 8153887848,
+  "lat": 30.0289858,
+  "lon": 31.6028153
+},
+{
+  "type": "node",
+  "id": 8153887850,
+  "lat": 30.0291662,
+  "lon": 31.6037870
+},
+{
+  "type": "node",
+  "id": 8153887851,
+  "lat": 30.0290976,
+  "lon": 31.6042744
+},
+{
+  "type": "node",
+  "id": 8153887852,
+  "lat": 30.0286061,
+  "lon": 31.6052401
+},
+{
+  "type": "node",
+  "id": 8153887853,
+  "lat": 30.0279073,
+  "lon": 31.6061040
+},
+{
+  "type": "node",
+  "id": 8153887854,
+  "lat": 30.0267573,
+  "lon": 31.6076295
+},
+{
+  "type": "node",
+  "id": 10238253843,
+  "lat": 30.0287694,
+  "lon": 31.6024066
+},
+{
+  "type": "node",
+  "id": 10238253844,
+  "lat": 30.0291342,
+  "lon": 31.6032527
+},
+{
+  "type": "node",
+  "id": 10238253846,
+  "lat": 30.0288702,
+  "lon": 31.6047788
+},
+{
+  "type": "node",
+  "id": 12204760479,
+  "lat": 30.0270106,
+  "lon": 31.6073981
+},
+{
+  "type": "node",
+  "id": 12204760480,
+  "lat": 30.0279720,
+  "lon": 31.6061562
+},
+{
+  "type": "node",
+  "id": 12204760481,
+  "lat": 30.0283621,
+  "lon": 31.6056949
+},
+{
+  "type": "node",
+  "id": 12204760482,
+  "lat": 30.0286849,
+  "lon": 31.6052952
+},
+{
+  "type": "node",
+  "id": 12204760483,
+  "lat": 30.0289682,
+  "lon": 31.6047990
+},
+{
+  "type": "node",
+  "id": 12204760484,
+  "lat": 30.0291819,
+  "lon": 31.6043269
+},
+{
+  "type": "node",
+  "id": 12204760485,
+  "lat": 30.0292655,
+  "lon": 31.6037717
+},
+{
+  "type": "node",
+  "id": 12204760486,
+  "lat": 30.0292260,
+  "lon": 31.6032058
+},
+{
+  "type": "node",
+  "id": 12204760487,
+  "lat": 30.0290681,
+  "lon": 31.6027444
+},
+{
+  "type": "node",
+  "id": 12204760488,
+  "lat": 30.0288428,
+  "lon": 31.6023314
+},
+{
+  "type": "node",
+  "id": 12204760489,
+  "lat": 30.0284666,
+  "lon": 31.6018700
+},
+{
+  "type": "node",
+  "id": 8153887855,
+  "lat": 30.0253451,
+  "lon": 31.6097154
+},
+{
+  "type": "node",
+  "id": 10238253847,
+  "lat": 30.0260108,
+  "lon": 31.6086538
+},
+{
+  "type": "node",
+  "id": 12204760478,
+  "lat": 30.0260771,
+  "lon": 31.6086855
+},
+{
+  "type": "node",
+  "id": 8153887861,
+  "lat": 30.0187688,
+  "lon": 31.6232654
+},
+{
+  "type": "node",
+  "id": 8153887862,
+  "lat": 30.0178048,
+  "lon": 31.6266634
+},
+{
+  "type": "node",
+  "id": 12204760470,
+  "lat": 30.0178676,
+  "lon": 31.6266858
+},
+{
+  "type": "node",
+  "id": 8153887863,
+  "lat": 30.0174361,
+  "lon": 31.6282805
+},
+{
+  "type": "node",
+  "id": 8153887864,
+  "lat": 30.0170039,
+  "lon": 31.6303993
+},
+{
+  "type": "node",
+  "id": 8153887865,
+  "lat": 30.0168092,
+  "lon": 31.6315582
+},
+{
+  "type": "node",
+  "id": 12204707789,
+  "lat": 30.0166378,
+  "lon": 31.6331540
+},
+{
+  "type": "node",
+  "id": 12204707790,
+  "lat": 30.0168911,
+  "lon": 31.6315769
+},
+{
+  "type": "node",
+  "id": 12204707791,
+  "lat": 30.0170905,
+  "lon": 31.6304192
+},
+{
+  "type": "node",
+  "id": 12204707792,
+  "lat": 30.0169889,
+  "lon": 31.6310120,
+  "tags": {
+    "alt_name": "محمد بن زايد",
+    "monorail": "yes",
+    "name": "الحي R1",
+    "name:ar": "الحي R1",
+    "name:en": "R1",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "16"
+  }
+},
+{
+  "type": "node",
+  "id": 12204707793,
+  "lat": 30.0169033,
+  "lon": 31.6310003,
+  "tags": {
+    "alt_name": "محمد بن زايد",
+    "monorail": "yes",
+    "name": "الحي R1",
+    "name:ar": "الحي R1",
+    "name:en": "R1",
+    "network": "16",
+    "operator": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 12204707794,
+  "lat": 30.0165720,
+  "lon": 31.6331431
+},
+{
+  "type": "node",
+  "id": 12204760468,
+  "lat": 30.0172121,
+  "lon": 31.6296805
+},
+{
+  "type": "node",
+  "id": 12204760469,
+  "lat": 30.0175006,
+  "lon": 31.6283032
+},
+{
+  "type": "node",
+  "id": 12204760497,
+  "lat": 30.0171475,
+  "lon": 31.6296550
+},
+{
+  "type": "node",
+  "id": 8153887866,
+  "lat": 30.0163367,
+  "lon": 31.6350920
+},
+{
+  "type": "node",
+  "id": 8153887867,
+  "lat": 30.0161286,
+  "lon": 31.6375243
+},
+{
+  "type": "node",
+  "id": 8153887868,
+  "lat": 30.0160548,
+  "lon": 31.6399754
+},
+{
+  "type": "node",
+  "id": 10238253849,
+  "lat": 30.0162246,
+  "lon": 31.6362708
+},
+{
+  "type": "node",
+  "id": 12204707785,
+  "lat": 30.0161268,
+  "lon": 31.6399770
+},
+{
+  "type": "node",
+  "id": 12204707786,
+  "lat": 30.0161896,
+  "lon": 31.6374965
+},
+{
+  "type": "node",
+  "id": 12204707787,
+  "lat": 30.0162709,
+  "lon": 31.6363324
+},
+{
+  "type": "node",
+  "id": 12204707788,
+  "lat": 30.0163800,
+  "lon": 31.6352166
+},
+{
+  "type": "node",
+  "id": 8153887858,
+  "lat": 30.0217706,
+  "lon": 31.6159368
+},
+{
+  "type": "node",
+  "id": 8153887859,
+  "lat": 30.0204756,
+  "lon": 31.6186313
+},
+{
+  "type": "node",
+  "id": 8153887860,
+  "lat": 30.0198529,
+  "lon": 31.6202556
+},
+{
+  "type": "node",
+  "id": 12204760472,
+  "lat": 30.0198695,
+  "lon": 31.6204041
+},
+{
+  "type": "node",
+  "id": 12204760473,
+  "lat": 30.0205337,
+  "lon": 31.6186741
+},
+{
+  "type": "node",
+  "id": 12204760474,
+  "lat": 30.0210957,
+  "lon": 31.6175127
+},
+{
+  "type": "node",
+  "id": 12204760475,
+  "lat": 30.0218830,
+  "lon": 31.6158604
+},
+{
+  "type": "node",
+  "id": 12204760471,
+  "lat": 30.0188314,
+  "lon": 31.6232741
+},
+{
+  "type": "node",
+  "id": 8153887869,
+  "lat": 30.0160558,
+  "lon": 31.6421600
+},
+{
+  "type": "node",
+  "id": 8153887870,
+  "lat": 30.0161035,
+  "lon": 31.6435202
+},
+{
+  "type": "node",
+  "id": 8153887871,
+  "lat": 30.0162151,
+  "lon": 31.6449987
+},
+{
+  "type": "node",
+  "id": 8153887872,
+  "lat": 30.0163058,
+  "lon": 31.6458993
+},
+{
+  "type": "node",
+  "id": 12204695790,
+  "lat": 30.0160571,
+  "lon": 31.6413326
+},
+{
+  "type": "node",
+  "id": 12204695791,
+  "lat": 30.0161224,
+  "lon": 31.6413373
+},
+{
+  "type": "node",
+  "id": 12204707782,
+  "lat": 30.0162709,
+  "lon": 31.6450442
+},
+{
+  "type": "node",
+  "id": 12204707783,
+  "lat": 30.0161408,
+  "lon": 31.6432096
+},
+{
+  "type": "node",
+  "id": 12204707784,
+  "lat": 30.0161176,
+  "lon": 31.6420374
+},
+{
+  "type": "node",
+  "id": 8153887873,
+  "lat": 30.0167035,
+  "lon": 31.6495783
+},
+{
+  "type": "node",
+  "id": 8153887874,
+  "lat": 30.0169935,
+  "lon": 31.6521982
+},
+{
+  "type": "node",
+  "id": 12204707780,
+  "lat": 30.0170025,
+  "lon": 31.6516934
+},
+{
+  "type": "node",
+  "id": 12204707781,
+  "lat": 30.0165472,
+  "lon": 31.6476191
+},
+{
+  "type": "node",
+  "id": 8153887875,
+  "lat": 30.0172543,
+  "lon": 31.6545062
+},
+{
+  "type": "node",
+  "id": 8153887876,
+  "lat": 30.0174574,
+  "lon": 31.6563627
+},
+{
+  "type": "node",
+  "id": 8153887877,
+  "lat": 30.0177673,
+  "lon": 31.6591722
+},
+{
+  "type": "node",
+  "id": 12204707777,
+  "lat": 30.0178292,
+  "lon": 31.6591821
+},
+{
+  "type": "node",
+  "id": 12204707778,
+  "lat": 30.0176156,
+  "lon": 31.6572885
+},
+{
+  "type": "node",
+  "id": 12204707779,
+  "lat": 30.0173694,
+  "lon": 31.6550086
+},
+{
+  "type": "node",
+  "id": 8153887878,
+  "lat": 30.0182349,
+  "lon": 31.6633656,
+  "tags": {
+    "alt_name": "الحدائق المركزية",
+    "monorail": "yes",
+    "name": "الحي R2",
+    "name:ar": "الحي R2",
+    "name:en": "R2",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "17"
+  }
+},
+{
+  "type": "node",
+  "id": 8153887879,
+  "lat": 30.0182978,
+  "lon": 31.6638681
+},
+{
+  "type": "node",
+  "id": 8153887880,
+  "lat": 30.0186050,
+  "lon": 31.6666891
+},
+{
+  "type": "node",
+  "id": 12204707221,
+  "lat": 30.0185068,
+  "lon": 31.6651842
+},
+{
+  "type": "node",
+  "id": 12204707222,
+  "lat": 30.0183854,
+  "lon": 31.6638545
+},
+{
+  "type": "node",
+  "id": 12204707223,
+  "lat": 30.0182585,
+  "lon": 31.6628365
+},
+{
+  "type": "node",
+  "id": 12204707224,
+  "lat": 30.0181777,
+  "lon": 31.6628490
+},
+{
+  "type": "node",
+  "id": 12204707225,
+  "lat": 30.0183234,
+  "lon": 31.6633573,
+  "tags": {
+    "alt_name": "الحدائق المركزية",
+    "monorail": "yes",
+    "name": "الحي R2",
+    "name:ar": "الحي R2",
+    "name:en": "R2",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "17"
+  }
+},
+{
+  "type": "node",
+  "id": 12204707226,
+  "lat": 30.0183156,
+  "lon": 31.6640141,
+  "tags": {
+    "railway": "switch",
+    "railway:switch": "default"
+  }
+},
+{
+  "type": "node",
+  "id": 12204707227,
+  "lat": 30.0184521,
+  "lon": 31.6644676,
+  "tags": {
+    "railway": "switch",
+    "railway:switch": "default"
+  }
+},
+{
+  "type": "node",
+  "id": 12204707776,
+  "lat": 30.0181637,
+  "lon": 31.6621567
+},
+{
+  "type": "node",
+  "id": 8153887891,
+  "lat": 30.0183960,
+  "lon": 31.6852895
+},
+{
+  "type": "node",
+  "id": 12204707211,
+  "lat": 30.0181329,
+  "lon": 31.6865239
+},
+{
+  "type": "node",
+  "id": 12204707212,
+  "lat": 30.0184511,
+  "lon": 31.6853116
+},
+{
+  "type": "node",
+  "id": 8153887892,
+  "lat": 30.0178711,
+  "lon": 31.6872960
+},
+{
+  "type": "node",
+  "id": 8153887893,
+  "lat": 30.0174202,
+  "lon": 31.6886731
+},
+{
+  "type": "node",
+  "id": 8153887894,
+  "lat": 30.0168149,
+  "lon": 31.6903706
+},
+{
+  "type": "node",
+  "id": 8153887895,
+  "lat": 30.0162837,
+  "lon": 31.6919152
+},
+{
+  "type": "node",
+  "id": 8153887896,
+  "lat": 30.0158400,
+  "lon": 31.6932071
+},
+{
+  "type": "node",
+  "id": 12204707209,
+  "lat": 30.0176684,
+  "lon": 31.6881252
+},
+{
+  "type": "node",
+  "id": 12204707210,
+  "lat": 30.0178913,
+  "lon": 31.6873715
+},
+{
+  "type": "node",
+  "id": 12204710517,
+  "lat": 30.0166465,
+  "lon": 31.6910327
+},
+{
+  "type": "node",
+  "id": 12204710518,
+  "lat": 30.0171562,
+  "lon": 31.6896424
+},
+{
+  "type": "node",
+  "id": 12204710519,
+  "lat": 30.0174886,
+  "lon": 31.6887057
+},
+{
+  "type": "node",
+  "id": 12204710520,
+  "lat": 30.0170870,
+  "lon": 31.6896095
+},
+{
+  "type": "node",
+  "id": 12204710521,
+  "lat": 30.0172514,
+  "lon": 31.6891476,
+  "tags": {
+    "alt_name": "البرج الايقوني",
+    "monorail": "yes",
+    "name": "حي المال والاعمال",
+    "name:ar": "حي المال والاعمال",
+    "name:en": "Central Business District",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 12204710522,
+  "lat": 30.0173220,
+  "lon": 31.6891753,
+  "tags": {
+    "alt_name": "البرج الايقوني",
+    "monorail": "yes",
+    "name": "حي المال والاعمال",
+    "name:ar": "حي المال والاعمال",
+    "name:en": "Central Business District",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 8153887881,
+  "lat": 30.0188162,
+  "lon": 31.6687759
+},
+{
+  "type": "node",
+  "id": 8153887882,
+  "lat": 30.0190456,
+  "lon": 31.6706864
+},
+{
+  "type": "node",
+  "id": 8153887883,
+  "lat": 30.0192113,
+  "lon": 31.6720859
+},
+{
+  "type": "node",
+  "id": 8153887884,
+  "lat": 30.0193311,
+  "lon": 31.6733122
+},
+{
+  "type": "node",
+  "id": 12204707218,
+  "lat": 30.0193973,
+  "lon": 31.6733037
+},
+{
+  "type": "node",
+  "id": 12204707219,
+  "lat": 30.0191849,
+  "lon": 31.6712863
+},
+{
+  "type": "node",
+  "id": 12204707220,
+  "lat": 30.0188854,
+  "lon": 31.6687811
+},
+{
+  "type": "node",
+  "id": 12204950621,
+  "lat": 30.0192702,
+  "lon": 31.6720783
+},
+{
+  "type": "node",
+  "id": 8153887885,
+  "lat": 30.0194459,
+  "lon": 31.6749469
+},
+{
+  "type": "node",
+  "id": 8153887886,
+  "lat": 30.0194522,
+  "lon": 31.6766502
+},
+{
+  "type": "node",
+  "id": 8153887887,
+  "lat": 30.0193874,
+  "lon": 31.6785721
+},
+{
+  "type": "node",
+  "id": 8153887888,
+  "lat": 30.0193272,
+  "lon": 31.6796094
+},
+{
+  "type": "node",
+  "id": 12204707215,
+  "lat": 30.0193777,
+  "lon": 31.6796253
+},
+{
+  "type": "node",
+  "id": 12204707216,
+  "lat": 30.0195031,
+  "lon": 31.6766936
+},
+{
+  "type": "node",
+  "id": 12204707217,
+  "lat": 30.0194961,
+  "lon": 31.6749555
+},
+{
+  "type": "node",
+  "id": 8153887889,
+  "lat": 30.0190897,
+  "lon": 31.6814643
+},
+{
+  "type": "node",
+  "id": 8153887890,
+  "lat": 30.0187835,
+  "lon": 31.6833769
+},
+{
+  "type": "node",
+  "id": 12204707213,
+  "lat": 30.0188505,
+  "lon": 31.6834152
+},
+{
+  "type": "node",
+  "id": 12204707214,
+  "lat": 30.0191455,
+  "lon": 31.6814921
+},
+{
+  "type": "node",
+  "id": 8153887897,
+  "lat": 30.0152651,
+  "lon": 31.6951919
+},
+{
+  "type": "node",
+  "id": 8153887898,
+  "lat": 30.0148463,
+  "lon": 31.6968375
+},
+{
+  "type": "node",
+  "id": 8153887899,
+  "lat": 30.0145214,
+  "lon": 31.6981366
+},
+{
+  "type": "node",
+  "id": 8153887900,
+  "lat": 30.0141967,
+  "lon": 31.6996234
+},
+{
+  "type": "node",
+  "id": 12204710513,
+  "lat": 30.0142474,
+  "lon": 31.6996748
+},
+{
+  "type": "node",
+  "id": 12204710514,
+  "lat": 30.0149046,
+  "lon": 31.6968531
+},
+{
+  "type": "node",
+  "id": 12204710515,
+  "lat": 30.0153157,
+  "lon": 31.6952116
+},
+{
+  "type": "node",
+  "id": 12204710516,
+  "lat": 30.0158894,
+  "lon": 31.6932348
+},
+{
+  "type": "node",
+  "id": 8153887902,
+  "lat": 30.0138568,
+  "lon": 31.7014807
+},
+{
+  "type": "node",
+  "id": 8153887903,
+  "lat": 30.0136362,
+  "lon": 31.7031270
+},
+{
+  "type": "node",
+  "id": 8953945663,
+  "lat": 30.0133554,
+  "lon": 31.7049120
+},
+{
+  "type": "node",
+  "id": 8953945664,
+  "lat": 30.0129817,
+  "lon": 31.7060253
+},
+{
+  "type": "node",
+  "id": 10238253850,
+  "lat": 30.0134077,
+  "lon": 31.7046360
+},
+{
+  "type": "node",
+  "id": 10238253851,
+  "lat": 30.0132092,
+  "lon": 31.7054326
+},
+{
+  "type": "node",
+  "id": 10238253852,
+  "lat": 30.0128805,
+  "lon": 31.7062318
+},
+{
+  "type": "node",
+  "id": 12204710507,
+  "lat": 30.0130036,
+  "lon": 31.7060329
+},
+{
+  "type": "node",
+  "id": 12204710508,
+  "lat": 30.0132382,
+  "lon": 31.7054455
+},
+{
+  "type": "node",
+  "id": 12204710509,
+  "lat": 30.0133776,
+  "lon": 31.7049172
+},
+{
+  "type": "node",
+  "id": 12204710510,
+  "lat": 30.0134298,
+  "lon": 31.7046356
+},
+{
+  "type": "node",
+  "id": 12204710511,
+  "lat": 30.0135343,
+  "lon": 31.7039502
+},
+{
+  "type": "node",
+  "id": 12204710512,
+  "lat": 30.0139176,
+  "lon": 31.7015041
+},
+{
+  "type": "node",
+  "id": 12250225905,
+  "lat": 30.0135102,
+  "lon": 31.7039520
+},
+{
+  "type": "node",
+  "id": 12250225920,
+  "lat": 30.0129040,
+  "lon": 31.7062399
+},
+{
+  "type": "node",
+  "id": 12250225921,
+  "lat": 30.0131188,
+  "lon": 31.7057638
+},
+{
+  "type": "node",
+  "id": 12250225922,
+  "lat": 30.0130933,
+  "lon": 31.7057531
+},
+{
+  "type": "node",
+  "id": 8153887909,
+  "lat": 30.0101081,
+  "lon": 31.7110376
+},
+{
+  "type": "node",
+  "id": 8953945666,
+  "lat": 30.0116347,
+  "lon": 31.7083937
+},
+{
+  "type": "node",
+  "id": 12204710503,
+  "lat": 30.0101306,
+  "lon": 31.7110420
+},
+{
+  "type": "node",
+  "id": 12204710504,
+  "lat": 30.0111026,
+  "lon": 31.7093442
+},
+{
+  "type": "node",
+  "id": 12204710505,
+  "lat": 30.0121385,
+  "lon": 31.7075645
+},
+{
+  "type": "node",
+  "id": 12250225913,
+  "lat": 30.0094590,
+  "lon": 31.7122118
+},
+{
+  "type": "node",
+  "id": 12250225914,
+  "lat": 30.0094410,
+  "lon": 31.7122051
+},
+{
+  "type": "node",
+  "id": 12250225915,
+  "lat": 30.0110867,
+  "lon": 31.7093337
+},
+{
+  "type": "node",
+  "id": 12250225916,
+  "lat": 30.0116521,
+  "lon": 31.7084098
+},
+{
+  "type": "node",
+  "id": 12250225917,
+  "lat": 30.0121189,
+  "lon": 31.7075515
+},
+{
+  "type": "node",
+  "id": 8153887911,
+  "lat": 30.0084893,
+  "lon": 31.7139656
+},
+{
+  "type": "node",
+  "id": 8153887912,
+  "lat": 30.0083128,
+  "lon": 31.7144713
+},
+{
+  "type": "node",
+  "id": 8153887913,
+  "lat": 30.0080966,
+  "lon": 31.7157545
+},
+{
+  "type": "node",
+  "id": 8153887914,
+  "lat": 30.0080728,
+  "lon": 31.7171958
+},
+{
+  "type": "node",
+  "id": 8953945667,
+  "lat": 30.0089033,
+  "lon": 31.7131359
+},
+{
+  "type": "node",
+  "id": 8953945668,
+  "lat": 30.0081565,
+  "lon": 31.7151904
+},
+{
+  "type": "node",
+  "id": 12204706495,
+  "lat": 30.0081273,
+  "lon": 31.7180935
+},
+{
+  "type": "node",
+  "id": 12204706496,
+  "lat": 30.0081366,
+  "lon": 31.7162052
+},
+{
+  "type": "node",
+  "id": 12204706497,
+  "lat": 30.0081505,
+  "lon": 31.7157949
+},
+{
+  "type": "node",
+  "id": 12204706498,
+  "lat": 30.0082133,
+  "lon": 31.7152101
+},
+{
+  "type": "node",
+  "id": 12204706499,
+  "lat": 30.0082876,
+  "lon": 31.7147139
+},
+{
+  "type": "node",
+  "id": 12204706500,
+  "lat": 30.0084270,
+  "lon": 31.7142070
+},
+{
+  "type": "node",
+  "id": 12204710501,
+  "lat": 30.0085106,
+  "lon": 31.7139804
+},
+{
+  "type": "node",
+  "id": 12204710502,
+  "lat": 30.0089251,
+  "lon": 31.7131516
+},
+{
+  "type": "node",
+  "id": 12250225906,
+  "lat": 30.0082553,
+  "lon": 31.7147049
+},
+{
+  "type": "node",
+  "id": 12250225907,
+  "lat": 30.0083389,
+  "lon": 31.7144836
+},
+{
+  "type": "node",
+  "id": 12250225908,
+  "lat": 30.0084062,
+  "lon": 31.7141926
+},
+{
+  "type": "node",
+  "id": 12250225909,
+  "lat": 30.0085955,
+  "lon": 31.7137769
+},
+{
+  "type": "node",
+  "id": 12250225910,
+  "lat": 30.0085746,
+  "lon": 31.7137648
+},
+{
+  "type": "node",
+  "id": 12250225911,
+  "lat": 30.0087302,
+  "lon": 31.7134979
+},
+{
+  "type": "node",
+  "id": 12250225912,
+  "lat": 30.0087082,
+  "lon": 31.7134939
+},
+{
+  "type": "node",
+  "id": 8953945665,
+  "lat": 30.0124185,
+  "lon": 31.7070324
+},
+{
+  "type": "node",
+  "id": 12204710506,
+  "lat": 30.0127737,
+  "lon": 31.7064716
+},
+{
+  "type": "node",
+  "id": 12250225918,
+  "lat": 30.0124406,
+  "lon": 31.7070459
+},
+{
+  "type": "node",
+  "id": 12250225919,
+  "lat": 30.0127553,
+  "lon": 31.7064585
+},
+{
+  "type": "node",
+  "id": 8153887918,
+  "lat": 30.0080407,
+  "lon": 31.7234359
+},
+{
+  "type": "node",
+  "id": 8153887919,
+  "lat": 30.0080352,
+  "lon": 31.7255828,
+  "tags": {
+    "alt_name": "فندق الماسة",
+    "monorail": "yes",
+    "name": "مدينة الفنون والثقافة",
+    "name:ar": "مدينة الفنون والثقافة",
+    "name:en": "Art and Culture City",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "19",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 12204679328,
+  "lat": 30.0081132,
+  "lon": 31.7250555
+},
+{
+  "type": "node",
+  "id": 12204679329,
+  "lat": 30.0080390,
+  "lon": 31.7250551
+},
+{
+  "type": "node",
+  "id": 12204679331,
+  "lat": 30.0081125,
+  "lon": 31.7255822,
+  "tags": {
+    "alt_name": "فندق الماسة",
+    "monorail": "yes",
+    "name": "مدينة الفنون والثقافة",
+    "name:ar": "مدينة الفنون والثقافة",
+    "name:en": "Art and Culture City",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "19"
+  }
+},
+{
+  "type": "node",
+  "id": 12204679332,
+  "lat": 30.0081127,
+  "lon": 31.7254562
+},
+{
+  "type": "node",
+  "id": 12204706493,
+  "lat": 30.0081157,
+  "lon": 31.7228410
+},
+{
+  "type": "node",
+  "id": 12204706494,
+  "lat": 30.0081180,
+  "lon": 31.7195741
+},
+{
+  "type": "node",
+  "id": 8153887920,
+  "lat": 30.0080333,
+  "lon": 31.7280170
+},
+{
+  "type": "node",
+  "id": 8153887921,
+  "lat": 30.0079966,
+  "lon": 31.7313153
+},
+{
+  "type": "node",
+  "id": 12204679326,
+  "lat": 30.0080693,
+  "lon": 31.7306114
+},
+{
+  "type": "node",
+  "id": 12204679327,
+  "lat": 30.0081087,
+  "lon": 31.7260847
+},
+{
+  "type": "node",
+  "id": 12204679330,
+  "lat": 30.0080321,
+  "lon": 31.7260843
+},
+{
+  "type": "node",
+  "id": 8153887922,
+  "lat": 30.0079966,
+  "lon": 31.7341013
+},
+{
+  "type": "node",
+  "id": 12204679324,
+  "lat": 30.0080344,
+  "lon": 31.7387412
+},
+{
+  "type": "node",
+  "id": 12204679325,
+  "lat": 30.0080483,
+  "lon": 31.7349271
+},
+{
+  "type": "node",
+  "id": 8153887923,
+  "lat": 30.0079653,
+  "lon": 31.7403805
+},
+{
+  "type": "node",
+  "id": 8153887924,
+  "lat": 30.0079394,
+  "lon": 31.7448129,
+  "tags": {
+    "alt_name": "حي الوزارات",
+    "monorail": "yes",
+    "name": "الحي الحكومي",
+    "name:ar": "الحي الحكومي",
+    "name:en": "Governmental District",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "station": "monorail"
+  }
+},
+{
+  "type": "node",
+  "id": 8953945669,
+  "lat": 30.0079482,
+  "lon": 31.7430694
+},
+{
+  "type": "node",
+  "id": 9887149545,
+  "lat": 30.0079438,
+  "lon": 31.7453535
+},
+{
+  "type": "node",
+  "id": 12204679323,
+  "lat": 30.0080182,
+  "lon": 31.7416111
+},
+{
+  "type": "node",
+  "id": 12204679420,
+  "lat": 30.0080158,
+  "lon": 31.7453538
+},
+{
+  "type": "node",
+  "id": 12204679421,
+  "lat": 30.0080206,
+  "lon": 31.7443079
+},
+{
+  "type": "node",
+  "id": 12204679422,
+  "lat": 30.0079458,
+  "lon": 31.7443076
+},
+{
+  "type": "node",
+  "id": 12204679423,
+  "lat": 30.0080177,
+  "lon": 31.7448163,
+  "tags": {
+    "alt_name": "حي الوزارات",
+    "monorail": "yes",
+    "name": "الحي الحكومي",
+    "name:ar": "الحي الحكومي",
+    "name:en": "Governmental District",
+    "network": "مونوريل وديان",
+    "public_transport": "stop_position",
+    "railway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 8153887925,
+  "lat": 30.0078798,
+  "lon": 31.7462766
+},
+{
+  "type": "node",
+  "id": 8153887926,
+  "lat": 30.0060837,
+  "lon": 31.7468863
+},
+{
+  "type": "node",
+  "id": 8953945660,
+  "lat": 30.0069183,
+  "lon": 31.7468991
+},
+{
+  "type": "node",
+  "id": 8953945661,
+  "lat": 30.0075447,
+  "lon": 31.7467177
+},
+{
+  "type": "node",
+  "id": 10161612960,
+  "lat": 30.0079425,
+  "lon": 31.7459710
+},
+{
+  "type": "node",
+  "id": 10161612961,
+  "lat": 30.0077284,
+  "lon": 31.7465579
+},
+{
+  "type": "node",
+  "id": 10161612962,
+  "lat": 30.0073165,
+  "lon": 31.7468411
+},
+{
+  "type": "node",
+  "id": 12204679413,
+  "lat": 30.0068893,
+  "lon": 31.7469943
+},
+{
+  "type": "node",
+  "id": 12204679414,
+  "lat": 30.0073399,
+  "lon": 31.7469273
+},
+{
+  "type": "node",
+  "id": 12204679415,
+  "lat": 30.0075652,
+  "lon": 31.7468039
+},
+{
+  "type": "node",
+  "id": 12204679416,
+  "lat": 30.0077394,
+  "lon": 31.7466617
+},
+{
+  "type": "node",
+  "id": 12204679417,
+  "lat": 30.0078649,
+  "lon": 31.7464767
+},
+{
+  "type": "node",
+  "id": 12204679418,
+  "lat": 30.0079671,
+  "lon": 31.7462192
+},
+{
+  "type": "node",
+  "id": 12204679419,
+  "lat": 30.0080135,
+  "lon": 31.7459617
+},
+{
+  "type": "node",
+  "id": 9887149546,
+  "lat": 30.0059410,
+  "lon": 31.7701100,
+  "tags": {
+    "monorail": "yes",
+    "name": "مدينة العدالة",
+    "name:ar": "مدينة العدالة",
+    "name:en": "Justice City",
+    "network": "مونوريل وديان",
+    "old_name": "Station 22",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "22"
+  }
+},
+{
+  "type": "node",
+  "id": 12204487645,
+  "lat": 30.0060060,
+  "lon": 31.7700468,
+  "tags": {
+    "monorail": "yes",
+    "name": "مدينة العدالة",
+    "name:ar": "مدينة العدالة",
+    "name:en": "Justice City",
+    "network": "مونوريل وديان",
+    "old_name": "Station 22",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "22"
+  }
+},
+{
+  "type": "way",
+  "id": 1318986788,
+  "nodes": [
+    12206824727,
+    13674803788,
+    12206824728,
+    12206824729,
+    12206824730,
+    12206824731,
+    13674803786,
+    12206824732,
+    12206824733,
+    12206824781,
+    12206824734,
+    12206824735,
+    12206824736,
+    13674803785,
+    13674803784,
+    12206824737,
+    12206824738,
+    12206824739,
+    12206824740,
+    12206824741,
+    12206824742,
+    12206824743,
+    13674803781,
+    12206824744,
+    12206824745,
+    13674803778,
+    13674803777,
+    12206824746,
+    12206824747,
+    12206824748,
+    13674803770,
+    12206824749,
+    13674803774,
+    12206824750,
+    13674803771,
+    12206824751,
+    12206824752,
+    12206824753,
+    13674803773,
+    12206824754,
+    12206824755
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318989138,
+  "nodes": [
+    8153781095,
+    13674803772,
+    13669304999,
+    13669304998,
+    8153781097,
+    8153781098,
+    8153781099,
+    10238244853,
+    13674803775,
+    356270140,
+    8153781100,
+    8153781102,
+    8153781103,
+    13674803776,
+    8153781104,
+    13674803779,
+    8153781105,
+    8153781106,
+    13674803780,
+    10238244859,
+    8153781109,
+    8153781110,
+    8153781111,
+    13674803782,
+    7237045184,
+    7237119189,
+    13674803783,
+    8153781112,
+    8153781113,
+    8153781114,
+    8153781115,
+    8153781116,
+    7237119196,
+    7237119198,
+    8153789417,
+    13674803787,
+    7237119202,
+    7237119203,
+    8153789418,
+    12206826985
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318986791,
+  "nodes": [
+    12206858548,
+    12206858547,
+    12206858546,
+    12206858545,
+    12206858544,
+    12206858543,
+    12206858542,
+    12206858541,
+    12206858540,
+    12206858539,
+    12206858538,
+    12206858537,
+    12206858536,
+    8153781094,
+    12206848816
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318991497,
+  "nodes": [
+    12206824756,
+    12206858554,
+    12206858555,
+    12206858556,
+    12206858557,
+    12206858558,
+    12206858559,
+    12206858560,
+    12206858561,
+    12206858562
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318989137,
+  "nodes": [
+    12206824755,
+    12206848819,
+    12206824756
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "covered": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318989140,
+  "nodes": [
+    12206848816,
+    12206848818,
+    13978126436,
+    8153781095
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "covered": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318988508,
+  "nodes": [
+    12206833924,
+    12206824722,
+    12206824723,
+    12206824724,
+    12206824725,
+    12206824726,
+    12206826986
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318988509,
+  "nodes": [
+    8153789419,
+    8153789420,
+    8153789421,
+    8153789422,
+    12206833901,
+    12206833902,
+    12206833903
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318988510,
+  "nodes": [
+    12206826985,
+    12206826987,
+    8153789419
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "covered": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318988511,
+  "nodes": [
+    12206826986,
+    12206826988,
+    12206824727
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "covered": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318986790,
+  "nodes": [
+    12206732993,
+    12206877877,
+    12206824710,
+    12206824711,
+    12206824712,
+    12206824713,
+    13674844146,
+    12206824714,
+    13674844147,
+    12206824715,
+    12206824716,
+    12206824717,
+    13674844144,
+    12206833919,
+    12206824718,
+    13674844142,
+    12206824719,
+    12206824720,
+    12206824721
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1492245283,
+  "nodes": [
+    12206833904,
+    12206833906,
+    13674844141,
+    12206833908,
+    12206833910,
+    13674844143,
+    8153789430,
+    8153789431,
+    8153789435,
+    8153789437,
+    8153789439,
+    13674844145,
+    8153789440,
+    8153789441,
+    12206833916,
+    12206833918,
+    12206824709,
+    13674844148,
+    12206877876,
+    12206732994
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318986792,
+  "nodes": [
+    12206833903,
+    12206833925,
+    12206833904
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "covered": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318986793,
+  "nodes": [
+    12206824721,
+    12206833926,
+    12206833924
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "covered": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318991496,
+  "nodes": [
+    12206858549,
+    13691445047,
+    12206858548
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318991498,
+  "nodes": [
+    12206858562,
+    13691445046,
+    12206858563
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318991495,
+  "nodes": [
+    12206899289,
+    12206899291,
+    12206899260,
+    12206899258,
+    12206899256,
+    12206899254,
+    12206899252,
+    12206899250,
+    12206899264,
+    12206899266,
+    8153781077,
+    7228063338,
+    13669304997,
+    8153781078,
+    8153781079,
+    12206858549
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318994569,
+  "nodes": [
+    12206858563,
+    13669304996,
+    12206899272,
+    12206899273,
+    12206899274
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318994570,
+  "nodes": [
+    12206899274,
+    12206899275,
+    12206899276,
+    12206899277,
+    12206899278,
+    12206899279,
+    12206899280,
+    12206899281,
+    13669198841,
+    12206899292,
+    12206899282
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318994574,
+  "nodes": [
+    12206899282,
+    12206899290
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "covered": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1494299304,
+  "nodes": [
+    8153781067,
+    12206899289
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "covered": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Wudyan",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 876056365,
+  "nodes": [
+    12206732995,
+    8153789448,
+    8570871230,
+    10238244861,
+    13674844162,
+    8153789457,
+    8153789458,
+    13674844160,
+    8153789460,
+    13674844159,
+    8153789461,
+    8153789462,
+    8153789463,
+    10238244864,
+    13674844158,
+    8153789464,
+    10238244865,
+    8153789465,
+    8153789466,
+    10238244863,
+    8153789468,
+    8153789469,
+    8153789470,
+    8153789471,
+    7227391161,
+    13674844163,
+    7227391155,
+    13674844164,
+    7227391158,
+    13674844170,
+    8153789472,
+    7227391160,
+    13674844166,
+    7227391152,
+    7227391162,
+    8153789473,
+    8153789474,
+    8153789475,
+    8153789476,
+    8153789477,
+    8153789478,
+    8153789479,
+    8153789480,
+    8153789481,
+    8153789482,
+    8153789483
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318977633,
+  "nodes": [
+    12206705500,
+    12206762815,
+    12206762816,
+    12206762817,
+    12206762818,
+    12206762819,
+    12206762820,
+    12206762821,
+    12206762822,
+    12206762823,
+    12206762824,
+    12206762825,
+    12206762826,
+    12206762827,
+    12206762828,
+    12206762829,
+    12206762830,
+    12206762831
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318977635,
+  "nodes": [
+    8153789484,
+    8153789485,
+    8153789486,
+    8153789487,
+    8153789488,
+    8153789489,
+    8153789490,
+    8153789492,
+    8153789493,
+    8153789494,
+    8153789495,
+    8153789496,
+    8153789497,
+    8153789498,
+    8153789500,
+    12206759919,
+    12206759917,
+    12206759915,
+    8153789508
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318980666,
+  "nodes": [
+    12206762832,
+    12206732959,
+    12206732960,
+    12206732961,
+    12206732962,
+    12206732963,
+    12206732964,
+    12206732965,
+    12206732966,
+    13674844167,
+    13674844169,
+    13674844168,
+    13674844173,
+    13674844172,
+    13674844171,
+    13674844175,
+    13674844174,
+    13674844177,
+    13674844176,
+    13674844178,
+    13674844180,
+    13674844179,
+    13674844183,
+    13674844182,
+    13674844181,
+    13674844186,
+    13674844185,
+    13674844184,
+    13674844189,
+    13674844188,
+    13674844187,
+    13674844190,
+    12206732967
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318980668,
+  "nodes": [
+    12206732967,
+    13674844161,
+    12206732984,
+    12206732985,
+    12206732986,
+    13674844157,
+    12206732987,
+    12206732988,
+    12206732989,
+    12206732990,
+    12206732991,
+    12206732992
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318977634,
+  "nodes": [
+    12206762831,
+    12206762834,
+    12206762832
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318977636,
+  "nodes": [
+    8153789483,
+    12206762833,
+    8153789484
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1492245284,
+  "nodes": [
+    12206732994,
+    12206732996,
+    12206732995
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "covered": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1492245285,
+  "nodes": [
+    12206732992,
+    12206732997,
+    12206732993
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "covered": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "start_date": "2026-03-20",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318972155,
+  "nodes": [
+    12206733001,
+    8153789509,
+    12206759920,
+    12206759921,
+    12206759922,
+    12206759923,
+    12206759924,
+    12206759925,
+    10238244869,
+    12206759926,
+    12206759927,
+    12206759928,
+    12206759929,
+    12206759930,
+    12206759931,
+    12206759932,
+    10238244871
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318972154,
+  "nodes": [
+    12206705499,
+    12206733004,
+    12206705500
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318972156,
+  "nodes": [
+    8153789508,
+    12206733005,
+    12206733001
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318969940,
+  "nodes": [
+    12206666396,
+    12206697313,
+    12206697314,
+    12206697315,
+    12206697316,
+    12206697317,
+    12206697318,
+    12206697319,
+    12206697320,
+    12206697321,
+    12206697322,
+    12206697323,
+    12206697324,
+    12206697325,
+    12206697326,
+    12206697327,
+    12206697328,
+    12206697329,
+    12206697339,
+    12206697330,
+    12206697331,
+    12206697332,
+    12206697333
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318969942,
+  "nodes": [
+    12206759935,
+    12206759936,
+    12206759937,
+    12206697338,
+    8153886225,
+    8153886226,
+    8153886227,
+    8153886228,
+    10238244874,
+    8153886231,
+    8153886232,
+    8153886233,
+    10753613416,
+    8153886234,
+    8153886235,
+    8153886236,
+    8153886237,
+    8153886238,
+    8153886240,
+    8153886241,
+    8153886243,
+    8153886244,
+    8153886245,
+    8153886246
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318972153,
+  "nodes": [
+    12206697334,
+    12206733006,
+    12206705485,
+    12206705486,
+    12206705487,
+    12206705488,
+    12206705489,
+    12206705490,
+    12206705491,
+    12206705492,
+    12206705493,
+    12206705494,
+    12206705495,
+    12206705496,
+    12206705497,
+    12206705498,
+    12206705499
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318972157,
+  "nodes": [
+    10238244871,
+    12206733007,
+    12206759933
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318969941,
+  "nodes": [
+    12206697333,
+    12206697336,
+    12206697334
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318969943,
+  "nodes": [
+    12206759933,
+    12206759934,
+    12206759935
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 94507202,
+  "nodes": [
+    7984340767,
+    2475717600,
+    1097799466,
+    1097799517,
+    1640388951,
+    7984340770,
+    2475717590,
+    7984340771,
+    2475717661,
+    1097799516,
+    1640388953,
+    1097799473
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "yes",
+    "layer": "2",
+    "monorail": "air_cushion",
+    "oneway": "yes",
+    "railway": "monorail",
+    "source": "Cairo Airport Company"
+  }
+},
+{
+  "type": "way",
+  "id": 239802703,
+  "nodes": [
+    1097799473,
+    2475717596,
+    2475717652,
+    2475717606,
+    2475717637,
+    2475717589,
+    2475717653,
+    2475717640,
+    2475717650,
+    2475717623,
+    2475717603,
+    5291105490,
+    5291105489,
+    7984340769,
+    7984340767
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "yes",
+    "layer": "5",
+    "monorail": "air_cushion",
+    "oneway": "yes",
+    "railway": "monorail",
+    "source": "Cairo Airport Company"
+  }
+},
+{
+  "type": "way",
+  "id": 856302458,
+  "nodes": [
+    1097799473,
+    1097799547,
+    7984340773,
+    7984340774,
+    1640388974,
+    1640388985,
+    7984340766,
+    1097799511,
+    1097799506,
+    1640389016
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "yes",
+    "layer": "2",
+    "monorail": "air_cushion",
+    "name": "MiniMetro",
+    "oneway": "no",
+    "railway": "monorail",
+    "source": "Cairo Airport Company"
+  }
+},
+{
+  "type": "way",
+  "id": 856302459,
+  "nodes": [
+    5287067161,
+    7984340762,
+    7984340764,
+    7984340763,
+    1097799476,
+    5291105483,
+    1097799536,
+    5291105484,
+    1640388949,
+    5291105485,
+    1097799502,
+    5291105486,
+    5291105487,
+    2475717605,
+    5291105488,
+    1097799544,
+    7984340767
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "yes",
+    "layer": "2",
+    "monorail": "air_cushion",
+    "name": "MiniMetro",
+    "oneway": "no",
+    "railway": "monorail",
+    "source": "Cairo Airport Company"
+  }
+},
+{
+  "type": "way",
+  "id": 1318747616,
+  "nodes": [
+    12204326292,
+    12204679404,
+    12204679405,
+    12204679406,
+    12204679407,
+    12204679408,
+    12204679409,
+    12204679410,
+    12204679411,
+    12204679412,
+    12204679413,
+    12204679414,
+    12204679415,
+    12204679416,
+    12204679417,
+    12204679418,
+    12204679419,
+    12204679420
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318747617,
+  "nodes": [
+    9887149545,
+    10161612960,
+    8153887925,
+    10161612961,
+    8953945661,
+    10161612962,
+    8953945660,
+    8153887926,
+    8953945657,
+    8953945658,
+    10238253854,
+    8953945659,
+    8153887928,
+    8953945656,
+    10238253855,
+    8953945655,
+    8953945654,
+    12204679403,
+    8153887930
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "name:ar": "مونوريل وديان",
+    "name:en": "Monorail Wudyan",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318745816,
+  "nodes": [
+    8153887930,
+    12204326294,
+    12204326293
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "name:ar": "مونوريل وديان",
+    "name:en": "Monorail Wudyan",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318745817,
+  "nodes": [
+    12204326291,
+    12204326295,
+    12204326292
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318745814,
+  "nodes": [
+    12204282960,
+    12204326277,
+    12204326279,
+    12204326280,
+    12204326281,
+    12204326282,
+    12204326283,
+    12204326284,
+    12204326285,
+    12204326286,
+    12204326287,
+    12204326288,
+    12204326289,
+    12204326290,
+    12204326291
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318745815,
+  "nodes": [
+    12204326293,
+    8186608937,
+    10161613096,
+    8953945653,
+    10161613097,
+    8953945652,
+    10161613098,
+    8953945651,
+    10161613099,
+    8153887933,
+    8153887934,
+    8153887935,
+    8153887936,
+    12204282956,
+    12204282961
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "name:ar": "مونوريل وديان",
+    "name:en": "Monorail Wudyan",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318732492,
+  "nodes": [
+    12204487645,
+    12204282958
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318732495,
+  "nodes": [
+    12204282961,
+    12204282964,
+    9887149546
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "name:ar": "مونوريل وديان",
+    "name:en": "Monorail Wudyan",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318732491,
+  "nodes": [
+    12204282958,
+    12204282957,
+    12204282959,
+    12204282960
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318965025,
+  "nodes": [
+    12206658457,
+    8153886257,
+    8153886258,
+    10238244877,
+    8153886259,
+    8153886260,
+    8153886261,
+    8153886262,
+    8153886263,
+    8153886264,
+    8153886265,
+    12206658443,
+    8153886266,
+    8153886267,
+    8153886268,
+    8153886269,
+    8153886270,
+    8153886271,
+    8153886272,
+    8153886273,
+    8153886274,
+    8153886275
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318966190,
+  "nodes": [
+    12206658454,
+    12206666384,
+    12206666385,
+    12206666386,
+    12206666387,
+    12206666388,
+    12206666389,
+    12206666390,
+    12206666391,
+    12206666392,
+    12206666393,
+    12206666394,
+    12206666395
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318966191,
+  "nodes": [
+    8153886249,
+    8153886250,
+    8153886251,
+    8153886252,
+    8153886253,
+    8153886254,
+    12206666399,
+    10238244875,
+    10238244876
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318966192,
+  "nodes": [
+    8153886246,
+    12206666398,
+    8153886249
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318966193,
+  "nodes": [
+    12206666395,
+    12206666397,
+    12206666396
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318965023,
+  "nodes": [
+    12204816175,
+    12206658436,
+    12206658437,
+    12206658438,
+    12206658439,
+    12206658458,
+    12206658440,
+    12206658459,
+    12206658441,
+    12206658442
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318965026,
+  "nodes": [
+    10238244876,
+    12206658463,
+    12206658457
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318965024,
+  "nodes": [
+    12206658442,
+    12206658444,
+    12206658445,
+    12206658446,
+    12206658447,
+    12206658448,
+    12206658455,
+    12206658449,
+    12206658456,
+    12206658450,
+    12206658451,
+    12206658452,
+    12206658453
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318965027,
+  "nodes": [
+    12206658453,
+    12206658462,
+    12206658454
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318765341,
+  "nodes": [
+    12204802779,
+    12204816145,
+    12204816146,
+    12204816147,
+    12204816148,
+    12204816149,
+    12204816150,
+    12204816151,
+    12204816152,
+    12204816153,
+    12204816154,
+    12204816155,
+    12204816156,
+    12204816157,
+    12204816158,
+    12204816159,
+    12204816160,
+    12204816161,
+    12204816162,
+    12204816163,
+    12204816164,
+    12204816165,
+    12204816166,
+    12204816167,
+    12204816168
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318765342,
+  "nodes": [
+    12204816168,
+    12204816169,
+    12204816170,
+    12204816171,
+    12204816172,
+    12204816173,
+    12204816174
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318765344,
+  "nodes": [
+    12204816176,
+    8153886276,
+    8153886277,
+    8153886278,
+    8153886279,
+    8153886280,
+    8153886281,
+    8153886282,
+    8153886284,
+    8153886285,
+    8153886286,
+    8153886287,
+    10238253832,
+    8153886288,
+    10238253833,
+    8153886289,
+    8153886290,
+    8153886291,
+    8153886292,
+    8153886293,
+    8153886294,
+    8153886295,
+    8153886296,
+    8153886297,
+    8153886298,
+    8153886299,
+    8153886300,
+    8153886301,
+    8153886302,
+    8153886303,
+    8153886304,
+    8153886305,
+    8153886306,
+    8153886307,
+    8153886308,
+    8153886309,
+    8153886310,
+    8153886312,
+    10238253835
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318761121,
+  "nodes": [
+    12204780983,
+    12204780984,
+    12204780985,
+    12204780986,
+    12204780987,
+    12204780988,
+    12204780989,
+    12204780990,
+    12204780991,
+    12204780992,
+    12204780993,
+    12204781000,
+    12204780994
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318761123,
+  "nodes": [
+    12204802768,
+    12204780999,
+    10238253836,
+    8153887823,
+    8153887824,
+    8153887825,
+    8153887826,
+    6423692083,
+    12204801001,
+    6423692084,
+    12204801002,
+    6423694519,
+    8153887828,
+    6423692387,
+    12204801003,
+    8153887829,
+    10238253837,
+    8153887831,
+    8153887833,
+    10238253838,
+    8153887835,
+    10238253839,
+    8153887836,
+    10238253840,
+    8153887837,
+    10238253841,
+    8153887838,
+    10238253842,
+    9153189441,
+    9153189440,
+    8153887842,
+    12204760491
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318763173,
+  "nodes": [
+    12204780995,
+    12204802769,
+    12204802770,
+    12204802771,
+    12204802772,
+    12204802773,
+    12204802774,
+    12204802775,
+    12204802776,
+    12204802777,
+    12204802778
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318763174,
+  "nodes": [
+    8153886313,
+    8153886314,
+    8153886315,
+    8153886316,
+    8153887817,
+    8153887818,
+    8153887819,
+    8153887820,
+    8153887821,
+    12204780996
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318765343,
+  "nodes": [
+    12204816174,
+    12204816177,
+    12204816175
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318765345,
+  "nodes": [
+    8153886275,
+    12204816178,
+    12204816176
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318763175,
+  "nodes": [
+    10238253835,
+    12204802781,
+    8153886313
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318763176,
+  "nodes": [
+    12204802778,
+    12204802780,
+    12204802779
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318761122,
+  "nodes": [
+    12204780994,
+    12204780998,
+    12204780995
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318761124,
+  "nodes": [
+    12204780996,
+    12204780997,
+    12204802768
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318756544,
+  "nodes": [
+    12204707791,
+    12204760468,
+    12204760469,
+    12204760470,
+    12204760471,
+    12204760472,
+    12204760473,
+    12204760474,
+    12204760475,
+    12204760476,
+    12204760477,
+    12204760478,
+    12204760479,
+    12204760480,
+    12204760481,
+    12204760482,
+    12204760483,
+    12204760484,
+    12204760485,
+    12204760486,
+    12204760487,
+    12204760488,
+    12204760489,
+    12204760498,
+    12204760495,
+    12204760494,
+    12204760492
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318756546,
+  "nodes": [
+    12204760493,
+    9153189439,
+    8153887845,
+    12204760496,
+    8153887846,
+    8153887847,
+    10238253843,
+    8153887848,
+    10238253844,
+    8153887850,
+    8153887851,
+    10238253846,
+    8153887852,
+    8153887853,
+    8153887854,
+    10238253847,
+    8153887855,
+    8153887856,
+    8153887857,
+    8153887858,
+    8153887859,
+    8153887860,
+    8153887861,
+    8153887862,
+    8153887863,
+    12204760497,
+    8153887864
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318761120,
+  "nodes": [
+    12204780968,
+    12204780970,
+    12204780971,
+    12204780972,
+    12204780973,
+    12204780974,
+    12204780975,
+    12204780976,
+    12204780977,
+    12204780978,
+    12204780979,
+    12204780980,
+    12204780981,
+    12204780982,
+    12204780983
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318756545,
+  "nodes": [
+    12204760492,
+    12204760499,
+    12204760490
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318756547,
+  "nodes": [
+    12204760491,
+    12204760500,
+    12204760493
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318761118,
+  "nodes": [
+    12204760490,
+    12204780963,
+    12204780964,
+    12204780965
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318761119,
+  "nodes": [
+    12204780965,
+    12204780966,
+    12204780967,
+    12204780969,
+    12204780968
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318753339,
+  "nodes": [
+    8153887865,
+    12204707794,
+    8153887866,
+    10238253849,
+    8153887867,
+    8153887868
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318753340,
+  "nodes": [
+    12204707785,
+    12204707786,
+    12204707787,
+    12204707788,
+    12204707789,
+    12204707790
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318753341,
+  "nodes": [
+    8153887868,
+    12204695790
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318753342,
+  "nodes": [
+    12204695791,
+    12204707785
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318752794,
+  "nodes": [
+    8153887864,
+    12204707793,
+    8153887865
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318752795,
+  "nodes": [
+    12204707790,
+    12204707792,
+    12204707791
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318752792,
+  "nodes": [
+    12204707223,
+    12204707776,
+    12204707777,
+    12204707778,
+    12204707779,
+    12204707780,
+    12204707781,
+    12204707782,
+    12204707783,
+    12204707784,
+    12204695791
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318752793,
+  "nodes": [
+    12204695790,
+    8153887869,
+    8153887870,
+    8153887871,
+    8153887872,
+    8153887873,
+    8153887874,
+    8153887875,
+    8153887876,
+    8153887877,
+    12204707224
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318784129,
+  "nodes": [
+    8153887879,
+    12204707226,
+    8153887880,
+    8153887881,
+    8153887882,
+    8153887883
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318784131,
+  "nodes": [
+    12204950621,
+    12204707219,
+    12204707220,
+    12204707221,
+    12204707227,
+    12204707222
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318751020,
+  "nodes": [
+    12204707224,
+    8153887878,
+    8153887879
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318751021,
+  "nodes": [
+    12204707222,
+    12204707225,
+    12204707223
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318751018,
+  "nodes": [
+    12204710519,
+    12204707209,
+    12204707210,
+    12204707211,
+    12204707212,
+    12204707213,
+    12204707214,
+    12204707215,
+    12204707216,
+    12204707217,
+    12204707218
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318751019,
+  "nodes": [
+    8153887884,
+    8153887885,
+    8153887886,
+    8153887887,
+    8153887888,
+    8153887889,
+    8153887890,
+    8153887891,
+    8153887892,
+    8153887893
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 967833344,
+  "nodes": [
+    8153887902,
+    8153887903,
+    12250225905,
+    10238253850,
+    8953945663,
+    10238253851,
+    12250225922,
+    8953945664,
+    10238253852,
+    12250225919,
+    8953945665,
+    12250225917,
+    8953945666,
+    12250225915,
+    8153887909,
+    12250225914,
+    8953945667,
+    12250225912,
+    12250225910,
+    8153887911,
+    12250225908,
+    8153887912,
+    12250225906,
+    8953945668,
+    8153887913,
+    8153887914,
+    8153887918,
+    12204679329
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "name:ar": "مونوريل وديان",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318750136,
+  "nodes": [
+    12204710508,
+    12204710509,
+    12204710510,
+    12204710511,
+    12204710512,
+    12204710513,
+    12204710514,
+    12204710515,
+    12204710516,
+    12204710517,
+    12204710518
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318750137,
+  "nodes": [
+    12204710520,
+    8153887894,
+    8153887895,
+    8153887896,
+    8153887897,
+    8153887898,
+    8153887899,
+    8153887900,
+    8153887902
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318750138,
+  "nodes": [
+    8153887893,
+    12204710521,
+    12204710520
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318750139,
+  "nodes": [
+    12204710518,
+    12204710522,
+    12204710519
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318784130,
+  "nodes": [
+    8153887883,
+    8153887884
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل",
+    "name:ar": "مونوريل",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318784132,
+  "nodes": [
+    12204707218,
+    12204950621
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318750135,
+  "nodes": [
+    12204706499,
+    12250225907,
+    12204706500,
+    12204710501,
+    12250225909,
+    12250225911,
+    12204710502,
+    12250225913,
+    12204710503,
+    12204710504,
+    12250225916,
+    12204710505,
+    12250225918,
+    12204710506,
+    12250225920,
+    12204710507,
+    12250225921,
+    12204710508
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318750134,
+  "nodes": [
+    12204679328,
+    12204706493,
+    12204706494,
+    12204706495,
+    12204706496,
+    12204706497,
+    12204706498,
+    12204706499
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318748470,
+  "nodes": [
+    12204679421,
+    12204679323,
+    12204679324,
+    12204679325,
+    12204679326,
+    12204679327
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "railway": "monorail",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318748471,
+  "nodes": [
+    12204679327,
+    12204679331,
+    12204679332,
+    12204679328
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318748472,
+  "nodes": [
+    12204679330,
+    8153887920,
+    8153887921,
+    8153887922,
+    8153887923,
+    8953945669,
+    12204679422
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "3",
+    "name": "مونوريل وديان",
+    "name:ar": "مونوريل وديان",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318748473,
+  "nodes": [
+    12204679329,
+    8153887919,
+    12204679330
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "name:ar": "مونوريل وديان",
+    "name:en": "Monorail Cairo",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318747618,
+  "nodes": [
+    12204679422,
+    8153887924,
+    9887149545
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "name:ar": "مونوريل وديان",
+    "name:en": "Monorail Wudyan",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+},
+{
+  "type": "way",
+  "id": 1318747619,
+  "nodes": [
+    12204679420,
+    12204679423,
+    12204679421
+  ],
+  "tags": {
+    "electrified": "rail",
+    "frequency": "0",
+    "name": "مونوريل وديان",
+    "railway": "monorail",
+    "tunnel": "building_passage",
+    "usage": "main",
+    "voltage": "750"
+  }
+}
+
+  ]
+}
