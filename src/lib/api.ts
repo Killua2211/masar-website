@@ -82,6 +82,20 @@ export async function searchStations(q: string, signal: AbortSignal): Promise<St
   return res.json();
 }
 
+// Areas (Nasr City, Maadi ...) whose name matches the text, each with its open stations. An error or no match gives [].
+export type AreaGroup = { area_en: string | null; area_ar: string | null; stations: Station[] };
+
+export async function searchAreas(q: string, signal: AbortSignal): Promise<AreaGroup[]> {
+  try {
+    const res = await fetch(`${API_URL}/areas?q=${encodeURIComponent(q)}`, { signal });
+    if (!res.ok) return [];
+    return (await res.json()).areas ?? [];
+  } catch {
+    if (signal.aborted) throw new DOMException("aborted", "AbortError");
+    return [];
+  }
+}
+
 // Every open station (the same list the search uses). Sends nothing about the user.
 export async function fetchAllStations(signal: AbortSignal): Promise<Station[]> {
   const res = await fetch(`${API_URL}/stations`, { signal });

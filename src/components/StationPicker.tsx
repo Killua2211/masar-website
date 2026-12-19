@@ -5,9 +5,11 @@ import { LocateFixed } from "lucide-react";
 import {
   fetchAllStations,
   pointName,
+  searchAreas,
   searchPlaces,
   searchStations,
   stationName,
+  type AreaGroup,
   type Place,
   type Point,
   type Station,
@@ -36,6 +38,7 @@ export default function StationPicker({ label, value, onChange, locate = false }
   const [results, setResults] = useState<Station[]>([]);
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
+  const [areas, setAreas] = useState<AreaGroup[]>([]);
   const [places, setPlaces] = useState<Place[]>([]);
   const [placeState, setPlaceState] = useState<"idle" | "loading" | "down" | "limit">("idle");
   const [loc, setLoc] = useState<Locate>({ kind: "idle" });
@@ -45,12 +48,16 @@ export default function StationPicker({ label, value, onChange, locate = false }
     const q = text.trim();
     if (value || q.length < 1) {
       setResults([]);
+      setAreas([]);
       setState("idle");
       return;
     }
     const controller = new AbortController();
     setState("loading");
     const timer = setTimeout(() => {
+      searchAreas(q, controller.signal)
+        .then(setAreas)
+        .catch(() => undefined);
       searchStations(q, controller.signal)
         .then((stations) => {
           setResults(stations);
@@ -167,9 +174,34 @@ export default function StationPicker({ label, value, onChange, locate = false }
         >
           {state === "loading" ? <li className="px-4 py-2 text-muted">{t("journey.searching")}</li> : null}
           {state === "error" ? <li className="px-4 py-2 text-muted">{t("journey.searchError")}</li> : null}
-          {state === "idle" && results.length === 0 && (text.trim().length < 3 || placeState === "idle") && places.length === 0 ? (
+          {state === "idle" && results.length === 0 && areas.length === 0 && (text.trim().length < 3 || placeState === "idle") && places.length === 0 ? (
             <li className="px-4 py-2 text-muted">{t("journey.noStations")}</li>
           ) : null}
+          {areas.map((group) => (
+            <li key={`area-${group.area_en}`} role="presentation">
+              <p className="px-4 pb-1 pt-2 text-[11px] uppercase tracking-[.14em] text-muted">
+                {t("journey.stationsIn", { area: (lang === "ar" ? group.area_ar || group.area_en : group.area_en || group.area_ar) ?? "" })}
+              </p>
+              <ul>
+                {group.stations.map((station) => (
+                  <li key={station.id} role="option" aria-selected={false}>
+                    <button
+                      type="button"
+                      onClick={() => pick(station)}
+                      className="block w-full px-4 py-2 text-start text-heading hover:bg-surface2"
+                    >
+                      {stationName(station, lang)}
+                      {station.lines?.length ? (
+                        <span className="ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">
+                          {station.lines.map((l) => (lang === "ar" ? l.name_ar || l.name_en : l.name_en || l.name_ar)).join(" · ")}
+                        </span>
+                      ) : null}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
           {results.map((station) => (
             <li key={station.id} role="option" aria-selected={false}>
               <button

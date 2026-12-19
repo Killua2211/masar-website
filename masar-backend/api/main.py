@@ -19,7 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
-from . import config, places, plan as planner, routing
+from . import areas as area_search, config, places, plan as planner, routing
 
 # Only these websites may call the API from a browser.
 DEFAULT_ORIGINS = [
@@ -117,22 +117,57 @@ def search_stations(q: str | None = Query(default=None, min_length=1, max_length
                    WHERE status = 'open' AND (name_en ILIKE %s OR name_ar ILIKE %s)
                    ORDER BY name_en NULLS LAST, id LIMIT 20""",
                 (like, like)).fetchall()
-        # The lines each station is on, so the same name on two lines can be told apart.
-        by_station = {}
-        if stations:
-            rows = conn.execute(
-                """SELECT ls.station_id, l.id, l.name_en, l.name_ar, l.line_group
-                   FROM line_stations ls JOIN lines l ON l.id = ls.line_id AND l.status = 'open'
-                   WHERE ls.station_id = ANY(%s) ORDER BY l.id""",
-                ([s["id"] for s in stations],)).fetchall()
-            for r in rows:
-                label_en = r["line_group"] or r["name_en"]
-                label_ar = re.sub(r"\s*\(.*\)\s*$", "", r["name_ar"] or "") or None  # "الخط الثالث (…)" -> "الخط الثالث"
-                labels = by_station.setdefault(r["station_id"], {})
-                labels.setdefault(label_en, {"name_en": label_en, "name_ar": label_ar})
-        for st in stations:
-            st["lines"] = list(by_station.get(st["id"], {}).values())
+        _add_lines(conn, stations)
         return stations
+
+
+def _add_lines(conn, stations):
+    """Add "lines" to each station: the lines it is on, so the same name on two lines can be told apart."""
+    by_station = {}
+    if stations:
+        rows = conn.execute(
+            """SELECT ls.station_id, l.id, l.name_en, l.name_ar, l.line_group
+               FROM line_stations ls JOIN lines l ON l.id = ls.line_id AND l.status = 'open'
+               WHERE ls.station_id = ANY(%s) ORDER BY l.id""",
+            ([s["id"] for s in stations],)).fetchall()
+        for r in rows:
+            label_en = r["line_group"] or r["name_en"]
+            label_ar = re.sub(r"\s*\(.*\)\s*$", "", r["name_ar"] or "") or None  # "الخط الثالث (…)" -> "الخط الثالث"
+            labels = by_station.setdefault(r["station_id"], {})
+            labels.setdefault(label_en, {"name_en": label_en, "name_ar": label_ar})
+    for st in stations:
+        st["lines"] = list(by_station.get(st["id"], {}).values())
+
+
+_areas = None  # read once, when the first request needs it (a missing file just means no areas)
+
+
+def get_areas():
+    global _areas
+    if _areas is None:
+        _areas = area_search.load_areas()
+    return _areas
+
+
+@app.get("/areas")
+def search_areas(q: str = Query(min_length=1, max_length=100)):
+    """Team-reviewed areas whose name or alias matches the typed text, each with its open stations."""
+    matches = area_search.find_areas(get_areas(), q)[:5]
+    if not matches:
+        return {"areas": []}
+    wanted = sorted({i for a in matches for i in a["station_ids"]})
+    with get_pool().connection() as conn:
+        rows = conn.execute(
+            """SELECT id, name_en, name_ar, lat, lon, status FROM stations
+               WHERE status = 'open' AND id = ANY(%s) ORDER BY name_en NULLS LAST, id""", (wanted,)).fetchall()
+        _add_lines(conn, rows)
+    by_id = {r["id"]: r for r in rows}
+    out = []
+    for a in matches:
+        stations = [by_id[i] for i in a["station_ids"] if i in by_id]
+        if stations:
+            out.append({"area_en": a["area_en"], "area_ar": a["area_ar"], "stations": stations})
+    return {"areas": out}
 
 
 @app.get("/lines")

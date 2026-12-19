@@ -236,6 +236,7 @@ export const en = {
     explainBoth: "On MASAR and walking, not including getting to and from the stations (not covered).",
     onlyOne: "Only one route found",
     places: "Places",
+    stationsIn: "Stations in {{area}}",
     placesDown: "Place search isn't available right now. You can still pick a station.",
     placesLimit: "Too many searches. Wait a minute, or pick a station.",
     errOutside: "The nearest open station is {{name}}, about {{distance}} away (straight line).",

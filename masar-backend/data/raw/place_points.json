@@ -1,0 +1,1353 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-19T17:47:20Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 295462147,
+  "lat": 30.1177224,
+  "lon": 31.3323044,
+  "tags": {
+    "int_name": "Heliopolis",
+    "name": "مصر الجديدة",
+    "name:ar": "مصر الجديدة",
+    "name:en": "Heliopolis",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 315755236,
+  "lat": 30.0449880,
+  "lon": 31.2488627,
+  "tags": {
+    "name": "عابدين",
+    "name:ar": "عابدين",
+    "name:en": "Abdin",
+    "name:fa": "عابدين",
+    "place": "suburb",
+    "wikidata": "Q6021507",
+    "wikipedia": "ar:حي عابدين"
+  }
+},
+{
+  "type": "node",
+  "id": 317193944,
+  "lat": 30.0591855,
+  "lon": 31.2341778,
+  "tags": {
+    "name": "بولاق",
+    "name:ar": "بولاق",
+    "name:en": "Boulak",
+    "name:fa": "بولاق",
+    "place": "suburb",
+    "wikidata": "Q1003523",
+    "wikimedia_commons": "Category:Boulaq",
+    "wikipedia": "en:Boulaq"
+  }
+},
+{
+  "type": "node",
+  "id": 324279366,
+  "lat": 30.0649721,
+  "lon": 31.2195945,
+  "tags": {
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 324279484,
+  "lat": 30.0885120,
+  "lon": 31.2159270,
+  "tags": {
+    "name": "إمبابة",
+    "name:ar": "إمبابة",
+    "name:en": "Imbaba",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 324279974,
+  "lat": 30.0388955,
+  "lon": 31.2125563,
+  "tags": {
+    "name": "الدقى",
+    "name:ar": "الدقى",
+    "name:en": "Dokki",
+    "place": "suburb",
+    "wikidata": "Q4166076",
+    "wikimedia_commons": "Category:Dokki",
+    "wikipedia": "en:Dokki"
+  }
+},
+{
+  "type": "node",
+  "id": 324282170,
+  "lat": 30.0549435,
+  "lon": 31.2127281,
+  "tags": {
+    "name": "العجوزة",
+    "name:ar": "العجوزة",
+    "name:en": "El Agouza",
+    "name:fa": "عجوزه",
+    "note": "correct arabic tag",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 324282233,
+  "lat": 30.0363319,
+  "lon": 31.2763286,
+  "tags": {
+    "name": "منشية ناصر",
+    "name:ar": "منشية ناصر",
+    "name:en": "Manshiet Naser",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 324282794,
+  "lat": 30.0732299,
+  "lon": 31.2363328,
+  "tags": {
+    "city": "Cairo",
+    "name": "روض الفرج",
+    "name:ar": "روض الفرج",
+    "name:en": "Rod El-Farag",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 324282800,
+  "lat": 30.0648978,
+  "lon": 31.2298942,
+  "tags": {
+    "name": "السبتية",
+    "name:ar": "السبتية",
+    "name:en": "Al-Sabtiyya",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 324283021,
+  "lat": 30.0072008,
+  "lon": 31.2293660,
+  "tags": {
+    "name": "مصر القديمة",
+    "name:ar": "مصر القديمة",
+    "name:en": "Masr Al-Qadima",
+    "name:fa": "مصر قدیم",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 324283142,
+  "lat": 30.0338799,
+  "lon": 31.1910129,
+  "tags": {
+    "name": "بولاق الدكرور",
+    "name:ar": "بولاق الدكرور",
+    "name:en": "Bulaq Al-Dakrour",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 324283307,
+  "lat": 30.0273241,
+  "lon": 31.2404117,
+  "tags": {
+    "name": "السيدة زينب",
+    "name:ar": "السيدة زينب",
+    "name:en": "Al-Sayyida Zeinab",
+    "name:fa": "سیده زینب",
+    "place": "suburb",
+    "wikidata": "Q11009758",
+    "wikimedia_commons": "Category:Sayeda Zaynab district",
+    "wikipedia": "ar:حي السيدة زينب"
+  }
+},
+{
+  "type": "node",
+  "id": 324283481,
+  "lat": 30.0452852,
+  "lon": 31.2601925,
+  "tags": {
+    "name": "الغورية",
+    "name:ar": "الغورية",
+    "name:en": "El-Ghuriyya",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 330153838,
+  "lat": 30.0639735,
+  "lon": 31.2594293,
+  "tags": {
+    "alt_name": "الظاهر",
+    "name": "الظاهر",
+    "name:ar": "الظاهر",
+    "name:en": "Al-Zaher",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 330154299,
+  "lat": 30.0487472,
+  "lon": 31.2637754,
+  "tags": {
+    "alt_name": "القاهرة الإسلامية",
+    "name": "القاهرة الإسلامية",
+    "name:ar": "القاهرة الإسلامية",
+    "name:de": "Islamisches Kairo",
+    "name:en": "Islamic Cairo",
+    "name:fa": "قاهره اسلامی",
+    "name:ml": "ഇസ്ലാമിക് കെയ്റോ",
+    "place": "suburb",
+    "wikidata": "Q1100964",
+    "wikimedia_commons": "Category:Islamic Cairo",
+    "wikipedia": "en:Islamic Cairo"
+  }
+},
+{
+  "type": "node",
+  "id": 330684758,
+  "lat": 30.0668177,
+  "lon": 31.2760789,
+  "tags": {
+    "name": "الوايلى",
+    "name:ar": "الوايلى",
+    "name:en": "El-Waily",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 331865542,
+  "lat": 29.8968261,
+  "lon": 31.3009298,
+  "tags": {
+    "name": "حدائق حلوان",
+    "name:ar": "حدائق حلوان",
+    "name:en": "Hadayek helwan",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 331867801,
+  "lat": 29.8827544,
+  "lon": 31.3053071,
+  "tags": {
+    "alt_name": "وادي حوف",
+    "name": "وادي حوف",
+    "name:ar": "وادي حوف",
+    "name:en": "Wadi Hof",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 331877496,
+  "lat": 29.9091281,
+  "lon": 31.2912838,
+  "tags": {
+    "name": "المعصرة",
+    "name:ar": "المعصرة",
+    "name:en": "Al-Maasara",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 366492497,
+  "lat": 30.0729087,
+  "lon": 31.2138138,
+  "tags": {
+    "name": "كيت كات",
+    "name:ar": "كيت كات",
+    "name:en": "Kit Kat",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384265543,
+  "lat": 30.0603360,
+  "lon": 31.1939999,
+  "tags": {
+    "alt_name": "ميت عقبة",
+    "name": "ميت عقبة",
+    "name:ar": "ميت عقبة",
+    "name:en": "Meet Oqba",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384273421,
+  "lat": 30.0321499,
+  "lon": 31.2018679,
+  "tags": {
+    "alt_name": "بين السرايات",
+    "name": "بين السرايات",
+    "name:ar": "بين السرايات",
+    "name:en": "Been Al-Sarayat",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384309600,
+  "lat": 30.0139077,
+  "lon": 31.2450787,
+  "tags": {
+    "name": "عين الصيرة",
+    "name:ar": "عين الصيرة",
+    "name:en": "Ain El Sira",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384309606,
+  "lat": 30.0712082,
+  "lon": 31.2763653,
+  "tags": {
+    "name": "عباسية",
+    "name:ar": "عباسية",
+    "name:en": "Abbasseya",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384309610,
+  "lat": 30.0634925,
+  "lon": 31.2677107,
+  "tags": {
+    "name": "السكاكينى",
+    "name:ar": "السكاكينى",
+    "name:en": "El Sakakini",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384309613,
+  "lat": 30.0801775,
+  "lon": 31.2805525,
+  "tags": {
+    "name": "الدمرداش",
+    "name:ar": "الدمرداش",
+    "name:en": "El-Demerdash",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384309616,
+  "lat": 30.0791730,
+  "lon": 31.2639339,
+  "tags": {
+    "name": "الشرابية",
+    "name:ar": "الشرابية",
+    "name:en": "El-Sharrabeya",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384309619,
+  "lat": 30.1308831,
+  "lon": 31.2948719,
+  "tags": {
+    "name": "مسطرد",
+    "name:ar": "مسطرد",
+    "name:en": "Musturud",
+    "place": "suburb",
+    "population": "106280",
+    "wikidata": "Q12242935",
+    "wikimedia_commons": "Category:Musturud"
+  }
+},
+{
+  "type": "node",
+  "id": 384309622,
+  "lat": 30.1389642,
+  "lon": 31.2655197,
+  "tags": {
+    "alt_name": "بهتيم",
+    "name": "بهتيم",
+    "name:ar": "بهتيم",
+    "name:en": "Bahteem",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384320240,
+  "lat": 30.1125623,
+  "lon": 31.3342801,
+  "tags": {
+    "name:ar": "الحلمية",
+    "name:en": "Al-Helmeya",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384320241,
+  "lat": 30.1137865,
+  "lon": 31.3334645,
+  "tags": {
+    "name": "حدائق الزيتون",
+    "name:ar": "حدائق الزيتون",
+    "name:en": "Hadayeq Al-Zaitoun",
+    "note": "correct arabic tag",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 384320242,
+  "lat": 30.0998365,
+  "lon": 31.3082194,
+  "tags": {
+    "name": "الزيتون",
+    "name:ar": "الزيتون",
+    "name:en": "Al-Zaitoun",
+    "place": "suburb",
+    "wikidata": "Q4116309",
+    "wikipedia": "en:Zeitoun, Cairo"
+  }
+},
+{
+  "type": "node",
+  "id": 384320947,
+  "lat": 30.1304761,
+  "lon": 31.3167491,
+  "tags": {
+    "name": "عين شمس",
+    "name:ar": "عين شمس",
+    "name:en": "Ain Shams",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 394485447,
+  "lat": 30.0503528,
+  "lon": 31.2536950,
+  "tags": {
+    "alt_name": "الموسكى",
+    "name": "الموسكى",
+    "name:ar": "الموسكى",
+    "name:en": "Al-Mosky",
+    "name:fa": "موسكى",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 394486927,
+  "lat": 30.0538891,
+  "lon": 31.2454725,
+  "tags": {
+    "alt_name": "الأزبكية",
+    "name": "الأزبكية",
+    "name:ar": "الأزبكية",
+    "name:en": "Al-Azbakeya",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 394487247,
+  "lat": 30.0518089,
+  "lon": 31.2648529,
+  "tags": {
+    "name": "الجمالية",
+    "name:ar": "الجمالية",
+    "name:en": "El-Gamaliyya",
+    "name:fa": "جمالیه",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 394488055,
+  "lat": 30.0584951,
+  "lon": 31.2552829,
+  "tags": {
+    "name": "باب الشعرية",
+    "name:ar": "باب الشعرية",
+    "name:en": "Bab Al-Shaaria",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 394488468,
+  "lat": 30.0421731,
+  "lon": 31.2620473,
+  "tags": {
+    "name": "الدرب الأحمر",
+    "name:ar": "الحلمية القديمة",
+    "name:en": "El-Darb El-Ahmar",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 415538066,
+  "lat": 30.0113183,
+  "lon": 31.2647255,
+  "tags": {
+    "name": "الخليفة",
+    "name:ar": "الخليفة",
+    "name:en": "El-Khaleefa",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 670235344,
+  "lat": 29.9542049,
+  "lon": 31.0678606,
+  "tags": {
+    "alt_name": "حي الأشجار",
+    "name": "حي الأشجار",
+    "name:ar": "حي الأشجار",
+    "name:en": "Al-Ashgar Suburb",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 727548515,
+  "lat": 30.0716564,
+  "lon": 31.4353683,
+  "tags": {
+    "name": "مدينة ميراج",
+    "name:ar": "مدينة ميراج",
+    "name:en": "Mirage City",
+    "name:fr": "Mirage",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 768552342,
+  "lat": 30.0521177,
+  "lon": 31.3422045,
+  "tags": {
+    "alt_name": "Madinet Nassr",
+    "int_name": "Nasr City",
+    "name": "مدينة نصر",
+    "name:ar": "مدينة نصر",
+    "name:de": "Nasr City",
+    "name:en": "Nasr City",
+    "name:fa": "شهر نصر",
+    "name:ml": "നാസർ സിറ്റി",
+    "place": "suburb",
+    "wikidata": "Q1309979",
+    "wikimedia_commons": "Category:Nasr City",
+    "wikipedia": "en:Nasr City"
+  }
+},
+{
+  "type": "node",
+  "id": 768552476,
+  "lat": 30.0500000,
+  "lon": 31.2500000,
+  "tags": {
+    "alt_name": "باب الشعرية",
+    "int_name": "Bab al-Shar‘iyah, Bab al Shariyah, Bab al Shariya",
+    "name": "باب الشعرية",
+    "name:ar": "باب الشعرية",
+    "name:ar1": "باب الشعرية",
+    "name:de": "Bab al Shariyah",
+    "name:en": "Bab al Shariyah",
+    "name:fa": "باب الشعریه",
+    "name:fr": "Bab al Shariyah",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 768552664,
+  "lat": 30.0174001,
+  "lon": 31.2331964,
+  "tags": {
+    "name": "القاهرة القديمة",
+    "name:ar": "القاهرة القديمة",
+    "name:cs": "Stará Káhira",
+    "name:de": "Altkairo",
+    "name:en": "Old Cairo",
+    "name:fa": "قاهره قدیم",
+    "name:it": "Cairo Vecchio",
+    "place": "neighbourhood",
+    "wikidata": "Q2993461",
+    "wikimedia_commons": "Category:Old Cairo",
+    "wikipedia": "en:Old Cairo"
+  }
+},
+{
+  "type": "node",
+  "id": 768552668,
+  "lat": 30.0209947,
+  "lon": 31.2255698,
+  "tags": {
+    "alt_name": "المنيل",
+    "int_name": "Al Manyal, Al Manyal",
+    "name": "المنيل",
+    "name:ar": "المنيل",
+    "name:ar1": "المنيل",
+    "name:de": "Al Manyal",
+    "name:en": "Al Manyal",
+    "name:fr": "Al Manyal",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 768553288,
+  "lat": 29.9833330,
+  "lon": 31.1500000,
+  "tags": {
+    "alt_name": "كوم الأخضر",
+    "int_name": "Kōm el Akhdar, Kom al Akhdar",
+    "name": "كوم الأخضر",
+    "name:ar": "كوم الأخضر",
+    "name:ar1": "كوم الأخضر",
+    "name:de": "Kom al Akhdar",
+    "name:en": "Kom al Akhdar",
+    "name:fr": "Kom al Akhdar",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 768553302,
+  "lat": 29.9673738,
+  "lon": 31.1496685,
+  "tags": {
+    "alt_name": "نزلة البطران",
+    "int_name": "Nazlet el-Baṭrân, Nazlet al Batran",
+    "name": "نزلة البطران",
+    "name:ar": "نزلة البطران",
+    "name:ar1": "نزلة البطران",
+    "name:de": "Nazlet al Batran",
+    "name:en": "Nazlet al Batran",
+    "name:fr": "Nazlet al Batran",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 768590240,
+  "lat": 30.0458315,
+  "lon": 31.2395860,
+  "tags": {
+    "alt_name": "باب اللوق",
+    "int_name": "Bâb-el-Lûq, Bab al Luq",
+    "name": "باب اللوق",
+    "name:ar": "باب اللوق",
+    "name:ar1": "باب اللوق",
+    "name:de": "Bab al Luq",
+    "name:en": "Bab al Luq",
+    "name:fa": "باب اللوق",
+    "name:fr": "Bab al Luq",
+    "place": "suburb",
+    "wikidata": "Q4837230",
+    "wikipedia": "en:Bab al-Louq"
+  }
+},
+{
+  "type": "node",
+  "id": 768590265,
+  "lat": 30.1000001,
+  "lon": 31.2833330,
+  "tags": {
+    "alt_name": "الأميرية",
+    "int_name": "Amiriya, Amiriya, Al Amiriya",
+    "name": "الأميرية",
+    "name:ar": "الأميرية",
+    "name:ar1": "الأميرية",
+    "name:de": "Amiriya",
+    "name:en": "Amiriya",
+    "name:fr": "Amiriya",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 768591708,
+  "lat": 30.0500000,
+  "lon": 31.2000000,
+  "tags": {
+    "int_name": "El mohandesin;El Mohandesin",
+    "name": "المهندسين",
+    "name:ar": "المهندسين",
+    "name:de": "El Mohandesin",
+    "name:en": "El Mohandesin",
+    "name:fr": "El Mohandesin",
+    "place": "suburb",
+    "wikidata": "Q3498856",
+    "wikimedia_commons": "Category:Mohandessin",
+    "wikipedia": "en:Mohandiseen"
+  }
+},
+{
+  "type": "node",
+  "id": 768591735,
+  "lat": 30.1000000,
+  "lon": 31.2833330,
+  "tags": {
+    "alt_name": "الأميرية",
+    "int_name": "Amiriya, Amiriya, Al Amiriya",
+    "name": "الأميرية",
+    "name:ar": "الأميرية",
+    "name:ar1": "الأميرية",
+    "name:de": "Amiriya",
+    "name:en": "Amiriya",
+    "name:fr": "Amiriya",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 768591736,
+  "lat": 30.1005985,
+  "lon": 31.3329136,
+  "tags": {
+    "alt_name": "مصر الجديدة",
+    "int_name": "Heliopolis",
+    "name": "مصر الجديدة",
+    "name:ar": "مصر الجديدة",
+    "name:de": "Heliopolis",
+    "name:en": "Heliopolis",
+    "name:fa": "هلیوپولیس",
+    "name:fr": "Heliopolis",
+    "name:he": "הליופוליס",
+    "name:hu": "Heliopolisz",
+    "name:it": "Eliopoli",
+    "name:ml": "ഹീലിയോപോളിസ്",
+    "name:pl": "Heliopolis",
+    "place": "suburb",
+    "wikidata": "Q2739389",
+    "wikimedia_commons": "Category:Heliopolis, Cairo",
+    "wikipedia": "en:Heliopolis, Cairo"
+  }
+},
+{
+  "type": "node",
+  "id": 1139576842,
+  "lat": 29.9483173,
+  "lon": 31.0509883,
+  "tags": {
+    "alt_name": "حي الفردوس",
+    "name": "حي الفردوس",
+    "name:ar": "حي الفردوس",
+    "name:en": "Al Fardous City",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1141557227,
+  "lat": 29.9270129,
+  "lon": 31.0212367,
+  "tags": {
+    "name": "ابنى بيتك 5",
+    "name:ar": "ابنى بيتك 5",
+    "name:en": "Ebni Betak 5",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1151531097,
+  "lat": 29.9830906,
+  "lon": 30.9992029,
+  "tags": {
+    "name": "غرينلاند",
+    "name:ar": "غرينلاند",
+    "name:en": "Greenland",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1160384328,
+  "lat": 29.9831735,
+  "lon": 30.9425992,
+  "tags": {
+    "name": "الحي السابع",
+    "name:ar": "الحي السابع",
+    "name:en": "7th District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1160384343,
+  "lat": 29.9435383,
+  "lon": 30.9091724,
+  "tags": {
+    "name": "الحي السادس",
+    "name:ar": "الحي السادس",
+    "name:en": "6th District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1160384347,
+  "lat": 29.9531525,
+  "lon": 30.9028210,
+  "tags": {
+    "name": "الحي الثاني عشر",
+    "name:ar": "الحي الثاني عشر",
+    "name:en": "12th District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1160384358,
+  "lat": 29.9538924,
+  "lon": 30.9272548,
+  "tags": {
+    "name": "الحى الرابع",
+    "name:ar": "الحى الرابع",
+    "name:en": "4th District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1160384365,
+  "lat": 29.9709989,
+  "lon": 30.9539846,
+  "tags": {
+    "name": "الحى الأول",
+    "name:ar": "الحى الأول",
+    "name:en": "1st District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1160384408,
+  "lat": 29.9586327,
+  "lon": 30.9353618,
+  "tags": {
+    "name": "الحى الثالث",
+    "name:ar": "الحى الثالث",
+    "name:en": "3rd District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1160384411,
+  "lat": 29.9645838,
+  "lon": 30.9207037,
+  "tags": {
+    "name": "الحى العاشر",
+    "name:ar": "الحى العاشر",
+    "name:en": "10th District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1160384421,
+  "lat": 29.9578691,
+  "lon": 30.9110371,
+  "tags": {
+    "name": "الحى الحادى عشر",
+    "name:ar": "الحى الحادى عشر",
+    "name:en": "11th District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1160384428,
+  "lat": 29.9644593,
+  "lon": 30.9429339,
+  "tags": {
+    "name": "الحى الثانى",
+    "name:ar": "الحى الثانى",
+    "name:en": "2nd District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1161017703,
+  "lat": 29.9702152,
+  "lon": 30.9281821,
+  "tags": {
+    "name": "الحى التاسع",
+    "name:ar": "الحى التاسع",
+    "name:en": "9th District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1161019100,
+  "lat": 29.9751262,
+  "lon": 30.9352695,
+  "tags": {
+    "name": "الحى الثامن",
+    "name:ar": "الحى الثامن",
+    "name:en": "8th District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1242023131,
+  "lat": 29.9452695,
+  "lon": 31.0703371,
+  "tags": {
+    "name": "ابنى بيتك 3",
+    "name:ar": "ابنى بيتك 3",
+    "name:en": "Ebni Betak 3",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1263117124,
+  "lat": 30.0632012,
+  "lon": 31.1974505,
+  "tags": {
+    "name": "ميت عقبة",
+    "name:ar": "ميت عقبة",
+    "name:en": "Meet Okba",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 2185582602,
+  "lat": 29.9092994,
+  "lon": 31.0534086,
+  "tags": {
+    "name": "دجلة جاردنز",
+    "name:ar": "دجلة جاردنز",
+    "name:en": "Degla Gardens",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2228844312,
+  "lat": 29.9896933,
+  "lon": 31.3789538,
+  "tags": {
+    "addr:city": "New Cairo",
+    "name": "Stone Park",
+    "place": "neighbourhood",
+    "website": "www.stonepark.co"
+  }
+},
+{
+  "type": "node",
+  "id": 2550369258,
+  "lat": 29.9493146,
+  "lon": 30.9173019,
+  "tags": {
+    "name": "الحى الخامس",
+    "name:ar": "الحى الخامس",
+    "name:en": "5th District",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 2587409532,
+  "lat": 29.9921014,
+  "lon": 31.4046293,
+  "tags": {
+    "name": "كمبوند القطاميه هايتس",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2595202115,
+  "lat": 29.9761940,
+  "lon": 31.4046992,
+  "tags": {
+    "name": "القطاميه",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2620800213,
+  "lat": 29.9154725,
+  "lon": 31.0400296,
+  "tags": {
+    "name": "ابنى بيتك 4",
+    "name:ar": "ابنى بيتك 4",
+    "name:en": "Ebni Betak 4",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 2620800214,
+  "lat": 29.9342296,
+  "lon": 30.9955923,
+  "tags": {
+    "name": "ابنى بيتك 7",
+    "name:ar": "ابنى بيتك 7",
+    "name:en": "Ebni Betak 7",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 2627439013,
+  "lat": 30.0014688,
+  "lon": 31.5198459,
+  "tags": {
+    "name": "كومباوند قطامية ديونز",
+    "name:ar": "كومباوند قطامية ديونز",
+    "name:en": "Kattameya Dunes Compound",
+    "name:fr": "Katameya Dunes Compound",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2665924496,
+  "lat": 29.9654987,
+  "lon": 31.0140506,
+  "tags": {
+    "name": "مدينة الأنتاج الأعلامى",
+    "name:ar": "مدينة الأنتاج الأعلامى",
+    "name:en": "Media Production City",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3106812019,
+  "lat": 29.9794346,
+  "lon": 31.0042045,
+  "tags": {
+    "fixme": "This is not the El Nassayem Compound , This is the Gardenia 2 Compond wich is next to El Nassayem",
+    "name": "Gardenia Park 2",
+    "name:en": "Gardenia Park 2",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3106816529,
+  "lat": 29.9766764,
+  "lon": 30.9918922,
+  "tags": {
+    "name": "قرية جاردينيا بارك",
+    "name:ar": "قرية جاردينيا بارك",
+    "name:en": "Gardina Park valley",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3106816531,
+  "lat": 29.9713556,
+  "lon": 30.9998682,
+  "tags": {
+    "name": "كمبوند ريحانة",
+    "name:ar": "كمبوند ريحانة",
+    "name:en": "Rayhana Compound",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3106850201,
+  "lat": 29.9087083,
+  "lon": 30.9404470,
+  "tags": {
+    "name": "مساكن أبناء الجيزة",
+    "name:ar": "مساكن أبناء الجيزة",
+    "name:en": "Ibna Al-Giza",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3106854965,
+  "lat": 29.9038556,
+  "lon": 30.9408711,
+  "tags": {
+    "name": "ابنى بيتك",
+    "name:ar": "ابنى بيتك",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 4661186816,
+  "lat": 30.1597523,
+  "lon": 31.6248966,
+  "tags": {
+    "name": "المجاورة الثالثة الحي الثاني شرق",
+    "name:ar": "المجاورة الثالثة الحي الثاني شرق",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7715047596,
+  "lat": 30.0031035,
+  "lon": 31.3186580,
+  "tags": {
+    "name": "Parcel 8547",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9170445801,
+  "lat": 29.8332498,
+  "lon": 31.3616914,
+  "tags": {
+    "name": "حي رجال الاعمال- مدينة ١٥ مايو",
+    "name:ar": "حي رجال الاعمال- مدينة ١٥ مايو",
+    "name:en": "Businessmen Neighbourhood -15 May City",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9202568255,
+  "lat": 30.0296714,
+  "lon": 31.0464728,
+  "tags": {
+    "name": "برومينيد ريزيدنس",
+    "name:ar": "برومينيد ريزيدنس",
+    "name:en": "Promenade Residence",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9334652728,
+  "lat": 29.9628400,
+  "lon": 31.2834824,
+  "tags": {
+    "name": "مساكن نيركو",
+    "name:ar": "مساكن نيركو",
+    "name:en": "Masaken Nerco",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10599560955,
+  "lat": 30.1984547,
+  "lon": 31.3705648,
+  "tags": {
+    "name": "Salam City",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 11065915167,
+  "lat": 29.9525239,
+  "lon": 31.0922151,
+  "tags": {
+    "name": "منطقة ع",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13346917626,
+  "lat": 29.9701476,
+  "lon": 31.5286336,
+  "tags": {
+    "alt_name": "دار مصر الأندلس - المرحلة 2",
+    "alt_name:ar": "دار مصر الأندلس - المرحلة 2",
+    "alt_name:en": "Dar Misr Elandalus - Phase 2",
+    "landuse": "residential",
+    "name": "دار مصر الأندلس - المرحلة الثانية",
+    "name:ar": "دار مصر الأندلس - المرحلة الثانية",
+    "name:en": "Dar Masr Al Andalus - Phase 2",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13346917627,
+  "lat": 29.9693117,
+  "lon": 31.1011113,
+  "tags": {
+    "addr:country": "EG",
+    "addr:province": "الجيزة",
+    "addr:province:ar": "الجيزة",
+    "addr:province:en": "El Giza",
+    "name": "حدائق الأهرام",
+    "name:ar": "حدائق الأهرام",
+    "name:en": "Pyramids Gardens",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13575550994,
+  "lat": 30.0037863,
+  "lon": 31.5957872,
+  "tags": {
+    "developer": "La Vista Developments",
+    "name": "لافيستا سيتي",
+    "name:ar": "لافيستا سيتي",
+    "name:en": "La Vista City",
+    "place": "suburb",
+    "website": "https://lavista.com.eg/index.php/portfolio/la-vista-city-2/"
+  }
+},
+{
+  "type": "node",
+  "id": 13704684342,
+  "lat": 29.9660191,
+  "lon": 31.5378788,
+  "tags": {
+    "name": "Diana heights compound",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13800619989,
+  "lat": 30.0503539,
+  "lon": 31.2230269,
+  "tags": {
+    "name": "الجزيره",
+    "name:ar": "الجزيرة",
+    "name:arz": "الجزيره",
+    "name:en": "Gezira",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 13800621826,
+  "lat": 30.0629925,
+  "lon": 31.2196336,
+  "tags": {
+    "alt_name:pl": "Az-Zamalik",
+    "int_name": "az-Zamālik",
+    "name": "الزمالك",
+    "name:ar": "الزمالك",
+    "name:arz": "الزمالك",
+    "name:en": "Zamalek",
+    "name:es": "Zamalek",
+    "name:fa": "زمالک",
+    "name:fr": "Zamalek",
+    "name:he": "זמאלכ",
+    "name:it": "Zamalek",
+    "name:pl": "Zamalek",
+    "name:sv": "Zamalek",
+    "name:sw": "Zamalek",
+    "name:ur": "زمالک",
+    "place": "suburb",
+    "wikidata": "Q145356",
+    "wikipedia": "arz:الزمالك"
+  }
+},
+{
+  "type": "node",
+  "id": 14052437184,
+  "lat": 30.0635502,
+  "lon": 31.5164317,
+  "tags": {
+    "name": "مجموعه 123",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14073457055,
+  "lat": 29.9882506,
+  "lon": 31.5047412,
+  "tags": {
+    "name": "Paradise Compound",
+    "name:ar": "باراديس كمبوند",
+    "name:en": "Paradise Compound",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14088805267,
+  "lat": 30.0471459,
+  "lon": 31.5058840,
+  "tags": {
+    "name": "Top View Compound",
+    "name:en": "Top View Compound",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14113274356,
+  "lat": 30.0725634,
+  "lon": 31.5027986,
+  "tags": {
+    "name": "مجموعه 111",
+    "name:en": "Group 111",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14321431813,
+  "lat": 30.0258798,
+  "lon": 31.5933572,
+  "tags": {
+    "name": "El Patio Oro Compound",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14330655140,
+  "lat": 29.9648427,
+  "lon": 31.5405617,
+  "tags": {
+    "name": "TOWN RESIDENCE Compound",
+    "place": "neighbourhood"
+  }
+}
+
+  ]
+}
