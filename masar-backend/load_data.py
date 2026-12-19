@@ -63,6 +63,14 @@ def main():
 
     check_references(lines, stations, line_stations, transfers)
 
+    # status.csv says which lines/stations are open. Anything not listed stays empty (not checked yet).
+    status = {(r["kind"], r["id"]): r for r in read_csv("status.csv")}
+    for kind, rows in (("line", lines), ("station", stations)):
+        for r in rows:
+            st = status.get((kind, r["id"]), {})
+            r["status"] = st.get("status") or None
+            r["status_source"] = st.get("status_source") or None
+
     # "with" commits on success and rolls back if an error happens.
     with psycopg.connect(url) as conn:
         with conn.cursor() as cur:
@@ -72,10 +80,12 @@ def main():
             # 2. Insert parents first, then the tables that point to them.
             cur.executemany(
                 "INSERT INTO lines (id, name_en, name_ar, mode, headway_min, first_train,"
-                " last_train, line_group) VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(mode)s,"
-                " %(headway_min)s, %(first_train)s, %(last_train)s, %(line_group)s)", lines)
+                " last_train, line_group, status, status_source) VALUES (%(id)s, %(name_en)s, %(name_ar)s,"
+                " %(mode)s, %(headway_min)s, %(first_train)s, %(last_train)s, %(line_group)s,"
+                " %(status)s, %(status_source)s)", lines)
             cur.executemany(
-                "INSERT INTO stations VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(lat)s, %(lon)s)",
+                "INSERT INTO stations (id, name_en, name_ar, lat, lon, status, status_source)"
+                " VALUES (%(id)s, %(name_en)s, %(name_ar)s, %(lat)s, %(lon)s, %(status)s, %(status_source)s)",
                 stations)
             cur.executemany(
                 "INSERT INTO line_stations (line_id, station_id, seq, min_from_prev, time_method)"

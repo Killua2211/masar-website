@@ -17,7 +17,10 @@ CREATE TABLE lines (
     headway_min REAL CHECK (headway_min > 0),  -- minutes between vehicles
     first_train TIME,
     last_train  TIME,
-    line_group  TEXT  -- optional: lines that share a name (e.g. two branches of Line 3)
+    line_group  TEXT,  -- optional: lines that share a name (e.g. two branches of Line 3)
+    -- status: open / under_construction / planned. Empty (NULL) = not checked yet. Routing uses only 'open'.
+    status        TEXT CHECK (status IN ('open', 'under_construction', 'planned')),
+    status_source TEXT
 );
 
 -- One row per physical station.
@@ -26,7 +29,10 @@ CREATE TABLE stations (
     name_en TEXT,  -- may be empty (NULL) when the source has no English name
     name_ar TEXT,  -- may be empty (NULL) when the source has no Arabic name
     lat     DOUBLE PRECISION NOT NULL,
-    lon     DOUBLE PRECISION NOT NULL
+    lon     DOUBLE PRECISION NOT NULL,
+    -- status: open / under_construction / planned. Empty (NULL) = not checked yet. Routing uses only 'open'.
+    status        TEXT CHECK (status IN ('open', 'under_construction', 'planned')),
+    status_source TEXT
 );
 
 -- Which stations a line stops at, in order (seq = 1, 2, 3 ...).

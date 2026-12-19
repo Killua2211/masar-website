@@ -56,7 +56,7 @@ export function stationName(s: { name_en: string | null; name_ar: string | null 
   return (lang === "ar" ? s.name_ar || s.name_en : s.name_en || s.name_ar) ?? "";
 }
 
-export type Line = { id: number; name_en: string | null; name_ar: string | null; mode: string };
+export type Line = { id: number; name_en: string | null; name_ar: string | null; mode: string; status: string | null };
 export type LineStation = Station & { seq: number };
 
 export async function fetchLines(signal: AbortSignal): Promise<Line[]> {

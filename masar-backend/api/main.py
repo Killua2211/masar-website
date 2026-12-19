@@ -32,10 +32,17 @@ ALLOWED_ORIGINS = DEFAULT_ORIGINS + extra
 def load_network(pool):
     """Read the tables once and build the routing graph."""
     with pool.connection() as conn:
-        lines = conn.execute("SELECT * FROM lines").fetchall()
-        stations = conn.execute("SELECT * FROM stations").fetchall()
-        line_stations = conn.execute("SELECT * FROM line_stations").fetchall()
-        transfers = conn.execute("SELECT * FROM transfers").fetchall()
+        # Only open lines and open stations are used for routing.
+        lines = conn.execute("SELECT * FROM lines WHERE status = 'open'").fetchall()
+        stations = conn.execute("SELECT * FROM stations WHERE status = 'open'").fetchall()
+        line_stations = conn.execute(
+            """SELECT ls.* FROM line_stations ls
+               JOIN lines l ON l.id = ls.line_id AND l.status = 'open'
+               JOIN stations s ON s.id = ls.station_id AND s.status = 'open'""").fetchall()
+        transfers = conn.execute(
+            """SELECT t.* FROM transfers t
+               JOIN stations a ON a.id = t.from_station AND a.status = 'open'
+               JOIN stations b ON b.id = t.to_station AND b.status = 'open'""").fetchall()
     return routing.build_network(lines, stations, line_stations, transfers)
 
 
@@ -101,7 +108,7 @@ def search_stations(q: str = Query(min_length=1, max_length=100)):
     with get_pool().connection() as conn:
         return conn.execute(
             """SELECT id, name_en, name_ar, lat, lon FROM stations
-               WHERE name_en ILIKE %s OR name_ar ILIKE %s
+               WHERE status = 'open' AND (name_en ILIKE %s OR name_ar ILIKE %s)
                ORDER BY name_en NULLS LAST, id LIMIT 20""",
             (like, like)).fetchall()
 
@@ -110,7 +117,7 @@ def search_stations(q: str = Query(min_length=1, max_length=100)):
 def list_lines():
     with get_pool().connection() as conn:
         return conn.execute(
-            """SELECT id, name_en, name_ar, mode, headway_min, first_train, last_train, line_group
+            """SELECT id, name_en, name_ar, mode, headway_min, first_train, last_train, line_group, status
                FROM lines ORDER BY id""").fetchall()
 
 

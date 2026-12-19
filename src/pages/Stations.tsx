@@ -27,7 +27,7 @@ export default function Stations() {
     const controller = new AbortController();
     setError(false);
     fetchLines(controller.signal)
-      .then(setLines)
+      .then((all) => setLines(all.filter((l) => l.status === "open")))
       .catch(() => {
         if (!controller.signal.aborted) setError(true);
       });
