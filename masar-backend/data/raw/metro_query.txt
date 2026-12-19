@@ -1,0 +1,5 @@
+[out:json][timeout:120];
+(relation["route"="subway"](29.75,31.05,30.25,31.60););
+out body;
+>;
+out body qt;

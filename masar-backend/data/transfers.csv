@@ -1,4 +1,11 @@
-from_station,to_station,walk_min
-9001,9002,5
-9002,9001,5
-9002,9003,7
+from_station,to_station,walk_min,source
+19,45,,osm (derived: same name)
+45,19,,osm (derived: same name)
+20,75,,osm (derived: same name)
+75,20,,osm (derived: same name)
+22,48,,osm (derived: same name)
+48,22,,osm (derived: same name)
+41,89,,osm (derived: same name)
+89,41,,osm (derived: same name)
+47,74,,osm (derived: same name)
+74,47,,osm (derived: same name)

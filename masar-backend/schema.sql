@@ -11,18 +11,19 @@ DROP TABLE IF EXISTS lines;
 CREATE TABLE lines (
     id          INTEGER PRIMARY KEY,
     name_en     TEXT NOT NULL,
-    name_ar     TEXT NOT NULL,
+    name_ar     TEXT,
     mode        TEXT NOT NULL CHECK (mode IN ('metro', 'monorail', 'lrt', 'brt')),
-    headway_min INTEGER NOT NULL CHECK (headway_min > 0),  -- minutes between vehicles
-    first_train TIME NOT NULL,
-    last_train  TIME NOT NULL
+    -- headway_min, first_train, last_train may be empty (NULL) until a source gives them
+    headway_min INTEGER CHECK (headway_min > 0),  -- minutes between vehicles
+    first_train TIME,
+    last_train  TIME
 );
 
 -- One row per physical station.
 CREATE TABLE stations (
     id      INTEGER PRIMARY KEY,
-    name_en TEXT NOT NULL,
-    name_ar TEXT NOT NULL,
+    name_en TEXT,  -- may be empty (NULL) when the source has no English name
+    name_ar TEXT,  -- may be empty (NULL) when the source has no Arabic name
     lat     DOUBLE PRECISION NOT NULL,
     lon     DOUBLE PRECISION NOT NULL
 );
@@ -41,7 +42,7 @@ CREATE TABLE line_stations (
 CREATE TABLE transfers (
     from_station INTEGER NOT NULL REFERENCES stations(id),
     to_station   INTEGER NOT NULL REFERENCES stations(id),
-    walk_min     INTEGER NOT NULL CHECK (walk_min >= 0),
+    walk_min     INTEGER CHECK (walk_min >= 0),  -- may be empty (NULL) until timed in the field
     PRIMARY KEY (from_station, to_station)
 );
 
