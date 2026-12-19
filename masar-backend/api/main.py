@@ -194,13 +194,13 @@ def _limit(name, request):
 
 
 @app.get("/places")
-def find_places(request: Request, q: str = Query(min_length=1, max_length=100)):
+def find_places(request: Request, q: str = Query(min_length=1, max_length=100), lang: str = "en"):
     """Search places in Egypt (Cairo and Giza first) through Photon. Needs at least 3 characters."""
     _limit("places", request)
     if len(q.strip()) < config.SEARCH_MIN_CHARS:
         raise HTTPException(400, {"kind": "too_short", "message": f"Type at least {config.SEARCH_MIN_CHARS} characters."})
     try:
-        return {"places": places.search_places(q)}
+        return {"places": places.search_places(q, lang)}
     except places.GeocoderDown:
         raise HTTPException(503, {"kind": "search_down", "message": "The place search is not available right now."})
 

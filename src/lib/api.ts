@@ -131,10 +131,10 @@ export async function planRoute(from: Point, to: Point, signal: AbortSignal): Pr
 export type PlaceSearch = { ok: true; places: Place[] } | { ok: false; kind: "down" | "limit" };
 
 // Place search through the MASAR server (Photon, Egypt only). Not called for fewer than 3 characters.
-export async function searchPlaces(q: string, signal: AbortSignal): Promise<PlaceSearch> {
+export async function searchPlaces(q: string, signal: AbortSignal, lang = "en"): Promise<PlaceSearch> {
   let res: Response;
   try {
-    res = await fetch(`${API_URL}/places?q=${encodeURIComponent(q)}`, { signal });
+    res = await fetch(`${API_URL}/places?q=${encodeURIComponent(q)}&lang=${lang === "ar" ? "ar" : "en"}`, { signal });
   } catch (error) {
     if (signal.aborted) throw error;
     return { ok: false, kind: "down" };

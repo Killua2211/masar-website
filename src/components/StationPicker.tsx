@@ -78,7 +78,7 @@ export default function StationPicker({ label, value, onChange, locate = false }
     const controller = new AbortController();
     setPlaceState("loading");
     const timer = setTimeout(() => {
-      searchPlaces(q, controller.signal)
+      searchPlaces(q, controller.signal, lang)
         .then((r) => {
           setPlaces(r.ok ? r.places : []);
           setPlaceState(r.ok ? "idle" : r.kind);
@@ -92,7 +92,7 @@ export default function StationPicker({ label, value, onChange, locate = false }
       clearTimeout(timer);
       controller.abort();
     };
-  }, [text, value]);
+  }, [text, value, lang]);
 
   useEffect(() => {
     const close = (event: MouseEvent) => {

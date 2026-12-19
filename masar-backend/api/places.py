@@ -76,10 +76,11 @@ def _fetch_json(request):
 
 # -------------------------------------------------------------------- geocoding
 
-def search_places(q):
+def search_places(q, lang="en"):
     """Places in Egypt matching q, Cairo and Giza first. Raises GeocoderDown if Photon fails."""
     q = " ".join(q.split())[:100]
-    key = ("geo", q.lower())
+    lang = "en" if lang == "en" else None  # Photon has no Arabic option: other languages get the local names
+    key = ("geo", q.lower(), lang)
     cached = cache_get(key)
     if cached is not None:
         return cached
@@ -87,6 +88,8 @@ def search_places(q):
     params = urllib.parse.urlencode({
         "q": q, "limit": config.SEARCH_LIMIT * 2, "bbox": f"{west},{south},{east},{north}",
         "lat": config.CAIRO_LAT, "lon": config.CAIRO_LON, "location_bias_scale": 0.3})
+    if lang:
+        params += "&lang=" + lang
     request = urllib.request.Request(config.PHOTON_URL + "?" + params, headers={"User-Agent": "MASAR-student-project/1.0"})
     try:
         data = _fetch_json(request)
