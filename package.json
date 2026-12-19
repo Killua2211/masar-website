@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "e2e": "node e2e/journey.mjs && node e2e/location.mjs",
+    "e2e": "node e2e/journey.mjs && node e2e/location.mjs && node e2e/places.mjs",
     "test:unit": "node --test tests/"
   },
   "dependencies": {

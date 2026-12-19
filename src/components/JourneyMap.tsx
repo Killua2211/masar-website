@@ -5,7 +5,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { useTranslation } from "react-i18next";
 import { MapErrorMessage } from "./ErrorBoundary";
-import { stationName, type RouteOption } from "../lib/api";
+import { isAccess, stationName, type Outside, type RouteOption } from "../lib/api";
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -14,13 +14,14 @@ const LEG_COLORS = ["#4D1C31", "#AA864A"];
 const OUTLINE = "#211916";
 const CAIRO: [number, number] = [31.2357, 30.0444];
 
-export default function JourneyMap({ route }: { route: RouteOption | null }) {
+export default function JourneyMap({ route, outside = null }: { route: RouteOption | null; outside?: Outside | null }) {
   const { i18n } = useTranslation();
   const lang = i18n.language === "ar" ? "ar" : "en";
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const labelMarkers = useRef<maplibregl.Marker[]>([]);
 
   // Create the map once. OpenFreeMap tiles are free and need no key.
   useEffect(() => {
@@ -54,16 +55,26 @@ export default function JourneyMap({ route }: { route: RouteOption | null }) {
         id: "legs",
         type: "line",
         source: "legs",
+        filter: ["!=", ["get", "kind"], "uncovered"],
         layout: { "line-cap": "round", "line-join": "round" },
         paint: { "line-color": ["get", "color"], "line-width": 5 },
+      });
+      // The part MASAR does not cover: a dashed straight line, no time, no route.
+      map.addLayer({
+        id: "uncovered",
+        type: "line",
+        source: "legs",
+        filter: ["==", ["get", "kind"], "uncovered"],
+        layout: { "line-cap": "butt" },
+        paint: { "line-color": OUTLINE, "line-width": 3, "line-dasharray": [2, 2] },
       });
       map.addLayer({
         id: "stops",
         type: "circle",
         source: "stops",
         paint: {
-          "circle-radius": ["case", ["get", "big"], 7, 4.5],
-          "circle-color": "#FAF3E3",
+          "circle-radius": ["case", ["get", "pin"], 9, ["get", "big"], 7, 4.5],
+          "circle-color": ["case", ["get", "pin"], LEG_COLORS[0], "#FAF3E3"],
           "circle-stroke-color": OUTLINE,
           "circle-stroke-width": 2,
         },
@@ -98,16 +109,57 @@ export default function JourneyMap({ route }: { route: RouteOption | null }) {
     const legFeatures: GeoJSON.Feature[] = [];
     const stopFeatures: GeoJSON.Feature[] = [];
 
-    route?.legs.forEach((leg, index) => {
+    labelMarkers.current.forEach((m) => m.remove());
+    labelMarkers.current = [];
+    const addPin = (lon: number, lat: number, name: string) => {
+      bounds.extend([lon, lat]);
+      stopFeatures.push({
+        type: "Feature",
+        properties: { name, big: true, pin: true },
+        geometry: { type: "Point", coordinates: [lon, lat] },
+      });
+    };
+    const label = lang === "ar" ? "غير مغطى من مسار" : "Not covered by MASAR";
+
+    let rideIndex = 0;
+    route?.legs.forEach((leg) => {
+      if (isAccess(leg)) {
+        const a = leg.from;
+        const b = leg.to;
+        if (leg.type === "walk" && leg.geometry) {
+          legFeatures.push({
+            type: "Feature",
+            properties: { color: LEG_COLORS[1], kind: "walk" },
+            geometry: { type: "LineString", coordinates: leg.geometry },
+          });
+          leg.geometry.forEach(([lon, lat]) => bounds.extend([lon, lat]));
+        } else if (leg.type === "uncovered") {
+          legFeatures.push({
+            type: "Feature",
+            properties: { kind: "uncovered" },
+            geometry: { type: "LineString", coordinates: [[a.lon, a.lat], [b.lon, b.lat]] },
+          });
+          const el = document.createElement("div");
+          el.textContent = label;
+          el.className = "rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] text-heading shadow-sm";
+          labelMarkers.current.push(
+            new maplibregl.Marker({ element: el }).setLngLat([(a.lon + b.lon) / 2, (a.lat + b.lat) / 2]).addTo(map),
+          );
+        }
+        const point = "id" in a ? b : a; // the searched place is the end that is not a station
+        addPin(point.lon, point.lat, ("label" in point && point.label) || "");
+        return;
+      }
       const points = leg.stations.filter((s) => s.lat != null && s.lon != null);
       const coords = points.map((s) => [s.lon, s.lat] as [number, number]);
       if (coords.length > 1) {
         legFeatures.push({
           type: "Feature",
-          properties: { color: LEG_COLORS[index % LEG_COLORS.length] },
+          properties: { color: LEG_COLORS[rideIndex % LEG_COLORS.length], kind: "ride" },
           geometry: { type: "LineString", coordinates: coords },
         });
       }
+      rideIndex += 1;
       points.forEach((s, i) => {
         bounds.extend([s.lon, s.lat]);
         stopFeatures.push({
@@ -118,10 +170,21 @@ export default function JourneyMap({ route }: { route: RouteOption | null }) {
       });
     });
 
+    // Outside coverage: only the pin and the nearest open station, no route line.
+    if (outside) {
+      addPin(outside.point.lon, outside.point.lat, outside.point.label ?? "");
+      bounds.extend([outside.nearest.lon, outside.nearest.lat]);
+      stopFeatures.push({
+        type: "Feature",
+        properties: { name: stationName(outside.nearest, lang), big: true },
+        geometry: { type: "Point", coordinates: [outside.nearest.lon, outside.nearest.lat] },
+      });
+    }
+
     legsSource.setData({ type: "FeatureCollection", features: legFeatures });
     stopsSource.setData({ type: "FeatureCollection", features: stopFeatures });
-    if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 48, maxZoom: 14, duration: 600 });
-  }, [route, ready, lang]);
+    if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 48, maxZoom: outside ? 9 : 14, duration: 600 });
+  }, [route, outside, ready, lang]);
 
   if (failed) return <MapErrorMessage />;
   return <div ref={container} className="h-[320px] w-full overflow-hidden rounded-2xl border border-line md:h-[460px]" dir="ltr" />;

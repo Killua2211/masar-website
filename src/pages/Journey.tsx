@@ -7,26 +7,30 @@ import StationPicker from "../components/StationPicker";
 import JourneyMap from "../components/JourneyMap";
 import ErrorBoundary, { MapErrorMessage } from "../components/ErrorBoundary";
 import { btnPrimary } from "../lib/ui";
+import CoverageNote from "../components/CoverageNote";
+import { formatDistance } from "../lib/locate";
 import {
   apiConfigured,
+  isAccess,
   planRoute,
   stationName,
+  type AccessLeg,
   type PlanResult,
+  type Point,
   type RouteOption,
-  type Station,
 } from "../lib/api";
 
 export default function Journey() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === "ar" ? "ar" : "en";
-  const [from, setFrom] = useState<Station | null>(null);
-  const [to, setTo] = useState<Station | null>(null);
+  const [from, setFrom] = useState<Point | null>(null);
+  const [to, setTo] = useState<Point | null>(null);
   const [loading, setLoading] = useState(false);
   const [slow, setSlow] = useState(false);
   const [result, setResult] = useState<PlanResult | null>(null);
   const [selected, setSelected] = useState(0);
   const controller = useRef<AbortController | null>(null);
-  const arrived = useLocation().state as { from?: Station; to?: Station } | null;
+  const arrived = useLocation().state as { from?: Point; to?: Point } | null;
 
   useEffect(() => () => controller.current?.abort(), []);
 
@@ -40,7 +44,7 @@ export default function Journey() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const plan = async (start: Station | null = from, end: Station | null = to) => {
+  const plan = async (start: Point | null = from, end: Point | null = to) => {
     if (!start || !end) return;
     controller.current?.abort();
     controller.current = new AbortController();
@@ -51,7 +55,7 @@ export default function Journey() {
     // The free server sleeps when idle, so the first call can take a while.
     const slowTimer = setTimeout(() => setSlow(true), 4000);
     try {
-      setResult(await planRoute(start.id, end.id, controller.current.signal));
+      setResult(await planRoute(start, end, controller.current.signal));
     } catch {
       /* cancelled by a newer request */
     } finally {
@@ -105,6 +109,8 @@ export default function Journey() {
                 {loading ? t("journey.planning") : t("journey.plan")}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </button>
+              <p className="mt-3 text-[11px] leading-5 text-muted">{t("journey.privacyPlaces")}</p>
+              <CoverageNote className="mt-2" />
               {slow ? (
                 <p role="status" className="mt-3 text-xs leading-5 text-muted">
                   {t("journey.waking")}
@@ -112,10 +118,11 @@ export default function Journey() {
               ) : null}
             </div>
 
-            {result && !result.ok ? <Problem result={result} /> : null}
+            {result && !result.ok ? <Problem result={result} lang={lang} /> : null}
 
             <div className="space-y-4" aria-live="polite">
               {!firm ? <p className="text-xs leading-5 text-muted">{t("journey.notFirm")}</p> : null}
+              {result?.ok && result.onlyOne ? <p className="text-xs leading-5 text-muted">{t("journey.onlyOne")}</p> : null}
               {routes.map((route, index) => (
                 <RouteCard
                   key={index}
@@ -130,22 +137,35 @@ export default function Journey() {
           </div>
 
           <ErrorBoundary fallback={<MapErrorMessage />}>
-            <JourneyMap route={routes[selected] ?? null} />
+            <JourneyMap
+              route={routes[selected] ?? null}
+              outside={result && !result.ok && result.kind === "outside" ? result.outside ?? null : null}
+            />
           </ErrorBoundary>
         </div>
+        <p className="mt-4 text-[11px] leading-5 text-muted">{t("journey.attribution")}</p>
       </section>
     </>
   );
 }
 
-function Problem({ result }: { result: Extract<PlanResult, { ok: false }> }) {
+function Problem({ result, lang }: { result: Extract<PlanResult, { ok: false }>; lang: string }) {
   const { t } = useTranslation();
-  const message = {
+  const outside = result.kind === "outside" ? result.outside : undefined;
+  const message = outside
+    ? `${t(outside.end === "from" ? "journey.errOutsideFrom" : "journey.errOutsideTo")} ${t("journey.errOutside", {
+        name: stationName(outside.nearest, lang),
+        distance: formatDistance(outside.meters, lang === "ar" ? "ar" : "en"),
+      })}`
+    : {
     same: t("journey.errSame"),
     notfound: t("journey.errNotFound"),
     unverified: t("journey.errUnverified"),
     untimed: t("journey.errUntimed"),
     network: t("journey.errNetwork"),
+    walk: t("journey.errWalk"),
+    limit: t("journey.errLimit"),
+    outside: "",
   }[result.kind];
   return (
     <div role="alert" className="rounded-2xl border border-line bg-surface p-5 text-sm leading-6 text-muted">
@@ -166,6 +186,8 @@ function Problem({ result }: { result: Extract<PlanResult, { ok: false }> }) {
 // The API sends warnings in English. Show known ones in plain words, in the current language.
 function plainWarning(text: string, t: (key: string) => string) {
   if (text.startsWith("Walking times between stations are estimates")) return t("journey.warnWalkEstimate");
+  if (text.startsWith("Walking times are estimates")) return t("journey.warnWalkPlain");
+  if (text.startsWith("Part of this trip is not covered")) return t("journey.warnUncovered");
   if (text.startsWith("Walking time missing")) return t("journey.warnWalk");
   if (text.startsWith("Headway missing")) return t("journey.warnWait");
   if (text.startsWith("Travel times on this route are estimates")) return t("journey.warnEstimate");
@@ -188,6 +210,7 @@ function RouteCard({
   const { t } = useTranslation();
   const labels = similar ? t("journey.label.similar") : route.labels.map((l) => t(`journey.label.${l}`)).join(" · ");
   const warnings = [...new Set(route.warnings.map((w) => plainWarning(w, t)))];
+  const uncoveredRoles = new Set(route.legs.filter(isAccess).filter((l) => l.type === "uncovered").map((l) => l.role));
 
   return (
     <article
@@ -199,9 +222,11 @@ function RouteCard({
         <p className="text-[11px] font-medium uppercase tracking-[.16em] text-muted">{labels}</p>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <span className="font-serif text-3xl text-heading">
-            {route.eta_is_lower_bound
-              ? t("journey.atLeast", { minutes: route.eta_min })
-              : t("journey.minutes", { count: route.eta_min })}
+            {route.eta_is_lower_bound && uncoveredRoles.size
+              ? t(uncoveredRoles.size === 2 ? "journey.atLeastBoth" : uncoveredRoles.has("access") ? "journey.atLeastToStation" : "journey.atLeastFromStation", { minutes: route.eta_min })
+              : route.eta_is_lower_bound
+                ? t("journey.atLeast", { minutes: route.eta_min })
+                : t("journey.minutes", { count: route.eta_min })}
           </span>
           <span className="text-sm text-muted">{t("journey.transfers", { count: route.transfers })}</span>
         </p>
@@ -222,23 +247,61 @@ function RouteCard({
       ) : null}
 
       <ol className="mt-4 space-y-4">
-        {route.legs.map((leg, i) => (
-          <li key={i} className="border-s-2 border-gold ps-3">
-            {leg.change_from_previous?.type === "transfer" ? (
-              <p className="mb-1 text-xs text-muted">{t("journey.changeHere")}</p>
-            ) : null}
-            <p className="text-sm font-medium text-heading">
-              {leg.line_name}
-              <span className="ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] font-normal text-muted">
-                {t(`journey.mode.${leg.mode}`, { defaultValue: leg.mode })}
-              </span>
-            </p>
-            <p className="mt-1 text-xs leading-6 text-muted">
-              {leg.stations.map((s) => stationName(s, lang)).join(" → ")}
-            </p>
-          </li>
-        ))}
+        {route.legs.map((leg, i) =>
+          isAccess(leg) ? (
+            <AccessItem key={i} leg={leg} lang={lang} />
+          ) : (
+            <li key={i} className="border-s-2 border-gold ps-3">
+              {leg.change_from_previous?.type === "transfer" ? (
+                <p className="mb-1 text-xs text-muted">{t("journey.changeHere")}</p>
+              ) : null}
+              <p className="text-sm font-medium text-heading">
+                {leg.line_name}
+                <span className="ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] font-normal text-muted">
+                  {t(`journey.mode.${leg.type}`, { defaultValue: leg.mode })}
+                </span>
+              </p>
+              <p className="mt-1 text-xs leading-6 text-muted">
+                {leg.stations.map((s) => stationName(s, lang)).join(" → ")}
+              </p>
+            </li>
+          ),
+        )}
       </ol>
     </article>
+  );
+}
+
+// The walk or the "not covered" part between a searched place and a station.
+function AccessItem({ leg, lang }: { leg: AccessLeg; lang: string }) {
+  const { t } = useTranslation();
+  const l = lang === "ar" ? "ar" : "en";
+  const place = leg.role === "access" ? leg.from : leg.to;
+  const station = leg.role === "access" ? leg.to : leg.from;
+  const placeName = "id" in place ? stationName(place, lang) : (place.label ?? "");
+  const stationLabel = "id" in station ? stationName(station, lang) : "";
+  const names = leg.role === "access" ? `${placeName} → ${stationLabel}` : `${stationLabel} → ${placeName}`;
+  if (leg.type === "walk") {
+    return (
+      <li className="border-s-2 border-dashed border-gold ps-3">
+        <p className="text-sm font-medium text-heading">
+          {t("journey.walkLeg", { minutes: leg.minutes, distance: formatDistance(leg.distance_m, l) })}
+          <span className="ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] font-normal text-muted">
+            {t("journey.walkLegEstimate")}
+          </span>
+        </p>
+        <p className="mt-1 text-xs leading-6 text-muted">{names}</p>
+      </li>
+    );
+  }
+  return (
+    <li className="border-s-2 border-dashed border-line ps-3">
+      <p className="text-sm font-medium text-heading">
+        {t("journey.coverageUncovered")}
+        <span className="ms-2 text-xs font-normal text-muted">{t("journey.uncoveredLeg", { distance: formatDistance(leg.distance_m, l) })}</span>
+      </p>
+      <p className="mt-1 text-xs leading-6 text-muted">{names}</p>
+      <p className="mt-1 text-xs leading-5 text-muted">{(l === "ar" ? leg.text_ar : leg.text_en) ?? ""}</p>
+    </li>
   );
 }

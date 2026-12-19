@@ -1,3 +1,4 @@
+import CoverageNote from "../components/CoverageNote";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, TrainFront } from "lucide-react";
@@ -34,6 +35,7 @@ export default function About() {
           <div className="space-y-4 md:pt-1">
             <p className="text-[14px] leading-relaxed text-ink">{t("aboutPage.p1")}</p>
             <p className="text-[14px] leading-relaxed text-muted">{t("aboutPage.p2")}</p>
+            <CoverageNote className="!text-[13px]" />
           </div>
         </div>
       </section>

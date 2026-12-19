@@ -14,28 +14,63 @@ export type Station = {
   lines?: LineLabel[];
 };
 
-export type Leg = {
+// A searched place (not a station). Stations always have a numeric id.
+export type Place = { place: true; label: string; lat: number; lon: number };
+export type Point = Station | Place;
+export const isPlace = (p: Point): p is Place => "place" in p;
+
+type MapPoint = { lat: number; lon: number; label?: string | null };
+type StationRef = Pick<Station, "id" | "name_en" | "name_ar" | "lat" | "lon">;
+
+export type RideLeg = {
+  type: "metro" | "monorail" | "lrt" | string;
   line_id: number;
   line_name: string;
   mode: string;
   minutes: number;
   time_method: "estimate" | "timetable" | "measured" | "mixed" | null;
   change_from_previous: { type: "branch" | "transfer"; walk_min?: number | null; wait_min?: number | null } | null;
-  stations: Pick<Station, "id" | "name_en" | "name_ar" | "lat" | "lon">[];
+  stations: StationRef[];
 };
+
+// The part between a point (a searched place) and a station.
+export type AccessLeg = {
+  type: "walk" | "uncovered";
+  role: "access" | "egress";
+  from: MapPoint | StationRef;
+  to: MapPoint | StationRef;
+  distance_m: number;
+  minutes: number | null; // null for "uncovered": no time is ever invented
+  time_method: "estimate" | null;
+  geometry: [number, number][] | null; // [lon, lat] pairs, walking legs only
+  text_en?: string;
+  text_ar?: string;
+};
+
+export type Leg = RideLeg | AccessLeg;
+export const isAccess = (leg: Leg): leg is AccessLeg => leg.type === "walk" || leg.type === "uncovered";
 
 export type RouteOption = {
   labels: string[];
   eta_min: number;
   eta_is_lower_bound: boolean;
+  lower_bound_reasons?: string[];
   transfers: number;
   warnings: string[];
   legs: Leg[];
+  stations?: StationRef[];
 };
 
+export type Outside = { end: "from" | "to"; point: MapPoint; nearest: StationRef; meters: number };
+
 export type PlanResult =
-  | { ok: true; routes: RouteOption[]; rankingFirm: boolean }
-  | { ok: false; kind: "same" | "notfound" | "unverified" | "untimed" | "network"; segments?: { from: string; to: string }[] };
+  | { ok: true; routes: RouteOption[]; rankingFirm: boolean; onlyOne: boolean }
+  | {
+      ok: false;
+      kind: "same" | "notfound" | "unverified" | "untimed" | "network" | "outside" | "walk" | "limit";
+      segments?: { from: string; to: string }[];
+      outside?: Outside;
+    };
 
 export const apiConfigured = API_URL !== "";
 
@@ -52,28 +87,62 @@ export async function fetchAllStations(signal: AbortSignal): Promise<Station[]> 
   return res.json();
 }
 
-export async function planRoute(fromId: number, toId: number, signal: AbortSignal): Promise<PlanResult> {
+// Door to door: each end is a station or a searched place. Only places the user chose to search for are sent.
+export async function planRoute(from: Point, to: Point, signal: AbortSignal): Promise<PlanResult> {
+  const end = (prefix: string, p: Point) =>
+    isPlace(p)
+      ? `${prefix}_lat=${p.lat}&${prefix}_lon=${p.lon}&${prefix}_label=${encodeURIComponent(p.label)}`
+      : `${prefix}_station=${p.id}`;
   let res: Response;
   try {
-    res = await fetch(`${API_URL}/route?from_id=${fromId}&to_id=${toId}`, { signal });
+    res = await fetch(`${API_URL}/plan?${end("from", from)}&${end("to", to)}`, { signal });
   } catch (error) {
     if (signal.aborted) throw error;
     return { ok: false, kind: "network" };
   }
+  const body = await res.json().catch(() => null);
   if (res.ok) {
-    const body = await res.json();
-    return { ok: true, routes: body.routes, rankingFirm: body.ranking_is_firm !== false };
+    switch (body?.status) {
+      case "ok":
+        return { ok: true, routes: body.routes, rankingFirm: body.ranking_is_firm !== false, onlyOne: body.message?.code === "only_one_route" };
+      case "outside_coverage":
+        return {
+          ok: false,
+          kind: "outside",
+          outside: { end: body.end, point: body.point, nearest: body.nearest_station, meters: body.distance_m },
+        };
+      case "unverified":
+        return { ok: false, kind: "unverified" };
+      case "missing_times":
+        return { ok: false, kind: "untimed", segments: body.missing_segments };
+      case "same_station":
+        return { ok: false, kind: "same" };
+      default:
+        return { ok: false, kind: "notfound" };
+    }
   }
+  const kind: string | undefined = body?.detail?.kind;
   if (res.status === 400) return { ok: false, kind: "same" };
-  if (res.status === 404) {
-    const body = await res.json().catch(() => null);
-    return { ok: false, kind: body?.detail?.kind === "unverified" ? "unverified" : "notfound" };
-  }
-  if (res.status === 422) {
-    const body = await res.json().catch(() => null);
-    return { ok: false, kind: "untimed", segments: body?.detail?.missing_segments };
-  }
+  if (res.status === 429) return { ok: false, kind: "limit" };
+  if (kind?.startsWith("walk_")) return { ok: false, kind: "walk" };
   return { ok: false, kind: "network" };
+}
+
+export type PlaceSearch = { ok: true; places: Place[] } | { ok: false; kind: "down" | "limit" };
+
+// Place search through the MASAR server (Photon, Egypt only). Not called for fewer than 3 characters.
+export async function searchPlaces(q: string, signal: AbortSignal): Promise<PlaceSearch> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}/places?q=${encodeURIComponent(q)}`, { signal });
+  } catch (error) {
+    if (signal.aborted) throw error;
+    return { ok: false, kind: "down" };
+  }
+  if (res.status === 429) return { ok: false, kind: "limit" };
+  if (!res.ok) return { ok: false, kind: "down" };
+  const body = await res.json();
+  return { ok: true, places: (body.places as { label: string; lat: number; lon: number }[]).map((p) => ({ ...p, place: true as const })) };
 }
 
 // Name to show for the current language, falling back to the other one.
@@ -94,4 +163,9 @@ export async function fetchLineStations(lineId: number, signal: AbortSignal): Pr
   const res = await fetch(`${API_URL}/lines/${lineId}/stations`, { signal });
   if (!res.ok) throw new Error(`line ${res.status}`);
   return (await res.json()).stations;
+}
+
+// Name of a station or a searched place, for the current language.
+export function pointName(p: Point, lang: string) {
+  return isPlace(p) ? p.label : stationName(p, lang);
 }

@@ -2,13 +2,22 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fieldBox } from "../lib/ui";
 import { LocateFixed } from "lucide-react";
-import { fetchAllStations, searchStations, stationName, type Station } from "../lib/api";
+import {
+  fetchAllStations,
+  pointName,
+  searchPlaces,
+  searchStations,
+  stationName,
+  type Place,
+  type Point,
+  type Station,
+} from "../lib/api";
 import { formatDistance, getPosition, LocateError, nearestOpenStation } from "../lib/locate";
 
 type Props = {
   label: string;
-  value: Station | null;
-  onChange: (station: Station | null) => void;
+  value: Point | null;
+  onChange: (point: Point | null) => void;
   locate?: boolean; // show the "Use my location" button (for the From field)
 };
 
@@ -27,6 +36,8 @@ export default function StationPicker({ label, value, onChange, locate = false }
   const [results, setResults] = useState<Station[]>([]);
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
+  const [places, setPlaces] = useState<Place[]>([]);
+  const [placeState, setPlaceState] = useState<"idle" | "loading" | "down" | "limit">("idle");
   const [loc, setLoc] = useState<Locate>({ kind: "idle" });
   const box = useRef<HTMLDivElement>(null);
 
@@ -50,6 +61,33 @@ export default function StationPicker({ label, value, onChange, locate = false }
           if (!controller.signal.aborted) setState("error");
         });
     }, 300);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [text, value]);
+
+  // Places (addresses, landmarks) from the place search: only from 3 characters, 450 ms after typing stops.
+  useEffect(() => {
+    const q = text.trim();
+    if (value || q.length < 3) {
+      setPlaces([]);
+      setPlaceState("idle");
+      return;
+    }
+    const controller = new AbortController();
+    setPlaceState("loading");
+    const timer = setTimeout(() => {
+      searchPlaces(q, controller.signal)
+        .then((r) => {
+          setPlaces(r.ok ? r.places : []);
+          setPlaceState(r.ok ? "idle" : r.kind);
+          setOpen(true);
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setPlaceState("down");
+        });
+    }, 450);
     return () => {
       clearTimeout(timer);
       controller.abort();
@@ -81,9 +119,9 @@ export default function StationPicker({ label, value, onChange, locate = false }
     }
   };
 
-  const pick = (station: Station) => {
-    onChange(station);
-    setText(stationName(station, lang));
+  const pick = (point: Point) => {
+    onChange(point);
+    setText(pointName(point, lang));
     setOpen(false);
   };
 
@@ -103,7 +141,7 @@ export default function StationPicker({ label, value, onChange, locate = false }
       <label className="block text-xs text-ink">
         {label}
         <input
-          value={value ? stationName(value, lang) : text}
+          value={value ? pointName(value, lang) : text}
           onChange={(event) => {
             if (value) onChange(null);
             setText(event.target.value);
@@ -129,7 +167,7 @@ export default function StationPicker({ label, value, onChange, locate = false }
         >
           {state === "loading" ? <li className="px-4 py-2 text-muted">{t("journey.searching")}</li> : null}
           {state === "error" ? <li className="px-4 py-2 text-muted">{t("journey.searchError")}</li> : null}
-          {state === "idle" && results.length === 0 ? (
+          {state === "idle" && results.length === 0 && (text.trim().length < 3 || placeState === "idle") && places.length === 0 ? (
             <li className="px-4 py-2 text-muted">{t("journey.noStations")}</li>
           ) : null}
           {results.map((station) => (
@@ -153,6 +191,27 @@ export default function StationPicker({ label, value, onChange, locate = false }
               </button>
             </li>
           ))}
+          {text.trim().length >= 3 ? (
+            <>
+              {places.length || placeState !== "idle" ? (
+                <li className="px-4 pb-1 pt-2 text-[11px] uppercase tracking-[.14em] text-muted">{t("journey.places")}</li>
+              ) : null}
+              {placeState === "loading" ? <li className="px-4 py-2 text-muted">{t("journey.searching")}</li> : null}
+              {placeState === "down" ? <li className="px-4 py-2 text-muted">{t("journey.placesDown")}</li> : null}
+              {placeState === "limit" ? <li className="px-4 py-2 text-muted">{t("journey.placesLimit")}</li> : null}
+              {places.map((place) => (
+                <li key={`${place.lat},${place.lon},${place.label}`} role="option" aria-selected={false}>
+                  <button
+                    type="button"
+                    onClick={() => pick(place)}
+                    className="block w-full px-4 py-2 text-start text-heading hover:bg-surface2"
+                  >
+                    {place.label}
+                  </button>
+                </li>
+              ))}
+            </>
+          ) : null}
         </ul>
       ) : null}
     </div>

@@ -4,13 +4,14 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import MapPanel from "./MapPanel";
 import StationPicker from "./StationPicker";
-import { apiConfigured, type Station } from "../lib/api";
+import CoverageNote from "./CoverageNote";
+import { apiConfigured, type Point } from "../lib/api";
 
 export default function TripPlanner() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [from, setFrom] = useState<Station | null>(null);
-  const [to, setTo] = useState<Station | null>(null);
+  const [from, setFrom] = useState<Point | null>(null);
+  const [to, setTo] = useState<Point | null>(null);
   const [message, setMessage] = useState("");
 
   const swap = () => {
@@ -77,6 +78,7 @@ export default function TripPlanner() {
               </p>
             ) : null}
             <p className="mt-3 text-[11px] leading-relaxed text-muted">{t("planner.note")}</p>
+            <CoverageNote className="mt-2" />
             <Link to="/journey" className="mt-2 inline-block text-[12px] text-heading underline underline-offset-4">
               {t("planner.openPlanner")}
             </Link>
