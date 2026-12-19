@@ -40,3 +40,7 @@ Anything else worth knowing, such as "rush hour", "train waited at the station" 
 - The shared Adly Mansour to Kit-kat stretch of Line 3 appears under both branches. Time it once and write the same value in both rows.
 - Time several trips on the same segment and write the average, and say so in `notes`.
 - Do not add, delete or reorder rows or rename columns. Open the file in Excel or Google Sheets and save it as CSV (UTF-8).
+
+## Transfers sheet (`transfers_template.csv`)
+
+One row per interchange (A to B is enough, B to A is the same walk). To measure `walk_min`, start a stopwatch when you step off the train at `from_station` and stop it when you stand on the platform at `to_station`, walking at a normal pace, and write the whole minutes. The other columns work as above: `method` is `measured`, `timetable` or `estimate`, and `notes` says anything unusual such as stairs, crowds or a closed passage.

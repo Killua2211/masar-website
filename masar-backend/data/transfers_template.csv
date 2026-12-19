@@ -1,0 +1,6 @@
+﻿from_station,to_station,line_from,line_to,walk_min,method,measured_by,date,notes
+Attaba,Attaba subway station,Line 2,Line 3,,,,,
+Cairo University,Cairo University,Line 2,Line 3,,,,,
+Nasser,Nasser,Line 1,Line 3,,,,,
+Sadat,Sadat,Line 1,Line 2,,,,,
+Shuhada,Shuhada,Line 1,Line 2,,,,,
