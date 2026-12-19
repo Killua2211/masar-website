@@ -31,6 +31,11 @@ async function mapShot(page, file) {
   await page.waitForTimeout(7000); // tiles and the route need a moment
   await page.screenshot({ path: `${OUT}/${file}` });
 }
+// Put the top of an element just under the sticky header (scrollIntoView would hide its headline behind it).
+async function scrollUnderHeader(page, locator) {
+  await locator.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 84));
+  await page.waitForTimeout(800);
+}
 async function pickStation(page, i, text, rx) {
   await page.getByRole("combobox").nth(i).fill(text);
   await page.getByRole("option", { name: rx }).first().click();
@@ -66,8 +71,7 @@ for (const lang of ["en", "ar"]) {
   await card.waitFor({ timeout: 20000 });
   const cardText = await card.innerText();
   assert.ok(/not covered|غير مغطى/i.test(cardText), "the uncovered card does not say 'not covered'");
-  await card.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
+  await scrollUnderHeader(page, card);
   await page.screenshot({ path: `${OUT}/uncovered-card-${lang}.png` });
   await ctx.close();
 
@@ -86,7 +90,7 @@ for (const lang of ["en", "ar"]) {
   const fbText = await fb.innerText();
   assert.ok(ar ? /قُدّرت أزمنة المشي من المسافة/.test(fbText) : /Walking times were estimated from distance because the walking-route service was busy/.test(fbText), "fallback warning missing on the card");
   assert.ok(ar ? /تقدير/.test(fbText) : /estimate/i.test(fbText), "walking legs are not marked as estimates");
-  await fb.scrollIntoViewIfNeeded();
+  await scrollUnderHeader(page, fb);
   await page.screenshot({ path: `${OUT}/fallback-card-${lang}.png` });
   console.log(`ok  ${lang}: home map, journey route, uncovered card, fallback card (warning + estimate marks)`);
   await ctx.close();
