@@ -1,4 +1,4 @@
-export const instagramUrl = "https://www.instagram.com/masar.era?evlk=MXBiM21vZDgyc28yag%3D%3D";
+export const instagramUrl = "https://www.instagram.com/masar.era";
 
 export function InstagramIcon({ className }: { className?: string }) {
   return (

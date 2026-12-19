@@ -1,63 +1,127 @@
-import { useState } from "react";
-import { ArrowUpRight, Route } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import { getTransitDirectionsUrl, getTripForSession } from "../lib/trip";
+import {
+  apiConfigured,
+  fetchLineStations,
+  fetchLines,
+  stationName,
+  type Line,
+  type LineStation,
+} from "../lib/api";
+
+type Loaded = { stations?: LineStation[]; error?: boolean };
 
 export default function Stations() {
-  const { t } = useTranslation();
-  const [trip] = useState(getTripForSession);
+  const { t, i18n } = useTranslation();
+  const [lines, setLines] = useState<Line[] | null>(null);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [open, setOpen] = useState<number | null>(null);
+  const [loaded, setLoaded] = useState<Record<number, Loaded>>({});
+
+  useEffect(() => {
+    if (!apiConfigured) return;
+    const controller = new AbortController();
+    setError(false);
+    fetchLines(controller.signal)
+      .then(setLines)
+      .catch(() => {
+        if (!controller.signal.aborted) setError(true);
+      });
+    return () => controller.abort();
+  }, [attempt]);
+
+  const toggle = (id: number) => {
+    if (open === id) {
+      setOpen(null);
+      return;
+    }
+    setOpen(id);
+    if (loaded[id]?.stations) return;
+    setLoaded((l) => ({ ...l, [id]: {} }));
+    fetchLineStations(id, new AbortController().signal)
+      .then((stations) => setLoaded((l) => ({ ...l, [id]: { stations } })))
+      .catch(() => setLoaded((l) => ({ ...l, [id]: { error: true } })));
+  };
+
+  const lineName = (l: Line) => stationName(l, i18n.language) || `#${l.id}`;
 
   return (
     <>
-      <PageHero
-        eyebrow={t("stations.eyebrow")}
-        title={t("stations.title")}
-        intro={t("stations.intro")}
-      />
+      <PageHero eyebrow={t("stations.eyebrow")} title={t("stations.title")} intro={t("stations.intro")} />
       <section className="site-container mt-8 pb-14">
-        {trip ? (
-          <div className="rounded-2xl border border-line bg-surface p-6 shadow-[0_14px_42px_rgba(44,35,41,0.07)] transition-all hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-md dark:shadow-[0_14px_42px_rgba(0,0,0,0.2)] md:p-8">
-            <p className="text-[11px] font-medium uppercase tracking-[.16em] text-muted">
-              {t("stations.tripEyebrow")}
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xl font-semibold text-heading">
-              <span>{trip.originLabel ?? trip.origin}</span>
-              <span aria-hidden className="text-gold">
-                →
-              </span>
-              <span>{trip.destination}</span>
-            </div>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-              {t("stations.directionsLabel")}
-            </p>
-            <a
-              href={getTransitDirectionsUrl(trip)}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-md bg-plum px-5 py-3 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-plum-hover hover:shadow-md active:translate-y-0"
+        {!apiConfigured ? (
+          <p role="status" className="text-sm text-muted">{t("stations.noApi")}</p>
+        ) : error ? (
+          <div role="alert" className="text-sm text-muted">
+            <p>{t("stations.error")}</p>
+            <button
+              type="button"
+              onClick={() => setAttempt((a) => a + 1)}
+              className="mt-3 rounded-md bg-plum px-4 py-2 text-sm font-medium text-white hover:bg-plum-hover"
             >
-              {t("stations.openTrip")}
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <p className="mt-3 text-xs text-muted">{t("stations.tripPrivacy")}</p>
+              {t("stations.retry")}
+            </button>
           </div>
+        ) : !lines ? (
+          <p role="status" className="text-sm text-muted">{t("stations.loading")}</p>
         ) : (
-          <div className="flex max-w-3xl items-start gap-4 rounded-2xl border border-line bg-surface p-6 shadow-[0_14px_42px_rgba(44,35,41,0.07)] dark:shadow-[0_14px_42px_rgba(0,0,0,0.2)] md:p-8">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-line bg-surface2 text-gold">
-              <Route className="h-5 w-5" strokeWidth={1.7} />
-            </span>
-            <div>
-              <p className="max-w-2xl text-sm leading-6 text-muted">{t("stations.noTrip")}</p>
-              <a
-                href="/#plan"
-                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-plum px-5 py-3 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-plum-hover hover:shadow-md active:translate-y-0"
-              >
-                {t("stations.goPlan")}
-              </a>
-            </div>
-          </div>
+          <ul className="max-w-3xl space-y-3">
+            {lines.map((line) => {
+              const isOpen = open === line.id;
+              const data = loaded[line.id];
+              return (
+                <li key={line.id} className="rounded-2xl border border-line bg-surface shadow-sm">
+                  <button
+                    type="button"
+                    onClick={() => toggle(line.id)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-3 p-5 text-start"
+                  >
+                    <span>
+                      <span className="block text-[11px] font-medium uppercase tracking-[.14em] text-muted">
+                        {t(`journey.mode.${line.mode}`, { defaultValue: line.mode })}
+                      </span>
+                      <span className="mt-1 block text-base font-semibold text-heading">{lineName(line)}</span>
+                    </span>
+                    <ChevronDown className={`h-4 w-4 shrink-0 text-gold transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                  </button>
+                  {isOpen ? (
+                    <div className="border-t border-line px-5 pb-5 pt-4">
+                      {data?.error ? (
+                        <p role="alert" className="text-sm text-muted">{t("stations.error")}</p>
+                      ) : !data?.stations ? (
+                        <p role="status" className="text-sm text-muted">{t("stations.loading")}</p>
+                      ) : data.stations.length === 0 ? (
+                        <p className="text-sm text-muted">{t("stations.noStations")}</p>
+                      ) : (
+                        <>
+                          <p className="mb-3 text-xs text-muted">
+                            {t("stations.stationsCount", { count: data.stations.length })}
+                          </p>
+                          <ol className="space-y-1.5 text-sm text-heading">
+                            {data.stations.map((s) => (
+                              <li key={s.seq} className="flex gap-3">
+                                <span className="w-6 shrink-0 text-end text-muted">{s.seq}</span>
+                                <span>{stationName(s, i18n.language)}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </>
+                      )}
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
         )}
+        <Link to="/journey" className="mt-6 inline-block text-sm text-heading underline underline-offset-4">
+          {t("stations.planFrom")}
+        </Link>
       </section>
     </>
   );

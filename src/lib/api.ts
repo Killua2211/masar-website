@@ -55,3 +55,18 @@ export async function planRoute(fromId: number, toId: number, signal: AbortSigna
 export function stationName(s: { name_en: string | null; name_ar: string | null }, lang: string) {
   return (lang === "ar" ? s.name_ar || s.name_en : s.name_en || s.name_ar) ?? "";
 }
+
+export type Line = { id: number; name_en: string | null; name_ar: string | null; mode: string };
+export type LineStation = Station & { seq: number };
+
+export async function fetchLines(signal: AbortSignal): Promise<Line[]> {
+  const res = await fetch(`${API_URL}/lines`, { signal });
+  if (!res.ok) throw new Error(`lines ${res.status}`);
+  return res.json();
+}
+
+export async function fetchLineStations(lineId: number, signal: AbortSignal): Promise<LineStation[]> {
+  const res = await fetch(`${API_URL}/lines/${lineId}/stations`, { signal });
+  if (!res.ok) throw new Error(`line ${res.status}`);
+  return (await res.json()).stations;
+}
