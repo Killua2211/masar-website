@@ -9,6 +9,7 @@ export const ar = {
     signin: "تسجيل الدخول",
     signup: "إنشاء حساب",
     signout: "تسجيل الخروج",
+    signedInAs: "تم تسجيل الدخول باسم {{name}}",
     about: "من نحن",
     contact: "اتصل بنا",
     menu: "القائمة",

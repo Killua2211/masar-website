@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ThemeToggle from "./ThemeToggle";
 import { authClient } from "../lib/auth";
+import { avatarLetter, displayName } from "../lib/user";
 
 const links = [
   { to: "/", key: "nav.plan" },
@@ -19,7 +20,16 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const { data: session } = authClient.useSession();
   const user = session?.user;
-  const signOut = () => void authClient.signOut();
+  const navigate = useNavigate();
+  // End the session, then go to the home page (also if the service doesn't answer: the page must not stay "signed in").
+  const signOut = async () => {
+    try {
+      await authClient.signOut();
+    } catch {
+      /* the session is cleared below either way */
+    }
+    navigate("/");
+  };
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
     on();
@@ -85,12 +95,19 @@ export default function Header() {
 
           {user ? (
             <>
+              <span
+                aria-label={t("nav.signedInAs", { name: displayName(user) })}
+                title={displayName(user)}
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-plum text-[13px] font-medium text-white"
+              >
+                {avatarLetter(user)}
+              </span>
               <span className="hidden max-w-[140px] truncate text-[13px] text-muted xl:inline">
-                {user.name || user.email}
+                {displayName(user)}
               </span>
               <button
                 type="button"
-                onClick={signOut}
+                onClick={() => void signOut()}
                 className="hidden whitespace-nowrap rounded-md border border-line bg-surface px-3 py-2 text-[13px] text-muted transition-colors hover:border-gold hover:text-heading xl:inline"
               >
                 {t("nav.signout")}
@@ -162,11 +179,11 @@ export default function Header() {
                 type="button"
                 onClick={() => {
                   setOpen(false);
-                  signOut();
+                  void signOut();
                 }}
                 className="my-0.5 rounded-lg border-s-2 border-transparent px-3 py-3 text-start text-sm text-muted transition-colors hover:bg-surface2 hover:text-heading"
               >
-                {t("nav.signout")} ({user.name || user.email})
+                {t("nav.signout")} ({displayName(user)})
               </button>
             ) : (
               <>

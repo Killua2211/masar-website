@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import SignedInAs from "../components/SignedInAs";
 
 export default function Card() {
   const { t } = useTranslation();
@@ -9,6 +10,7 @@ export default function Card() {
       <h1 className="mt-3 text-balance font-serif text-[clamp(2.5rem,5vw,3.2rem)] leading-tight text-heading">
         {t("cardPage.title")}
       </h1>
+      <SignedInAs />
 
       <div className="mt-10 grid gap-9 lg:grid-cols-2">
         <div className="relative flex aspect-[1.65] max-w-xl flex-col justify-between overflow-hidden rounded-2xl bg-[#4D1C30] p-6 text-[#FAF2E3] shadow-xl transition-shadow duration-300 hover:shadow-2xl md:p-8">

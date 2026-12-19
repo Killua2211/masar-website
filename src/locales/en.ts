@@ -9,6 +9,7 @@ export const en = {
     signin: "Sign in",
     signup: "Sign up",
     signout: "Sign out",
+    signedInAs: "Signed in as {{name}}",
     about: "About us",
     contact: "Contact us",
     menu: "Menu",

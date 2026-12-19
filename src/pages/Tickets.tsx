@@ -3,6 +3,7 @@ import { Ticket } from "lucide-react";
 import { Link } from "react-router-dom";
 import { btnSecondary } from "../lib/ui";
 import PageHero from "../components/PageHero";
+import SignedInAs from "../components/SignedInAs";
 
 export default function Tickets() {
   const { t } = useTranslation();
@@ -11,6 +12,7 @@ export default function Tickets() {
     <>
       <PageHero eyebrow={t("ticketsPage.eyebrow")} title={t("ticketsPage.title")} />
       <section className="site-container mt-8 pb-14">
+        <SignedInAs />
         <div
           role="status"
           className="flex max-w-2xl items-start gap-4 rounded-2xl border border-line bg-surface p-6 shadow-[0_14px_42px_rgba(44,35,41,0.07)] dark:shadow-[0_14px_42px_rgba(0,0,0,0.2)] md:p-8"
