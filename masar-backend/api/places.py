@@ -126,7 +126,11 @@ def parse_photon(data):
             continue
         parts = [name] + [x for x in (p.get("district"), p.get("city") or p.get("county"), p.get("state")) if x and x != name]
         label = ", ".join(dict.fromkeys(parts))
-        key = (label, round(coords[1], 3), round(coords[0], 3))
+        for wrong, right in config.PLACE_LABEL_FIXES.items():
+            label = label.replace(wrong, right)
+        label = ", ".join(dict.fromkeys(x.strip() for x in label.split(",")))  # "Giza, Giza" after a fix -> "Giza"
+        # The same label twice is one result (the person cannot tell them apart), wherever the points are.
+        key = label.casefold()
         if key in seen:
             continue
         seen.add(key)

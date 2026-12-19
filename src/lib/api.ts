@@ -26,6 +26,7 @@ export type RideLeg = {
   type: "metro" | "monorail" | "lrt" | string;
   line_id: number;
   line_name: string;
+  line_name_ar?: string | null;
   mode: string;
   minutes: number;
   time_method: "estimate" | "timetable" | "measured" | "mixed" | null;
@@ -76,8 +77,16 @@ export type PlanResult =
 
 export const apiConfigured = API_URL !== "";
 
+// The API answered 429: too many requests from this address. Callers show "wait a minute".
+export class RateLimitError extends Error {
+  constructor() {
+    super("rate limited");
+  }
+}
+
 export async function searchStations(q: string, signal: AbortSignal): Promise<Station[]> {
   const res = await fetch(`${API_URL}/stations?q=${encodeURIComponent(q)}`, { signal });
+  if (res.status === 429) throw new RateLimitError();
   if (!res.ok) throw new Error(`stations ${res.status}`);
   return res.json();
 }
@@ -99,6 +108,7 @@ export async function searchAreas(q: string, signal: AbortSignal): Promise<AreaG
 // Every open station (the same list the search uses). Sends nothing about the user.
 export async function fetchAllStations(signal: AbortSignal): Promise<Station[]> {
   const res = await fetch(`${API_URL}/stations`, { signal });
+  if (res.status === 429) throw new RateLimitError();
   if (!res.ok) throw new Error(`stations ${res.status}`);
   return res.json();
 }
@@ -171,12 +181,14 @@ export type LineStation = Station & { seq: number };
 
 export async function fetchLines(signal: AbortSignal): Promise<Line[]> {
   const res = await fetch(`${API_URL}/lines`, { signal });
+  if (res.status === 429) throw new RateLimitError();
   if (!res.ok) throw new Error(`lines ${res.status}`);
   return res.json();
 }
 
 export async function fetchLineStations(lineId: number, signal: AbortSignal): Promise<LineStation[]> {
   const res = await fetch(`${API_URL}/lines/${lineId}/stations`, { signal });
+  if (res.status === 429) throw new RateLimitError();
   if (!res.ok) throw new Error(`line ${res.status}`);
   return (await res.json()).stations;
 }

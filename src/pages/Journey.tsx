@@ -257,10 +257,14 @@ function RouteCard({
           ) : (
             <li key={i} className="border-s-2 border-gold ps-3">
               {leg.change_from_previous?.type === "transfer" ? (
-                <p className="mb-1 text-xs text-muted">{t("journey.changeHere")}</p>
+                <p className="mb-1 text-xs text-muted">
+                  {leg.change_from_previous.walk_min != null
+                    ? t("journey.changeHereWalk", { minutes: Math.max(1, Math.round(leg.change_from_previous.walk_min)) })
+                    : t("journey.changeHere")}
+                </p>
               ) : null}
               <p className="text-sm font-medium text-heading">
-                {leg.line_name}
+                {lang === "ar" ? leg.line_name_ar || leg.line_name : leg.line_name}
                 <span className="ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] font-normal text-muted">
                   {t(`journey.mode.${leg.type}`, { defaultValue: leg.mode })}
                 </span>

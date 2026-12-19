@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "e2e": "node e2e/journey.mjs && node e2e/location.mjs && node e2e/places.mjs && node e2e/uncovered.mjs && node e2e/areas.mjs && node e2e/signedin.mjs",
+    "e2e": "node e2e/journey.mjs && node e2e/location.mjs && node e2e/places.mjs && node e2e/uncovered.mjs && node e2e/areas.mjs && node e2e/signedin.mjs && node e2e/home.mjs && node e2e/cards.mjs",
     "test:unit": "node --test tests/"
   },
   "dependencies": {
@@ -15,19 +15,16 @@
     "@neon/config": "^1.18.1",
     "@neon/env": "^2.1.30",
     "i18next": "^27.2.12",
-    "leaflet": "^1.9.4",
     "lucide-react": "^1.91.0",
     "maplibre-gl": "^6.23.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3",
-    "react-leaflet": "^5.0.0",
     "react-router-dom": "^7.18.7",
     "three": "^0.187.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@types/leaflet": "^1.9.23",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",

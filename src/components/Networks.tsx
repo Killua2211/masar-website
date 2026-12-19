@@ -54,6 +54,9 @@ const modeCopy = {
   },
 } as const;
 
+// Not in the MASAR planner yet.
+const soon: TransportMode[] = ["brt", "enr"];
+
 const modeAccents: Record<TransportMode, string> = {
   metro: "#e7b53c",
   monorail: "#e7b53c",
@@ -115,6 +118,11 @@ export default function Networks() {
                 <h3 className="font-serif text-2xl leading-tight text-heading">
                   {t(copy.label)}
                 </h3>
+                {soon.includes(selectedMode) ? (
+                  <span className="mt-1 inline-block rounded-full border border-gold px-2.5 py-0.5 text-[11px] text-muted">
+                    {t("network.comingSoon")}
+                  </span>
+                ) : null}
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted">
@@ -173,6 +181,11 @@ export default function Networks() {
                 >
                   <TabIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {shortLabel}
+                  {soon.includes(mode) ? (
+                    <span className="rounded-full bg-gold/25 px-1.5 py-0.5 text-[8px] font-semibold normal-case tracking-normal">
+                      {t("network.comingSoon")}
+                    </span>
+                  ) : null}
                 </button>
                 );
               })}

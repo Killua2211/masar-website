@@ -4,6 +4,7 @@ import { fieldBox } from "../lib/ui";
 import { LocateFixed } from "lucide-react";
 import {
   fetchAllStations,
+  RateLimitError,
   pointName,
   searchAreas,
   searchPlaces,
@@ -27,7 +28,7 @@ type Locate =
   | { kind: "idle" }
   | { kind: "locating" }
   | { kind: "found"; station: Station; meters: number }
-  | { kind: "none" | "denied" | "unavailable" | "timeout" | "insecure" | "list" };
+  | { kind: "none" | "denied" | "unavailable" | "timeout" | "insecure" | "list" | "limit" };
 
 // A search box that asks the API for stations 300 ms after you stop typing.
 export default function StationPicker({ label, value, onChange, locate = false }: Props) {
@@ -37,7 +38,7 @@ export default function StationPicker({ label, value, onChange, locate = false }
   const [text, setText] = useState("");
   const [results, setResults] = useState<Station[]>([]);
   const [open, setOpen] = useState(false);
-  const [state, setState] = useState<"idle" | "loading" | "error">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "error" | "limit">("idle");
   const [areas, setAreas] = useState<AreaGroup[]>([]);
   const [places, setPlaces] = useState<Place[]>([]);
   const [placeState, setPlaceState] = useState<"idle" | "loading" | "down" | "limit">("idle");
@@ -64,8 +65,8 @@ export default function StationPicker({ label, value, onChange, locate = false }
           setState("idle");
           setOpen(true);
         })
-        .catch(() => {
-          if (!controller.signal.aborted) setState("error");
+        .catch((e) => {
+          if (!controller.signal.aborted) setState(e instanceof RateLimitError ? "limit" : "error");
         });
     }, 300);
     return () => {
@@ -122,7 +123,7 @@ export default function StationPicker({ label, value, onChange, locate = false }
       setOpen(false);
       setLoc({ kind: "found", station: near.station, meters: near.meters });
     } catch (error) {
-      setLoc({ kind: error instanceof LocateError ? error.kind : "list" });
+      setLoc({ kind: error instanceof LocateError ? error.kind : error instanceof RateLimitError ? "limit" : "list" });
     }
   };
 
@@ -174,6 +175,7 @@ export default function StationPicker({ label, value, onChange, locate = false }
         >
           {state === "loading" ? <li className="px-4 py-2 text-muted">{t("journey.searching")}</li> : null}
           {state === "error" ? <li className="px-4 py-2 text-muted">{t("journey.searchError")}</li> : null}
+          {state === "limit" ? <li className="px-4 py-2 text-muted">{t("common.tooManyRequests")}</li> : null}
           {state === "idle" && results.length === 0 && areas.length === 0 && (text.trim().length < 3 || placeState === "idle") && places.length === 0 ? (
             <li className="px-4 py-2 text-muted">{t("journey.noStations")}</li>
           ) : null}

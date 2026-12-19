@@ -24,7 +24,7 @@ export const en = {
     note: "From the first stop to the last change.",
     noteBody:
       "Choose where you’re starting and where you want to go. We’ll help you put the journey together.",
-    noteFoot: "Five ways to move. One place to plan.",
+    noteFoot: "Metro, Monorail and LRT. One place to plan.",
   },
   planner: {
     title: "Where are we heading?",
@@ -59,13 +59,14 @@ export const en = {
     metro: "Metro",
     monorail: "Monorail",
     lrt: "Light Rail Transit",
+    comingSoon: "Coming soon",
     brt: "Bus Rapid Transit",
     enr: "Egyptian National Railways",
     metroDescription: "The Cairo Metro: lines, stations and transfer points.",
     monorailDescription: "Monorail stations and their connections to other modes.",
     lrtDescription: "Light rail stations and their connections to other modes.",
-    brtDescription: "Bus rapid transit routes, stops and how often they run.",
-    enrDescription: "Egyptian National Railways train information and booking, handled by the ENR web application.",
+    brtDescription: "Bus rapid transit is not part of MASAR yet. It is coming soon.",
+    enrDescription: "Egyptian National Railways is not part of the MASAR planner yet. It is coming soon. For train times and booking, use the ENR website.",
     previewUnavailable: "3D preview unavailable",
   },
   app: {
@@ -104,6 +105,7 @@ export const en = {
   common: {
     notFound: "Page not found.",
     goHome: "Go home",
+    tooManyRequests: "Too many requests. Wait a minute and try again.",
   },
   stations: {
     eyebrow: "Stations & lines",
@@ -137,7 +139,7 @@ export const en = {
   },
   aboutPage: {
     eyebrow: "About us",
-    title: "One city. Five systems. One place to plan.",
+    title: "One city. Three live systems. One place to plan.",
     p1: "MASAR started as a graduation project and a very ordinary frustration. Cairo's Metro, Monorail, LRT, BRT and national railway each run on their own, so a single journey often means checking several places and stitching the answer together yourself.",
     p2: "We're building the place where those systems finally meet, in Arabic and English, so crossing the city feels less like solving a puzzle.",
     missionLabel: "Our mission",
@@ -201,6 +203,7 @@ export const en = {
     transfers_one: "1 transfer",
     transfers_other: "{{count}} transfers",
     changeHere: "Change here",
+    changeHereWalk: "Change here · about {{minutes}} min walk",
     label: { fastest: "Fastest", fewest_transfers: "Fewest transfers", alternative: "Another option", similar: "Option" },
     mode: { metro: "Metro", monorail: "Monorail", lrt: "LRT", brt: "BRT" },
     warnWalk: "Walking time between lines isn't included yet.",
@@ -226,6 +229,7 @@ export const en = {
       timeout: "Finding your location took too long. Try again, or type a station.",
       insecure: "Location only works on a secure (https) page. Type a station instead.",
       list: "Couldn't load the stations. Try again in a moment.",
+      limit: "Too many requests. Wait a minute and try again.",
     },
     coverageUncovered: "Not covered by MASAR",
     walkLeg: "Walk {{minutes}} min ({{distance}})",

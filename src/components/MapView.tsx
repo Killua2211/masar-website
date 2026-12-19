@@ -1,28 +1,15 @@
-import { useEffect } from "react";
-import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
-import L from "leaflet";
+import { lazy, Suspense } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import ErrorBoundary, { MapErrorMessage } from "./ErrorBoundary";
+
+// The same MapLibre / OpenFreeMap map as the journey page. Loaded only when the page needs it.
+const JourneyMap = lazy(() => import("./JourneyMap"));
 
 const CAIRO_CENTER: [number, number] = [30.0444, 31.2357];
 
 export type Place = { name: string; pos?: [number, number] | null };
 export type MapTab = "start" | "destination";
-
-const pin = L.divIcon({
-  className: "",
-  html: '<span style="display:block;width:14px;height:14px;border-radius:999px;background:#4D1C30;border:3px solid #FAF2E3;box-shadow:0 0 0 2px #AB864B"></span>',
-  iconSize: [14, 14],
-  iconAnchor: [7, 7],
-});
-
-function Recenter({ pos }: { pos: [number, number] | null }) {
-  const map = useMap();
-  useEffect(() => {
-    map.flyTo(pos ?? CAIRO_CENTER, pos ? 15 : 12, { duration: 0.5 });
-  }, [map, pos]);
-  return null;
-}
 
 type Props = {
   start: Place | null;
@@ -73,14 +60,11 @@ export default function MapView({ start, destination, tab, onTab, showTabs = tru
       </div>
 
       <div className="h-[280px] w-full md:h-[340px] lg:h-auto lg:min-h-[340px] lg:flex-1">
-        <MapContainer center={pos ?? CAIRO_CENTER} zoom={pos ? 15 : 12} scrollWheelZoom={false} className="h-full w-full">
-          <TileLayer
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            attribution="© OpenStreetMap contributors"
-          />
-          {pos ? <Marker position={pos} icon={pin} /> : null}
-          <Recenter pos={pos} />
-        </MapContainer>
+        <ErrorBoundary fallback={<MapErrorMessage />}>
+          <Suspense fallback={null}>
+            <JourneyMap route={null} fill />
+          </Suspense>
+        </ErrorBoundary>
       </div>
 
       <div className="flex items-start justify-between gap-3 px-5 py-4">

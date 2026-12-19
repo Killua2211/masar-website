@@ -29,12 +29,14 @@ WALK_CACHE_S = 86400
 CACHE_MAX_ENTRIES = 500
 # (requests, per seconds) per IP. Generous on purpose: many people share one IP on mobile networks and in a classroom.
 RATE_LIMITS = {
-    "places": (30, 60),     # place search (uses the outside search service)
-    "plan": (20, 60),       # door-to-door plans (can use the walking router)
+    "places": (90, 60),     # place search (uses the outside search service)
+    "plan": (60, 60),       # door-to-door plans (can use the walking router; falls back to an estimate when it is busy)
     "route": (30, 60),      # station-to-station routes
     "browse": (120, 60),    # /stations, /lines, /lines/{id}/stations, /areas
     "health_db": (6, 60),   # /health/db, which queries the database
 }
+# Words in place labels that the search service writes in an unusual romanization.
+PLACE_LABEL_FIXES = {"Aj Jiza": "Giza"}
 TOO_MANY_EN = "Too many requests. Wait a minute and try again."
 TOO_MANY_AR = "عدد الطلبات كبير جدًا. انتظر دقيقة ثم حاول مرة أخرى."
 BAD_INPUT_EN = "The request contains characters that are not allowed."

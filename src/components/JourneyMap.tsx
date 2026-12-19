@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { Feature } from "geojson";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 // The map's web worker must be an explicit file in the production build, otherwise it fails to load.
@@ -14,7 +15,8 @@ const LEG_COLORS = ["#4D1C31", "#AA864A"];
 const OUTLINE = "#211916";
 const CAIRO: [number, number] = [31.2357, 30.0444];
 
-export default function JourneyMap({ route, outside = null }: { route: RouteOption | null; outside?: Outside | null }) {
+// fill: take the height of the parent (the home page overview) instead of the journey page height.
+export default function JourneyMap({ route, outside = null, fill = false }: { route: RouteOption | null; outside?: Outside | null; fill?: boolean }) {
   const { i18n } = useTranslation();
   const lang = i18n.language === "ar" ? "ar" : "en";
   const container = useRef<HTMLDivElement>(null);
@@ -106,8 +108,8 @@ export default function JourneyMap({ route, outside = null }: { route: RouteOpti
     const legsSource = map.getSource("legs") as maplibregl.GeoJSONSource;
     const stopsSource = map.getSource("stops") as maplibregl.GeoJSONSource;
     const bounds = new maplibregl.LngLatBounds();
-    const legFeatures: GeoJSON.Feature[] = [];
-    const stopFeatures: GeoJSON.Feature[] = [];
+    const legFeatures: Feature[] = [];
+    const stopFeatures: Feature[] = [];
 
     labelMarkers.current.forEach((m) => m.remove());
     labelMarkers.current = [];
@@ -189,5 +191,11 @@ export default function JourneyMap({ route, outside = null }: { route: RouteOpti
   }, [route, outside, ready, lang]);
 
   if (failed) return <MapErrorMessage />;
-  return <div ref={container} className="h-[320px] w-full overflow-hidden rounded-2xl border border-line md:h-[460px]" dir="ltr" />;
+  return (
+    <div
+      ref={container}
+      className={fill ? "h-full w-full overflow-hidden" : "h-[320px] w-full overflow-hidden rounded-2xl border border-line md:h-[460px]"}
+      dir="ltr"
+    />
+  );
 }

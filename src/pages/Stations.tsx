@@ -7,17 +7,18 @@ import {
   apiConfigured,
   fetchLineStations,
   fetchLines,
+  RateLimitError,
   stationName,
   type Line,
   type LineStation,
 } from "../lib/api";
 
-type Loaded = { stations?: LineStation[]; error?: boolean };
+type Loaded = { stations?: LineStation[]; error?: boolean | "limit" };
 
 export default function Stations() {
   const { t, i18n } = useTranslation();
   const [lines, setLines] = useState<Line[] | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<false | "limit" | "other">(false);
   const [attempt, setAttempt] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
   const [loaded, setLoaded] = useState<Record<number, Loaded>>({});
@@ -28,8 +29,8 @@ export default function Stations() {
     setError(false);
     fetchLines(controller.signal)
       .then((all) => setLines(all.filter((l) => l.status === "open")))
-      .catch(() => {
-        if (!controller.signal.aborted) setError(true);
+      .catch((e) => {
+        if (!controller.signal.aborted) setError(e instanceof RateLimitError ? "limit" : "other");
       });
     return () => controller.abort();
   }, [attempt]);
@@ -44,7 +45,7 @@ export default function Stations() {
     setLoaded((l) => ({ ...l, [id]: {} }));
     fetchLineStations(id, new AbortController().signal)
       .then((stations) => setLoaded((l) => ({ ...l, [id]: { stations } })))
-      .catch(() => setLoaded((l) => ({ ...l, [id]: { error: true } })));
+      .catch((e) => setLoaded((l) => ({ ...l, [id]: { error: e instanceof RateLimitError ? "limit" : true } })));
   };
 
   const lineName = (l: Line) => stationName(l, i18n.language) || `#${l.id}`;
@@ -57,7 +58,7 @@ export default function Stations() {
           <p role="status" className="text-sm text-muted">{t("stations.noApi")}</p>
         ) : error ? (
           <div role="alert" className="text-sm text-muted">
-            <p>{t("stations.error")}</p>
+            <p>{error === "limit" ? t("common.tooManyRequests") : t("stations.error")}</p>
             <button
               type="button"
               onClick={() => setAttempt((a) => a + 1)}
@@ -92,7 +93,7 @@ export default function Stations() {
                   {isOpen ? (
                     <div className="border-t border-line px-5 pb-5 pt-4">
                       {data?.error ? (
-                        <p role="alert" className="text-sm text-muted">{t("stations.error")}</p>
+                        <p role="alert" className="text-sm text-muted">{data.error === "limit" ? t("common.tooManyRequests") : t("stations.error")}</p>
                       ) : !data?.stations ? (
                         <p role="status" className="text-sm text-muted">{t("stations.loading")}</p>
                       ) : data.stations.length === 0 ? (
