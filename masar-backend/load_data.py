@@ -1,4 +1,8 @@
-"""Load the CSV files in data/ into PostgreSQL.
+"""WARNING: this script TRUNCATEs lines, stations, line_stations and transfers and reloads
+them from the CSVs, so anything that exists only on the database is lost.
+To change only statuses use apply_status.py.
+
+Load the CSV files in data/ into PostgreSQL.
 
 Usage:
     export DATABASE_URL="postgresql://user:password@host/dbname"

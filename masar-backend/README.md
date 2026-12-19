@@ -63,3 +63,7 @@ Edit the CSV files in `data/` (delete the SAMPLE rows), then run `python load_da
 - `transfers.csv`: one row per direction (add A to B and B to A).
 
 If a CSV points at a line or station that is missing, `load_data.py` stops and names the file and row. Nothing is changed in the database in that case.
+
+## Updating only statuses
+
+`python apply_status.py` shows what would change (dry run, writes nothing). Add `--apply` to write. It updates only the status and status_source columns from `data/status.csv`. `load_data.py` replaces everything, so do not use it on a database that has values not in the CSVs.

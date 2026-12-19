@@ -34,3 +34,7 @@ Missing values are listed in `TODO_missing.md`. Nothing was guessed.
 - Possible interchange not created: Stadium (metro Line 3) and Cairo Stadium Monorail Station are 156 m apart, just over the 150 m rule and with different names.
 - Missing Arabic names (Line 3: Sudan, Imbaba, Al-Bohy, Al-Kawmeiah, Ring Road) and one missing English name (Nozha, Line 3).
 - First and last train times and all headways except possibly Line 1 are empty for every line.
+
+## Status loading
+
+Statuses are applied with `apply_status.py` (update-only). Metro lines 1-3 and their stations are open (applied). Monorail, LRT and BRT statuses wait for confirmation.
