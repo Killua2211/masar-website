@@ -6,8 +6,8 @@ const modes = [
   { key: "network.metro", color: "#c72d32" },
   { key: "network.monorail", color: "#e7b53c" },
   { key: "network.lrt", color: "#d52b31" },
-  { key: "network.brt", color: "#1678bd" },
-  { key: "network.enr", color: "#ab864b" },
+  { key: "network.brt", color: "#1678bd", soon: true },
+  { key: "network.enr", color: "#ab864b", soon: true },
 ];
 
 function RouteArt() {
@@ -97,6 +97,7 @@ export default function Hero() {
           <span key={m.key} className="mode-chip">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: m.color }} aria-hidden />
             {t(m.key)}
+            {"soon" in m ? <span className="text-[10px] text-muted">· {t("network.comingSoon")}</span> : null}
           </span>
         ))}
       </div>
