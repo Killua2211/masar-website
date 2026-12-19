@@ -19,6 +19,12 @@ async function open(lang, geo) {
   const requests = [];
   page.on("request", (r) => requests.push(r.url()));
   await page.addInitScript((l) => localStorage.setItem("i18nextLng", l), lang);
+  // Count calls to the geolocation API, to prove nothing asks for the location by itself.
+  await page.addInitScript(() => {
+    window.__geoCalls = 0;
+    const real = navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+    navigator.geolocation.getCurrentPosition = (...a) => (window.__geoCalls++, real(...a));
+  });
   await page.goto(`${BASE}/journey`, { waitUntil: "load" });
   return { page, ctx, requests };
 }
@@ -27,13 +33,12 @@ const button = (page) => page.getByRole("button", { name: /use my location|اس�
 // 1. Nothing asks for the location until the button is tapped.
 {
   const { page, ctx } = await open("en", { latitude: 30.0528, longitude: 31.2495 });
-  let asked = false;
-  await page.exposeFunction("__asked", () => (asked = true));
   await page.waitForTimeout(1500);
-  assert.equal(asked, false);
+  assert.equal(await page.evaluate(() => window.__geoCalls), 0, "location was requested before the button was tapped");
   // 2. Near Attaba subway station (Line 3): fills From with the nearest station and shows its line.
   await button(page).click();
   await page.getByText(/nearest station: attaba.*line 3.*about \d+ m away.*approximate/i).waitFor({ timeout: 30000 });
+  assert.equal(await page.evaluate(() => window.__geoCalls), 1);
   assert.match(await page.getByRole("combobox", { name: /from/i }).inputValue(), /attaba/i);
   await page.getByText(/your location stays on your device and isn't saved/i).waitFor();
   // The field can still be edited afterwards.
