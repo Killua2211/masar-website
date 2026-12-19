@@ -105,6 +105,25 @@ def test_relative_limit_also_applies():
     assert len(planner.plan(net, {"station_id": 1}, {"station_id": 2}, fake_walker)["routes"]) == 2
 
 
+def test_boarding_a_farther_station_on_the_same_ride_is_not_an_alternative():
+    # One line S1 (far) - S2 (near) - S3. Walking to S1 and riding through S2 is dominated by walking to S2.
+    stations = [st(1, -800), st(2, 0), st(3, 6000)]
+    stops = [stop(1, 1, 1), stop(1, 2, 2, 3), stop(1, 3, 3, 10)]
+    net = routing.build_network([line(1)], stations, stops, [])
+    result = planner.plan(net, pt(0), {"station_id": 3}, fake_walker)
+    assert [r["stations"][0]["id"] for r in result["routes"]] == [2]
+
+
+def test_changing_lines_at_the_first_station_is_not_an_alternative():
+    # Two stations 300 m apart, joined by a transfer. Line 1 stops at X1 only; line 2 runs from X2 to the destination.
+    stations = [st(1, 0), st(2, 300), st(3, 6000)]
+    stops = [stop(1, 1, 1), stop(2, 2, 1), stop(2, 3, 2, 10)]
+    net = routing.build_network([line(1), line(2)], stations, stops, [{"from_station": 1, "to_station": 2, "walk_min": 4}])
+    result = planner.plan(net, pt(-100), {"station_id": 3}, fake_walker)
+    assert len(result["routes"]) == 1
+    assert [l["type"] for l in result["routes"][0]["legs"]] == ["walk", "metro"]
+
+
 def test_a_start_one_km_away_gets_a_walking_leg(city):
     result = planner.plan(city, pt(-1000, -300), {"station_id": 3}, fake_walker)
     leg = result["routes"][0]["legs"][0]
@@ -233,3 +252,19 @@ def test_rate_limit(monkeypatch):
     with pytest.raises(places.RateLimited):
         places.check_rate("plan", "1.2.3.4")
     places.check_rate("plan", "5.6.7.8")  # another IP is not affected
+
+
+def test_the_fastest_route_is_kept_even_with_more_transfers():
+    # Fast but with 2 transfers (10 min) against a direct slower line (14 min): the direct one is "fewest transfers",
+    # the fast one must still be returned and labelled "fastest".
+    stations = [st(1, 0), st(2, 1000), st(3, 2000), st(4, 3000), st(5, 4000)]
+    stops = [stop(1, 1, 1), stop(1, 2, 2, 3),                 # line 1: 1-2
+             stop(2, 2, 1), stop(2, 3, 2, 2),                 # line 2: 2-3
+             stop(3, 3, 1), stop(3, 5, 2, 3),                 # line 3: 3-5 (5 is the destination)
+             stop(4, 1, 1), stop(4, 5, 2, 14)]                # line 4: direct 1-5
+    transfers = [{"from_station": 2, "to_station": 2, "walk_min": 1}, {"from_station": 3, "to_station": 3, "walk_min": 1}]
+    net = routing.build_network([line(i) for i in (1, 2, 3, 4)], [st(1, 0), st(2, 1000), st(3, 2000), st(5, 4000)], stops, transfers)
+    result = planner.plan(net, {"station_id": 1}, {"station_id": 5}, fake_walker)
+    labels = sum((r["labels"] for r in result["routes"]), [])
+    assert "fastest" in labels and "fewest_transfers" in labels
+    assert result["routes"][0]["labels"][0] == "fastest"

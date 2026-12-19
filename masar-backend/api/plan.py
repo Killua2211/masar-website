@@ -89,6 +89,12 @@ def plan(net, origin, dest, walker, now_lines=None):
                 errors.append(e)
                 continue
             for m in masar:
+                # Boarding at one station only to change at once to a line at a nearby station is never better than
+                # walking to that nearby station: skip it (same at the other end).
+                if "lat" in origin and len(m["legs"]) > 1 and len(m["legs"][0]["stations"]) == 1:
+                    continue
+                if "lat" in dest and len(m["legs"]) > 1 and len(m["legs"][-1]["stations"]) == 1:
+                    continue
                 found.append((a_id, a_m, b_id, b_m, m))
     if not found:
         if errors:
@@ -135,15 +141,26 @@ def plan(net, origin, dest, walker, now_lines=None):
             seen.add(k)
             unique.append(r)
 
+    # A route that rides through the boarding (or exit) station of a route that is at least as fast is dominated:
+    # the traveller could simply walk to that station. It is not a real alternative.
+    undominated = []
+    for r in unique:
+        ids = [x["id"] for x in r["stations"]]
+        if any(q["eta_min"] <= r["eta_min"] and (q["stations"][0]["id"] in ids[1:] or q["stations"][-1]["id"] in ids[:-1])
+               for q in undominated):
+            continue
+        undominated.append(r)
+    unique = undominated
+
     fastest = unique[0]
     kept = [fastest] + [r for r in unique[1:]
                         if r["eta_min"] <= fastest["eta_min"] * config.ALT_MAX_RATIO
                         and r["eta_min"] - fastest["eta_min"] <= config.ALT_MAX_EXTRA_MIN]
     fewest = min(kept, key=lambda r: (r["transfers"], r["eta_min"]))
-    kept = [r for r in kept if r["transfers"] - fewest["transfers"] <= config.ALT_MAX_EXTRA_TRANSFERS]
+    # The fastest route is always kept; the others may have at most one transfer more than the fewest-transfers route.
+    kept = [r for r in kept if r is fastest or r["transfers"] - fewest["transfers"] <= config.ALT_MAX_EXTRA_TRANSFERS]
     fastest["labels"].append("fastest")
-    if fewest in kept:
-        fewest["labels"].append("fewest_transfers")
+    fewest["labels"].append("fewest_transfers")
     for r in kept:
         if not r["labels"]:
             r["labels"].append("alternative")
