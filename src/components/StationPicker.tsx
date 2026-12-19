@@ -1,16 +1,25 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fieldBox } from "../lib/ui";
-import { searchStations, stationName, type Station } from "../lib/api";
+import { LocateFixed } from "lucide-react";
+import { fetchAllStations, searchStations, stationName, type Station } from "../lib/api";
+import { formatDistance, getPosition, LocateError, nearestOpenStation } from "../lib/locate";
 
 type Props = {
   label: string;
   value: Station | null;
   onChange: (station: Station | null) => void;
+  locate?: boolean; // show the "Use my location" button (for the From field)
 };
 
+type Locate =
+  | { kind: "idle" }
+  | { kind: "locating" }
+  | { kind: "found"; station: Station; meters: number }
+  | { kind: "none" | "denied" | "unavailable" | "timeout" | "insecure" | "list" };
+
 // A search box that asks the API for stations 300 ms after you stop typing.
-export default function StationPicker({ label, value, onChange }: Props) {
+export default function StationPicker({ label, value, onChange, locate = false }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === "ar" ? "ar" : "en";
   const listId = useId();
@@ -18,6 +27,7 @@ export default function StationPicker({ label, value, onChange }: Props) {
   const [results, setResults] = useState<Station[]>([]);
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
+  const [loc, setLoc] = useState<Locate>({ kind: "idle" });
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -54,6 +64,23 @@ export default function StationPicker({ label, value, onChange }: Props) {
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
+  // Only runs when the button is tapped. The position stays in this function: it is not sent anywhere,
+  // logged or stored, and the stations are matched here in the browser.
+  const useMyLocation = async () => {
+    setLoc({ kind: "locating" });
+    try {
+      const [pos, stations] = await Promise.all([getPosition(), fetchAllStations(new AbortController().signal)]);
+      const near = nearestOpenStation(pos, stations);
+      if (!near) return setLoc({ kind: "none" });
+      onChange(near.station);
+      setText(stationName(near.station, lang));
+      setOpen(false);
+      setLoc({ kind: "found", station: near.station, meters: near.meters });
+    } catch (error) {
+      setLoc({ kind: error instanceof LocateError ? error.kind : "list" });
+    }
+  };
+
   const pick = (station: Station) => {
     onChange(station);
     setText(stationName(station, lang));
@@ -62,6 +89,17 @@ export default function StationPicker({ label, value, onChange }: Props) {
 
   return (
     <div className="relative" ref={box}>
+      {locate ? (
+        <button
+          type="button"
+          onClick={useMyLocation}
+          disabled={loc.kind === "locating"}
+          className="absolute end-0 top-0 inline-flex items-center gap-1 text-xs text-heading underline-offset-4 hover:underline disabled:opacity-60"
+        >
+          <LocateFixed className="h-3.5 w-3.5" aria-hidden="true" />
+          {loc.kind === "locating" ? t("journey.locate.locating") : t("journey.locate.button")}
+        </button>
+      ) : null}
       <label className="block text-xs text-ink">
         {label}
         <input
@@ -69,6 +107,7 @@ export default function StationPicker({ label, value, onChange }: Props) {
           onChange={(event) => {
             if (value) onChange(null);
             setText(event.target.value);
+            setLoc({ kind: "idle" }); // the old location message no longer applies
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
@@ -81,6 +120,7 @@ export default function StationPicker({ label, value, onChange }: Props) {
           className={`${fieldBox} mt-2`}
         />
       </label>
+      {locate ? <LocateMessage loc={loc} lang={lang} /> : null}
       {open && !value && text.trim() ? (
         <ul
           id={listId}
@@ -115,6 +155,26 @@ export default function StationPicker({ label, value, onChange }: Props) {
           ))}
         </ul>
       ) : null}
+    </div>
+  );
+}
+
+function LocateMessage({ loc, lang }: { loc: Locate; lang: "ar" | "en" }) {
+  const { t } = useTranslation();
+  let text: string | null = null;
+  if (loc.kind === "found") {
+    const lines = loc.station.lines?.map((l) => (lang === "ar" ? l.name_ar || l.name_en : l.name_en || l.name_ar)).join(" · ");
+    text = t("journey.locate.found", {
+      name: stationName(loc.station, lang) + (lines ? ` (${lines})` : ""),
+      distance: formatDistance(loc.meters),
+    });
+  } else if (loc.kind !== "idle" && loc.kind !== "locating") {
+    text = t(`journey.locate.${loc.kind}`);
+  }
+  return (
+    <div className="mt-2 space-y-1 text-[11px] leading-5 text-muted">
+      {text ? <p role={loc.kind === "found" ? "status" : "alert"}>{text}</p> : null}
+      <p>{t("journey.locate.privacy")}</p>
     </div>
   );
 }

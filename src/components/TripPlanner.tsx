@@ -41,7 +41,7 @@ export default function TripPlanner() {
 
           <form onSubmit={submit} className="mt-6">
             <div className="space-y-4">
-              <StationPicker label={t("planner.from")} value={from} onChange={setFrom} />
+              <StationPicker label={t("planner.from")} value={from} onChange={setFrom} locate />
               <div className="flex justify-center">
                 <button
                   type="button"

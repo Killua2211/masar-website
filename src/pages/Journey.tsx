@@ -83,7 +83,7 @@ export default function Journey() {
           <div className="space-y-5">
             <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
               <div className="space-y-4">
-                <StationPicker label={t("journey.from")} value={from} onChange={setFrom} />
+                <StationPicker label={t("journey.from")} value={from} onChange={setFrom} locate />
                 <div className="flex justify-center">
                   <button
                     type="button"

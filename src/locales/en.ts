@@ -211,6 +211,18 @@ export const en = {
     mapError: "The map can't be shown on this device. The route details still work.",
     onBoard: "riding time on board",
     notIncluded: "Waiting at the first station and getting to the station are not included.",
+    locate: {
+      button: "Use my location",
+      locating: "Finding your location...",
+      privacy: "Your location stays on your device and isn't saved.",
+      found: "Nearest station: {{name}}, about {{distance}} away (straight-line, approximate).",
+      none: "No MASAR station near you",
+      denied: "Location permission was denied. Allow it in your browser settings, or type a station.",
+      unavailable: "Your position couldn't be found. Try again, or type a station.",
+      timeout: "Finding your location took too long. Try again, or type a station.",
+      insecure: "Location only works on a secure (https) page. Type a station instead.",
+      list: "Couldn't load the stations. Try again in a moment.",
+    },
     errNotFound: "We couldn't find a way to connect these two stations.",
     errUntimed:
       "We don't have travel times for part of this trip yet, so we can't give you a time. We're still collecting them.",

@@ -10,7 +10,8 @@ export type Station = {
   name_ar: string | null;
   lat: number;
   lon: number;
-  lines?: LineLabel[]; // only in station search results
+  status?: string | null; // "open" for everything the API lists
+  lines?: LineLabel[];
 };
 
 export type Leg = {
@@ -40,6 +41,13 @@ export const apiConfigured = API_URL !== "";
 
 export async function searchStations(q: string, signal: AbortSignal): Promise<Station[]> {
   const res = await fetch(`${API_URL}/stations?q=${encodeURIComponent(q)}`, { signal });
+  if (!res.ok) throw new Error(`stations ${res.status}`);
+  return res.json();
+}
+
+// Every open station (the same list the search uses). Sends nothing about the user.
+export async function fetchAllStations(signal: AbortSignal): Promise<Station[]> {
+  const res = await fetch(`${API_URL}/stations`, { signal });
   if (!res.ok) throw new Error(`stations ${res.status}`);
   return res.json();
 }

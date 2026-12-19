@@ -97,16 +97,22 @@ def health():
 
 
 @app.get("/stations")
-def search_stations(q: str = Query(min_length=1, max_length=100)):
-    """Search by English or Arabic name. Max 20 results."""
-    # Escape % and _ so the user's text is matched literally.
-    like = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+def search_stations(q: str | None = Query(default=None, min_length=1, max_length=100)):
+    """With q: search by English or Arabic name (max 20). Without q: every open station
+    (used by the website to find the station nearest to the user, in the browser)."""
     with get_pool().connection() as conn:
-        stations = conn.execute(
-            """SELECT id, name_en, name_ar, lat, lon FROM stations
-               WHERE status = 'open' AND (name_en ILIKE %s OR name_ar ILIKE %s)
-               ORDER BY name_en NULLS LAST, id LIMIT 20""",
-            (like, like)).fetchall()
+        if q is None:
+            stations = conn.execute(
+                """SELECT id, name_en, name_ar, lat, lon, status FROM stations
+                   WHERE status = 'open' ORDER BY name_en NULLS LAST, id""").fetchall()
+        else:
+            # Escape % and _ so the user's text is matched literally.
+            like = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+            stations = conn.execute(
+                """SELECT id, name_en, name_ar, lat, lon, status FROM stations
+                   WHERE status = 'open' AND (name_en ILIKE %s OR name_ar ILIKE %s)
+                   ORDER BY name_en NULLS LAST, id LIMIT 20""",
+                (like, like)).fetchall()
         # The lines each station is on, so the same name on two lines can be told apart.
         by_station = {}
         if stations:
