@@ -43,8 +43,8 @@ export default function AccountForm({ mode }: Props) {
       } else {
         navigate("/");
       }
-    } catch {
-      setStatus(t("account.errUnreachable"));
+    } catch (e) {
+      setStatus(t(authErrorKey(e as { code?: string; status?: number })));
     } finally {
       setBusy(false);
     }
@@ -59,8 +59,8 @@ export default function AccountForm({ mode }: Props) {
         callbackURL: `${window.location.origin}/`,
       });
       if (error) setStatus(t(authErrorKey(error)));
-    } catch {
-      setStatus(t("account.errUnreachable"));
+    } catch (e) {
+      setStatus(t(authErrorKey(e as { code?: string; status?: number })));
     } finally {
       setBusy(false);
     }

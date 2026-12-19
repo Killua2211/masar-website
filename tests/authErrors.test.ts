@@ -11,5 +11,8 @@ test("wrong password, account exists, not verified, unreachable", () => {
   assert.equal(authErrorKey({ status: 0 }), "account.errUnreachable");
   assert.equal(authErrorKey({ status: 503 }), "account.errUnreachable");
   assert.equal(authErrorKey({ status: 429 }), "account.errTooMany");
+  assert.equal(authErrorKey({ code: "invalid_credentials", status: 401 }), "account.errWrongPassword");
+  assert.equal(authErrorKey({ code: "user_already_exists", status: 422 }), "account.errAccountExists");
+  assert.equal(authErrorKey({ code: "email_not_confirmed", status: 400 }), "account.errNotVerified");
   assert.equal(authErrorKey({ code: "SOMETHING_NEW", status: 400 }), "account.genericError");
 });
