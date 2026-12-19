@@ -307,6 +307,7 @@ function AccessItem({ leg, lang }: { leg: AccessLeg; lang: string }) {
       </p>
       <p className="mt-1 text-xs leading-6 text-muted">{names}</p>
       <p className="mt-1 text-xs leading-5 text-muted">{(l === "ar" ? leg.text_ar : leg.text_en) ?? ""}</p>
+      <p className="mt-1 text-xs leading-5 text-muted">{t("journey.uncoveredNotCounted")}</p>
     </li>
   );
 }

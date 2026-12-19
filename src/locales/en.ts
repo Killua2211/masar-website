@@ -247,6 +247,7 @@ export const en = {
     warnWalkPlain: "Walking times are estimates.",
     privacyPlaces: "Places you search are sent to a search service to find them. Your location isn't saved.",
     attribution: "Map and place data © OpenStreetMap contributors. Place search by Photon, walking routes by openrouteservice.org.",
+    uncoveredNotCounted: "This leg is not included in the total.",
     errNotFound: "We couldn't find a way to connect these two stations.",
     errUntimed:
       "We don't have travel times for part of this trip yet, so we can't give you a time. We're still collecting them.",
