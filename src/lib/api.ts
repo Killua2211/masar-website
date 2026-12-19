@@ -1,5 +1,7 @@
-// Calls to the MASAR API. The address comes from VITE_API_URL.
-const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+// Calls to the MASAR API. The address comes from VITE_API_URL. If the build has none, the public
+// deployed API is used (the address is not a secret). Set VITE_API_URL to point somewhere else.
+const DEFAULT_API_URL = "https://masar-api-nine.vercel.app";
+const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, "");
 
 export type Station = { id: number; name_en: string | null; name_ar: string | null; lat: number; lon: number };
 
