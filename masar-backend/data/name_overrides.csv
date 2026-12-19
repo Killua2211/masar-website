@@ -1,23 +1,45 @@
-osm_id,name_en,reason
-8153781067,Cairo Stadium,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-13691445047,Hesham Barakat,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12206848818,Al Azhar University,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12206826987,7th District,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12206833925,Marshal Ahmed Ismail,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12206732996,Jehan Sadat,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12206762833,Marshal Tantawi,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12206733005,One Ninety,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12206759934,Air Force Hospital,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12206666398,El-Nargus,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12206658463,Investors,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12204816178,Al-Lotus,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12204802781,Golden Square,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12204780997,Biet El-Watan,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12204760500,Al-Fattah al-Aleem Mosque,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12204707793,R1,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-8153887878,R2,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12204710521,Central Business District,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-8153887919,Arts & Culture City,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-8153887924,Government District,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-12204326294,Misr Mosque,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
-9887149546,Justice City,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+osm_id,name_en,name_ar,alias_en,reason
+8153781067,Cairo Stadium,استاد القاهرة,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM; remove 'محطة مونوريل' prefix
+13691445047,Hesham Barakat,هشام بركات,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM; remove 'محطة مونوريل' prefix
+12206848818,Al Azhar University,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12206826987,7th District,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12206833925,Marshal Ahmed Ismail,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12206732996,Jehan Sadat,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12206762833,Marshal Tantawi,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12206733005,One Ninety,وان ناينتي,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM; remove '(1 - 90)' (not part of the station name)
+12206759934,Air Force Hospital,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12206666398,El-Nargus,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12206658463,Investors,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12204816178,Al-Lotus,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12204802781,Golden Square,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12204780997,Biet El-Watan,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12204760500,Al-Fattah al-Aleem Mosque,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12204707793,R1,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+8153887878,R2,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12204710521,Central Business District,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+8153887919,Arts & Culture City,مدينة الفنون والثقافة,,"name chosen by the project team (East Nile monorail list); Arabic name kept from OSM; same Arabic as station 112, no stray space"
+8153887924,Government District,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+12204326294,Misr Mosque,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+9887149546,Justice City,,,name chosen by the project team (East Nile monorail list); Arabic name kept from OSM
+7559205785,El Nozha,النزهة,,"empty English name, Arabic had a 'مترو' prefix; El-Nozha per en.wikipedia Line 3 + List of Cairo Metro stations"
+5348846066,Hadayek El Maadi,حدائق المعادى,,remove 'مترو' prefix
+4979331220,Ezbet en Nakhl,عزبة النخل,,remove 'محطة' prefix
+7559190660,El Haykestep,الهايكستب,,remove 'محطة مترو' prefix
+7559190674,Qubaa,قباء,,remove 'مترو' prefix
+7302135247,Alf Maskan,ألف مسكن,,remove 'subway station' / 'محطة مترو'
+7302135248,Heliopolis,هليوبوليس,,remove 'subway station' / 'محطة مترو'
+5194348150,Attaba,العتبة,,remove 'subway station' / 'محطة مترو'; the line is shown next to the name in the picker
+11495591794,Rod El Farag Axis,محور روض الفرج,,"terminus of Line 3 is Rod El Farag Corridor/Axis (en.wikipedia Line 3, List of Cairo Metro stations)"
+11923472302,Bulaq Al-Dakrour,بولاق الدكرور,,remove 'محطة مترو' prefix
+8953945571,El-Robaiky,الروبيكي,,remove 'محطة' prefix
+9077161277,Sudan,السودان,,empty Arabic; en.wikipedia List of Cairo Metro stations + masrawy.com 2023/4/25
+9077189581,Imbaba,إمبابة,,empty Arabic; en.wikipedia List of Cairo Metro stations + masrawy.com 2023/4/25
+9077189570,Al-Bohy,البوهي,,empty Arabic; en.wikipedia List of Cairo Metro stations + masrawy.com 2023/4/25
+9077391794,Al-Kawmeiah,القومية,,empty Arabic; en.wikipedia List of Cairo Metro stations (القومية) + youm7.com/6287401 headline 'محطة القومية'
+9077274203,Ring Road,الطريق الدائري,,empty Arabic; en.wikipedia List of Cairo Metro stations + masrawy.com 2023/4/25
+9076939028,Massara,مسرة,,spelling per en.wikipedia list
+5344953918,Tora El-Asmant,طرة الأسمنت,,spelling per en.wikipedia list
+5194246943,Kozzika,كوتسيكا,,spelling per en.wikipedia list
+11923472282,Gamet El Dowel,جامعة الدول العربية,,full name per en.wikipedia list
+8953945678,Arts and Culture City,مدينة الفنون والثقافة,,"same Arabic as station 108, no stray space"
+10159228015,New Obour (Al-Maarefa),مدينة المعرفة,Knowledge City,Arabic per ar/en.wikipedia (no official LRT schedule could be read); English name chosen by the project team
