@@ -52,7 +52,8 @@ CREATE TABLE line_stations (
 CREATE TABLE transfers (
     from_station INTEGER NOT NULL REFERENCES stations(id),
     to_station   INTEGER NOT NULL REFERENCES stations(id),
-    walk_min     INTEGER CHECK (walk_min >= 0),  -- may be empty (NULL) until timed in the field
+    walk_min     REAL CHECK (walk_min >= 0),  -- minutes, may have decimals; empty (NULL) until timed
+    time_method  TEXT CHECK (time_method IN ('estimate', 'timetable', 'measured')),  -- NULL when walk_min is NULL
     PRIMARY KEY (from_station, to_station)
 );
 

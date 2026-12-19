@@ -1,17 +1,17 @@
-from_station,to_station,walk_min,source
-19,45,,osm (derived: same name)
-45,19,,osm (derived: same name)
-20,75,,osm (derived: same name)
-75,20,,osm (derived: same name)
-22,48,,osm (derived: same name)
-48,22,,osm (derived: same name)
-41,89,,osm (derived: same name)
-89,41,,osm (derived: same name)
-47,74,,osm (derived: same name)
-74,47,,osm (derived: same name)
-68,90,,"added on team request: Stadium (Metro Line 3) and Cairo Stadium (monorail), 156 m apart, different names"
-90,68,,"added on team request: Stadium (Metro Line 3) and Cairo Stadium (monorail), 156 m apart, different names"
-56,121,,added on team request: interchange confirmed by the Ministry; walk time not measured
-121,56,,added on team request: interchange confirmed by the Ministry; walk time not measured
-108,112,,added on team request: interchange confirmed by the Ministry; walk time not measured
-112,108,,added on team request: interchange confirmed by the Ministry; walk time not measured
+from_station,to_station,walk_min,time_method,source
+19,45,2.8,estimate,osm (derived: same name); walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+45,19,2.8,estimate,osm (derived: same name); walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+20,75,1.2,estimate,osm (derived: same name); walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+75,20,1.2,estimate,osm (derived: same name); walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+22,48,1.8,estimate,osm (derived: same name); walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+48,22,1.8,estimate,osm (derived: same name); walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+41,89,3.0,estimate,osm (derived: same name); walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+89,41,3.0,estimate,osm (derived: same name); walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+47,74,4.8,estimate,osm (derived: same name); walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+74,47,4.8,estimate,osm (derived: same name); walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+68,90,3.5,estimate,"added on team request: Stadium (Metro Line 3) and Cairo Stadium (monorail), 156 m apart, different names; walk time estimated: haversine x 1.3 / 80 m per min + 1 min"
+90,68,3.5,estimate,"added on team request: Stadium (Metro Line 3) and Cairo Stadium (monorail), 156 m apart, different names; walk time estimated: haversine x 1.3 / 80 m per min + 1 min"
+56,121,2.2,estimate,added on team request: interchange confirmed by the Ministry; walk time not measured; walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+121,56,2.2,estimate,added on team request: interchange confirmed by the Ministry; walk time not measured; walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+108,112,11.2,estimate,added on team request: interchange confirmed by the Ministry; walk time not measured; walk time estimated: haversine x 1.3 / 80 m per min + 1 min
+112,108,11.2,estimate,added on team request: interchange confirmed by the Ministry; walk time not measured; walk time estimated: haversine x 1.3 / 80 m per min + 1 min

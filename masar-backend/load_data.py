@@ -66,6 +66,9 @@ def main():
     transfers = read_csv("transfers.csv")
 
     check_references(lines, stations, line_stations, transfers)
+    for i, r in enumerate(transfers, start=2):
+        if (r["walk_min"] is None) != (r["time_method"] is None):
+            fail(f"transfers.csv row {i}: walk_min and time_method must both be filled or both empty")
 
     # status.csv says which lines/stations are open. Anything not listed stays empty (not checked yet).
     status = {(r["kind"], r["id"]): r for r in read_csv("status.csv")}
@@ -96,7 +99,8 @@ def main():
                 " VALUES (%(line_id)s, %(station_id)s, %(seq)s, %(min_from_prev)s, %(time_method)s)",
                 line_stations)
             cur.executemany(
-                "INSERT INTO transfers VALUES (%(from_station)s, %(to_station)s, %(walk_min)s)",
+                "INSERT INTO transfers (from_station, to_station, walk_min, time_method)"
+                " VALUES (%(from_station)s, %(to_station)s, %(walk_min)s, %(time_method)s)",
                 transfers)
 
     print(f"Loaded {len(lines)} lines, {len(stations)} stations, "
