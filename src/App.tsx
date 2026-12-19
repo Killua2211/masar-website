@@ -9,6 +9,8 @@ import Card from "./pages/Card";
 import Tickets from "./pages/Tickets";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
+import PasswordReset from "./pages/PasswordReset";
+import RequireAuth from "./components/RequireAuth";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 
@@ -56,10 +58,12 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/stations" element={<Stations />} />
-          <Route path="/card" element={<Card />} />
-          <Route path="/tickets" element={<Tickets />} />
+          <Route path="/card" element={<RequireAuth><Card /></RequireAuth>} />
+          <Route path="/tickets" element={<RequireAuth><Tickets /></RequireAuth>} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/signup" element={<SignUp />} />
+          <Route path="/forgot-password" element={<PasswordReset mode="request" />} />
+          <Route path="/reset-password" element={<PasswordReset mode="reset" />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route

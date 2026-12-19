@@ -246,6 +246,11 @@ export default function AccountForm({ mode }: Props) {
               />
             </label>
             <p className="text-[11px] leading-5 text-muted">{t("account.passwordHint")}</p>
+            {!isSignUp ? (
+              <Link to="/forgot-password" className="block text-xs text-heading underline underline-offset-4">
+                {t("account.forgotLink")}
+              </Link>
+            ) : null}
 
             {isSignUp ? (
               <label className="block text-xs text-ink">
