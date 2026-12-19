@@ -20,6 +20,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 
 from . import areas as area_search, config, places, plan as planner, routing
@@ -115,6 +116,36 @@ app.add_middleware(
     allow_methods=["GET"],
     allow_headers=["*"],
 )
+
+
+class DbWalkStore:
+    """Walking results shared between server instances, in the walk_cache table (30-day expiry)."""
+
+    @staticmethod
+    def _key(lat1, lon1, lat2, lon2):
+        d = config.WALK_STORE_DECIMALS
+        return round(lat1, d), round(lon1, d), round(lat2, d), round(lon2, d)
+
+    def get(self, lat1, lon1, lat2, lon2):
+        with get_pool().connection() as conn:
+            row = conn.execute(
+                """SELECT distance_m, minutes, geometry FROM walk_cache
+                   WHERE from_lat = %s AND from_lon = %s AND to_lat = %s AND to_lon = %s AND expires_at > now()""",
+                self._key(lat1, lon1, lat2, lon2)).fetchone()
+        return None if row is None else {"distance_m": row["distance_m"], "minutes": float(row["minutes"]), "geometry": row["geometry"]}
+
+    def put(self, lat1, lon1, lat2, lon2, result):
+        with get_pool().connection() as conn:
+            conn.execute(
+                """INSERT INTO walk_cache (from_lat, from_lon, to_lat, to_lon, distance_m, minutes, geometry)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s)
+                   ON CONFLICT (from_lat, from_lon, to_lat, to_lon) DO UPDATE
+                   SET distance_m = EXCLUDED.distance_m, minutes = EXCLUDED.minutes, geometry = EXCLUDED.geometry,
+                       fetched_at = now(), expires_at = now() + interval '30 days'""",
+                (*self._key(lat1, lon1, lat2, lon2), result["distance_m"], result["minutes"], Jsonb(result["geometry"])))
+
+
+places.walk_store = DbWalkStore()
 
 
 @app.get("/health")

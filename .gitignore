@@ -7,3 +7,4 @@ dist
 .freebuff
 .neon
 __pycache__/
+.scratch/

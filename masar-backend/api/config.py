@@ -36,6 +36,13 @@ RATE_LIMITS = {
     "health_db": (6, 60),   # /health/db, which queries the database
 }
 # Words in place labels that the search service writes in an unusual romanization.
+# The same label within this distance is one result; the same name farther apart is a different place.
+PLACE_DEDUPE_M = 300
+
+# Shared walking cache in the database (table walk_cache, see schema notes). Coordinates are rounded to 4 decimals
+# (about 11 m). If the table is missing or the database errors, the shared cache is skipped for this long.
+WALK_STORE_DECIMALS = 4
+WALK_STORE_RETRY_S = 300
 PLACE_LABEL_FIXES = {"Aj Jiza": "Giza"}
 TOO_MANY_EN = "Too many requests. Wait a minute and try again."
 TOO_MANY_AR = "عدد الطلبات كبير جدًا. انتظر دقيقة ثم حاول مرة أخرى."

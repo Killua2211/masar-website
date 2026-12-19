@@ -4,6 +4,7 @@ The key is read from the ORS_API_KEY environment variable and is never returned 
 Results are cached and each IP address is rate limited. Only the standard library is used.
 """
 import json
+import math
 import os
 import threading
 import time
@@ -114,9 +115,16 @@ def search_places(q, lang="en"):
     return places
 
 
+def _metres(lat1, lon1, lat2, lon2):
+    """Straight-line distance in metres (haversine)."""
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 2 * 6371000 * math.asin(math.sqrt(a))
+
+
 def parse_photon(data):
     """Photon GeoJSON -> a short list of {label, lat, lon}. Anything outside Egypt is dropped."""
-    places, seen = [], set()
+    places = []
     for f in (data or {}).get("features", []):
         p, coords = f.get("properties", {}), f.get("geometry", {}).get("coordinates")
         if not coords or p.get("countrycode", "EG") != "EG":
@@ -129,11 +137,12 @@ def parse_photon(data):
         for wrong, right in config.PLACE_LABEL_FIXES.items():
             label = label.replace(wrong, right)
         label = ", ".join(dict.fromkeys(x.strip() for x in label.split(",")))  # "Giza, Giza" after a fix -> "Giza"
-        # The same label twice is one result (the person cannot tell them apart), wherever the points are.
-        key = label.casefold()
-        if key in seen:
+        # The same label within PLACE_DEDUPE_M of an earlier result is the same place. Farther apart it is
+        # another place with the same name, and stays.
+        lat, lon = coords[1], coords[0]
+        if any(q["label"].casefold() == label.casefold() and _metres(lat, lon, q["lat"], q["lon"]) <= config.PLACE_DEDUPE_M
+               for q in places):
             continue
-        seen.add(key)
         places.append({"label": label, "lat": coords[1], "lon": coords[0]})
         if len(places) >= config.SEARCH_LIMIT:
             break
@@ -157,12 +166,36 @@ def _first_line(error, api_key):
     return line.replace(api_key, "[key]")[:160]
 
 
+# Optional shared cache of walking results (set by the API when a database is available). It is best effort:
+# any error, such as the walk_cache table not existing yet, switches it off for WALK_STORE_RETRY_S and the trip
+# is planned as usual from the router.
+walk_store = None
+_store_off_until = 0.0
+
+
+def _store(call, *args):
+    global _store_off_until
+    if walk_store is None or time.monotonic() < _store_off_until:
+        return None
+    try:
+        return getattr(walk_store, call)(*args)
+    except Exception:
+        _store_off_until = time.monotonic() + config.WALK_STORE_RETRY_S
+        return None
+
+
 def walk_route(lat1, lon1, lat2, lon2):
     """Walking route from the router: {distance_m, minutes, geometry}. Raises WalkError."""
+    if os.environ.get("MASAR_FORCE_WALK_FALLBACK") == "1":  # test flag: behave as if the router answered 429
+        raise WalkError("unavailable", 429, "forced for testing")
     key = ("walk", round(lat1, 5), round(lon1, 5), round(lat2, 5), round(lon2, 5))
     cached = cache_get(key)
     if cached is not None:
         return cached
+    stored = _store("get", lat1, lon1, lat2, lon2)
+    if stored is not None:
+        cache_put(key, stored, config.WALK_CACHE_S)
+        return stored
     api_key = os.environ.get("ORS_API_KEY")
     if not api_key:
         raise WalkError("not_configured")
@@ -189,4 +222,5 @@ def walk_route(lat1, lon1, lat2, lon2):
     except (KeyError, IndexError, TypeError):
         raise WalkError("unavailable")
     cache_put(key, result, config.WALK_CACHE_S)
+    _store("put", lat1, lon1, lat2, lon2, result)
     return result
