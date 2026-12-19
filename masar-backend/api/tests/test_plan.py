@@ -125,6 +125,8 @@ def test_a_start_five_km_away_has_an_uncovered_leg_with_no_time(city):
     assert route["eta_is_lower_bound"] is True
     assert route["eta_min"] == route["breakdown"]["masar_min"]  # nothing was added for the uncovered part
     assert first["text_en"].startswith("This part is too far to walk comfortably.") and first["text_ar"]
+    # only the nearest station is used when nothing is walkable, so no padded "alternatives"
+    assert len(result["routes"]) == 1 and result["message"]["code"] == "only_one_route"
 
 
 def test_a_start_twenty_km_away_is_outside_coverage(city):

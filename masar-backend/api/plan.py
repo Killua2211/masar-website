@@ -36,8 +36,11 @@ def _candidates(net, end, spec):
     nearest_m, nearest_id = ranked[0]
     if nearest_m > config.UNCOVERED_MAX_M:
         raise OutsideCoverage(end, spec, routing._station(net, nearest_id), round(nearest_m))
-    limit = config.WALK_MAX_M if nearest_m <= config.WALK_MAX_M else config.UNCOVERED_MAX_M
-    return [(sid, m) for m, sid in ranked if m <= limit][:config.STATIONS_PER_END]
+    if nearest_m > config.WALK_MAX_M:
+        # Nothing is walkable. The untimed "uncovered" leg makes routes from different stations impossible to compare
+        # fairly (a farther station would look cheaper), so only the nearest station is used.
+        return [(nearest_id, nearest_m)]
+    return [(sid, m) for m, sid in ranked if m <= config.WALK_MAX_M][:config.STATIONS_PER_END]
 
 
 def _access_leg(net, role, spec, station_id, straight_m, walker):
