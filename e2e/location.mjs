@@ -73,7 +73,7 @@ const button = (page) => page.getByRole("button", { name: /use my location|اس�
   const { page, ctx } = await open("ar", { latitude: 30.0528, longitude: 31.2495 });
   await button(page).click();
   await page.getByText(/أقرب محطة.*الخط الثالث.*نحو \d+ م/).waitFor({ timeout: 30000 });
-  await page.getByText("يبقى موقعك على جهازك ولا يُحفظ.").waitFor();
+  await page.getByText("يُستخدم موقعك لتخطيط هذه الرحلة فقط. لا يحفظه «مسار».").waitFor();
   console.log("ok  ar: nearest station, line and privacy note in Arabic");
   await ctx.close();
 }

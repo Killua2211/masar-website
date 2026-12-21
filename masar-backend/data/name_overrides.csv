@@ -42,4 +42,4 @@ osm_id,name_en,name_ar,alias_en,reason
 5194246943,Kozzika,كوتسيكا,,spelling per en.wikipedia list
 11923472282,Gamet El Dowel,جامعة الدول العربية,,full name per en.wikipedia list
 8953945678,Arts and Culture City,مدينة الفنون والثقافة,,"same Arabic as station 108, no stray space"
-10159228015,New Obour (Al-Maarefa),مدينة المعرفة,Knowledge City,Arabic per ar/en.wikipedia (no official LRT schedule could be read); English name chosen by the project team
+10159228015,New Obour (Al-Maarefa),"العبور الجديدة (المعرفة)",Knowledge City,"English name chosen by the project team. Arabic name as written in the Ministry of Transport / National Authority for Tunnels LRT schedule reported by Al-Ahram Gate, 2025-10-30: https://gate.ahram.org.eg/News/5314830.aspx (secondary source, not the operator page; replaces the earlier Arabic per ar/en.wikipedia)"
