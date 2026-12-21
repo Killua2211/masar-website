@@ -1,9 +1,9 @@
-id,name_en,name_ar,mode,headway_min,first_train,last_train,line_group,source
-1,Line 1,الخط الأول,metro,,,,Line 1,osm
-2,Line 2,الخط الثاني,metro,,,,Line 2,osm
-3,Line 3 (Adly Mansour - Rod El Farag Axis),الخط الثالث (عدلى منصور - محور روض الفرج),metro,,,,Line 3,osm
-4,Line 3 (Adly Mansour - Cairo University branch),الخط الثالث (عدلى منصور - جامعة القاهرة),metro,,,,Line 3,osm
-5,East Nile Monorail (Stadium - New Capital),خط مونوريل شرق النيل,monorail,,,,East Nile Monorail,osm
-6,LRT (Adly Mansour - Arts and Culture City),القطار الكهربائي الخفيف,lrt,,,,LRT,osm
-7,LRT (Adly Mansour - New Obour (Al-Maarefa) branch),القطار الكهربائي الخفيف,lrt,,,,LRT,osm
-8,West Nile Monorail (planned),,monorail,,,,,https://en.wikipedia.org/wiki/Cairo_Monorail
+id,name_en,name_ar,mode,headway_min,first_train,last_train,line_group,source,headway_source
+1,Line 1,الخط الأول,metro,4,,,Line 1,osm,https://www.cairometro.gov.eg/en/operations/1
+2,Line 2,الخط الثاني,metro,3,,,Line 2,osm,https://www.cairometro.gov.eg/en/operations/2
+3,Line 3 (Adly Mansour - Rod El Farag Axis),الخط الثالث (عدلى منصور - محور روض الفرج),metro,13,,,Line 3,osm,"https://www.mobilitycairo.com/en/travel-information/travel-guide. 13 min = published branch headway (off-peak); at the shared trunk trains run every 6.5 min, so waits there are overstated by about 3 min. Peak: 9 (branch), 4.5 (trunk)."
+4,Line 3 (Adly Mansour - Cairo University branch),الخط الثالث (عدلى منصور - جامعة القاهرة),metro,13,,,Line 3,osm,"https://www.mobilitycairo.com/en/travel-information/travel-guide. 13 min = published branch headway (off-peak); at the shared trunk trains run every 6.5 min, so waits there are overstated by about 3 min. Peak: 9 (branch), 4.5 (trunk)."
+5,East Nile Monorail (Stadium - New Capital),خط مونوريل شرق النيل,monorail,,,,East Nile Monorail,osm,
+6,LRT (Adly Mansour - Arts and Culture City),القطار الكهربائي الخفيف,lrt,,,,LRT,osm,
+7,LRT (Adly Mansour - New Obour (Al-Maarefa) branch),القطار الكهربائي الخفيف,lrt,,,,LRT,osm,
+8,West Nile Monorail (planned),,monorail,,,,,https://en.wikipedia.org/wiki/Cairo_Monorail,

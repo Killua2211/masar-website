@@ -66,6 +66,10 @@ def main():
     transfers = read_csv("transfers.csv")
 
     check_references(lines, stations, line_stations, transfers)
+    for r in lines:
+        r.setdefault("headway_source", None)  # rows appended by older scripts may lack the column
+        if (r["headway_min"] is None) != (r["headway_source"] is None):
+            fail(f"lines.csv line {r['id']}: headway_min and headway_source must both be filled or both empty")
     for i, r in enumerate(transfers, start=2):
         if (r["walk_min"] is None) != (r["time_method"] is None):
             fail(f"transfers.csv row {i}: walk_min and time_method must both be filled or both empty")
@@ -86,9 +90,9 @@ def main():
 
             # 2. Insert parents first, then the tables that point to them.
             cur.executemany(
-                "INSERT INTO lines (id, name_en, name_ar, mode, headway_min, first_train,"
+                "INSERT INTO lines (id, name_en, name_ar, mode, headway_min, headway_source, first_train,"
                 " last_train, line_group, status, status_source) VALUES (%(id)s, %(name_en)s, %(name_ar)s,"
-                " %(mode)s, %(headway_min)s, %(first_train)s, %(last_train)s, %(line_group)s,"
+                " %(mode)s, %(headway_min)s, %(headway_source)s, %(first_train)s, %(last_train)s, %(line_group)s,"
                 " %(status)s, %(status_source)s)", lines)
             cur.executemany(
                 "INSERT INTO stations (id, name_en, name_ar, lat, lon, alias_en, status, status_source)"
