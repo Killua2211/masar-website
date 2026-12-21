@@ -8,6 +8,7 @@ import JourneyMap from "../components/JourneyMap";
 import ErrorBoundary, { MapErrorMessage } from "../components/ErrorBoundary";
 import { btnPrimary } from "../lib/ui";
 import CoverageNote from "../components/CoverageNote";
+import FareLinks from "../components/FareLinks";
 import { cardTimes } from "../lib/cardTimes";
 import { buildSteps } from "../lib/steps";
 import { formatDistance, forgetHandoff, fromNavState, isLowAccuracy, type MineSlot } from "../lib/locate";
@@ -291,6 +292,7 @@ function RouteCard({
       ) : null}
 
       <StepList route={route} lang={lang} mine={mine} />
+      <FareLinks className="mt-4 border-t border-line pt-3" />
     </article>
   );
 }

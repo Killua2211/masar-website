@@ -107,6 +107,11 @@ export const en = {
     goHome: "Go home",
     tooManyRequests: "Too many requests. Wait a minute and try again.",
   },
+  fares: {
+    check: "Check current fares with the operator:",
+    metro: "Cairo Metro",
+    mobility: "Mobility Cairo (Line 3 and LRT)",
+  },
   stations: {
     eyebrow: "Stations & lines",
     title: "Lines and stations in the MASAR network.",

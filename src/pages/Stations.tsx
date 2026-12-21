@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import FareLinks from "../components/FareLinks";
 import PageHero from "../components/PageHero";
 import {
   apiConfigured,
@@ -123,6 +124,7 @@ export default function Stations() {
         <Link to="/journey" className="mt-6 inline-block text-sm text-heading underline underline-offset-4">
           {t("stations.planFrom")}
         </Link>
+        <FareLinks className="mt-4 max-w-3xl" />
       </section>
     </>
   );

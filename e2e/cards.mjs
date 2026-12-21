@@ -38,6 +38,9 @@ for (const lang of ["en", "ar"]) {
   assert.ok(lang === "ar" ? /ركب .*محط|اركب .*محط/.test(text) : /Ride \d+ stops?, about \d+ min\. Get off at /.test(text), "no ride step");
   assert.ok(lang === "ar" ? /الخط (الأول|الثاني|الثالث)/.test(text) && !/Line [123]/.test(text) : /Line [123]/.test(text), "line names are not in the page language");
   const stopsList = card.getByRole("button", { name: lang === "ar" ? /عرض كل المحطات/ : /show all stops/i });
+  const fares = await card.getByRole("link").evaluateAll((as) => as.map((a) => a.href));
+  assert.deepEqual(fares, ["https://www.cairometro.gov.eg/en/bookings/4", "https://www.mobilitycairo.com/en/tickets/choose-your-ticket"], "fare links under the card");
+  assert.ok(!/\d+\s*(LE|EGP|جنيه)/.test(text), "no prices on the card");
   await stopsList.click();
   assert.ok((await card.getByRole("listitem").count()) > 6, "the stops did not open");
   if (SHOTS) await card.screenshot({ path: `${SHOTS}/card-2transfers-${lang}.png` });
