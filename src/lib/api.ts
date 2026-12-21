@@ -15,9 +15,12 @@ export type Station = {
 };
 
 // A searched place (not a station). Stations always have a numeric id.
-export type Place = { place: true; label: string; lat: number; lon: number };
+// "mine" marks the user's own position ("Your location"). It lives only in component state for the current trip.
+export type Place = { place: true; label: string; lat: number; lon: number; mine?: { accuracy_m: number } };
 export type Point = Station | Place;
 export const isPlace = (p: Point): p is Place => "place" in p;
+export const isMine = (p: Point | null | undefined): p is Place & { mine: { accuracy_m: number } } =>
+  !!p && isPlace(p) && !!p.mine;
 
 type MapPoint = { lat: number; lon: number; label?: string | null };
 type StationRef = Pick<Station, "id" | "name_en" | "name_ar" | "lat" | "lon">;

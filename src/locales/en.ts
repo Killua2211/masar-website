@@ -220,10 +220,11 @@ export const en = {
     notIncluded: "Waiting at the first station and getting to the station are not included.",
     waitEstimate: "Waiting time at changes is a typical estimate and varies by time of day.",
     locate: {
-      button: "Use my location",
+      yourLocation: "Your location",
+      clear: "Remove your location",
+      lowAccuracy: "Your location is accurate only to about {{distance}}, so the walk to the station may be off.",
       locating: "Finding your location...",
       privacy: "Your location is used only to plan this trip. MASAR doesn't save it.",
-      found: "Nearest station: {{name}}, about {{distance}} away (straight-line, approximate).",
       none: "No MASAR station near you",
       denied: "Location permission was denied. Allow it in your browser settings, or type a station.",
       unavailable: "Your position couldn't be found. Try again, or type a station.",

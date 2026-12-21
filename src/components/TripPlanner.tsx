@@ -5,7 +5,8 @@ import { Link, useNavigate } from "react-router-dom";
 import MapPanel from "./MapPanel";
 import StationPicker from "./StationPicker";
 import CoverageNote from "./CoverageNote";
-import { apiConfigured, type Point } from "../lib/api";
+import { apiConfigured, isMine, type Point } from "../lib/api";
+import { toNavState } from "../lib/locate";
 
 export default function TripPlanner() {
   const { t } = useTranslation();
@@ -26,7 +27,8 @@ export default function TripPlanner() {
       setMessage(t("planner.pickBoth"));
       return;
     }
-    navigate("/journey", { state: { from, to } });
+    // "Your location" is passed in memory, not in the history state (see lib/locate.ts).
+    navigate("/journey", { state: { from: toNavState(from, "from"), to: toNavState(to, "to") } });
   };
 
   return (
@@ -42,7 +44,7 @@ export default function TripPlanner() {
 
           <form onSubmit={submit} className="mt-6">
             <div className="space-y-4">
-              <StationPicker label={t("planner.from")} value={from} onChange={setFrom} locate />
+              <StationPicker label={t("planner.from")} value={from} onChange={setFrom} showPrivacy otherIsMine={isMine(to)} />
               <div className="flex justify-center">
                 <button
                   type="button"
@@ -61,7 +63,7 @@ export default function TripPlanner() {
                   </svg>
                 </button>
               </div>
-              <StationPicker label={t("planner.to")} value={to} onChange={setTo} />
+              <StationPicker label={t("planner.to")} value={to} onChange={setTo} otherIsMine={isMine(from)} />
             </div>
 
             <button

@@ -6,7 +6,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { useTranslation } from "react-i18next";
 import { MapErrorMessage } from "./ErrorBoundary";
-import { isAccess, stationName, type Outside, type RouteOption } from "../lib/api";
+import { isAccess, stationName, type Outside, type Place, type RouteOption } from "../lib/api";
+import { circleRing } from "../lib/locate";
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -14,9 +15,11 @@ maplibregl.setWorkerUrl(workerUrl);
 const LEG_COLORS = ["#4D1C31", "#AA864A"];
 const OUTLINE = "#211916";
 const CAIRO: [number, number] = [31.2357, 30.0444];
+const BLUE = "#1A73E8"; // the "Your location" dot, as on a map app
+type Mine = { from: Place | null; to: Place | null };
 
 // fill: take the height of the parent (the home page overview) instead of the journey page height.
-export default function JourneyMap({ route, outside = null, fill = false }: { route: RouteOption | null; outside?: Outside | null; fill?: boolean }) {
+export default function JourneyMap({ route, outside = null, fill = false, mine = null }: { route: RouteOption | null; outside?: Outside | null; fill?: boolean; mine?: Mine | null }) {
   const { i18n } = useTranslation();
   const lang = i18n.language === "ar" ? "ar" : "en";
   const container = useRef<HTMLDivElement>(null);
@@ -53,6 +56,10 @@ export default function JourneyMap({ route, outside = null, fill = false }: { ro
     map.on("load", () => {
       map.addSource("legs", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addSource("stops", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addSource("me", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      // "Your location": the accuracy area (translucent), then the blue dot with a white ring.
+      map.addLayer({ id: "me-area", type: "fill", source: "me", filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": BLUE, "fill-opacity": 0.15 } });
+      map.addLayer({ id: "me-area-line", type: "line", source: "me", filter: ["==", ["geometry-type"], "Polygon"], paint: { "line-color": BLUE, "line-opacity": 0.4, "line-width": 1 } });
       map.addLayer({
         id: "legs",
         type: "line",
@@ -80,6 +87,13 @@ export default function JourneyMap({ route, outside = null, fill = false }: { ro
           "circle-stroke-color": OUTLINE,
           "circle-stroke-width": 2,
         },
+      });
+      map.addLayer({
+        id: "me-dot",
+        type: "circle",
+        source: "me",
+        filter: ["==", ["geometry-type"], "Point"],
+        paint: { "circle-radius": 8, "circle-color": BLUE, "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 3 },
       });
       map.on("click", "stops", (event) => {
         const feature = event.features?.[0];
@@ -110,6 +124,16 @@ export default function JourneyMap({ route, outside = null, fill = false }: { ro
     const bounds = new maplibregl.LngLatBounds();
     const legFeatures: Feature[] = [];
     const stopFeatures: Feature[] = [];
+    const meFeatures: Feature[] = [];
+    // The person's own position is drawn as the blue dot with its accuracy area, not as a pin.
+    const addMine = (place: Place) => {
+      bounds.extend([place.lon, place.lat]);
+      meFeatures.push({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [place.lon, place.lat] } });
+      const radius = place.mine?.accuracy_m ?? 0;
+      if (radius > 0) {
+        meFeatures.push({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [circleRing(place.lon, place.lat, radius)] } });
+      }
+    };
 
     labelMarkers.current.forEach((m) => m.remove());
     labelMarkers.current = [];
@@ -151,7 +175,9 @@ export default function JourneyMap({ route, outside = null, fill = false }: { ro
           );
         }
         const point = "id" in a ? b : a; // the searched place is the end that is not a station
-        addPin(point.lon, point.lat, ("label" in point && point.label) || "");
+        const own = leg.role === "access" ? mine?.from : mine?.to;
+        if (own) addMine(own);
+        else addPin(point.lon, point.lat, ("label" in point && point.label) || "");
         return;
       }
       const points = leg.stations.filter((s) => s.lat != null && s.lon != null);
@@ -176,7 +202,9 @@ export default function JourneyMap({ route, outside = null, fill = false }: { ro
 
     // Outside coverage: only the pin and the nearest open station, no route line.
     if (outside) {
-      addPin(outside.point.lon, outside.point.lat, outside.point.label ?? "");
+      const own = outside.end === "from" ? mine?.from : mine?.to;
+      if (own) addMine(own);
+      else addPin(outside.point.lon, outside.point.lat, outside.point.label ?? "");
       bounds.extend([outside.nearest.lon, outside.nearest.lat]);
       stopFeatures.push({
         type: "Feature",
@@ -187,8 +215,9 @@ export default function JourneyMap({ route, outside = null, fill = false }: { ro
 
     legsSource.setData({ type: "FeatureCollection", features: legFeatures });
     stopsSource.setData({ type: "FeatureCollection", features: stopFeatures });
+    (map.getSource("me") as maplibregl.GeoJSONSource).setData({ type: "FeatureCollection", features: meFeatures });
     if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 48, maxZoom: outside ? 9 : 14, duration: 600 });
-  }, [route, outside, ready, lang]);
+  }, [route, outside, mine, ready, lang]);
 
   if (failed) return <MapErrorMessage />;
   return (

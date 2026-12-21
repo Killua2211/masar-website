@@ -8,14 +8,16 @@ import JourneyMap from "../components/JourneyMap";
 import ErrorBoundary, { MapErrorMessage } from "../components/ErrorBoundary";
 import { btnPrimary } from "../lib/ui";
 import CoverageNote from "../components/CoverageNote";
-import { formatDistance } from "../lib/locate";
+import { formatDistance, forgetHandoff, fromNavState, isLowAccuracy, type MineSlot } from "../lib/locate";
 import {
   apiConfigured,
   isAccess,
+  isMine,
   planRoute,
   stationName,
   type AccessLeg,
   type PlanResult,
+  type Place,
   type Point,
   type RouteOption,
 } from "../lib/api";
@@ -30,17 +32,22 @@ export default function Journey() {
   const [result, setResult] = useState<PlanResult | null>(null);
   const [selected, setSelected] = useState(0);
   const controller = useRef<AbortController | null>(null);
-  const arrived = useLocation().state as { from?: Point; to?: Point } | null;
+  // The trip that was planned: "Your location" ends, kept apart so the map, the cards and the notes still match
+  // after the fields change or swap. In component state only; gone when the page closes.
+  const [plannedMine, setPlannedMine] = useState<{ from: Place | null; to: Place | null }>({ from: null, to: null });
+  const arrived = useLocation().state as { from?: Point | MineSlot; to?: Point | MineSlot } | null;
 
   useEffect(() => () => controller.current?.abort(), []);
 
   // Coming from the home page planner: fill both boxes and plan straight away.
   useEffect(() => {
-    if (arrived?.from && arrived?.to && apiConfigured) {
-      setFrom(arrived.from);
-      setTo(arrived.to);
-      void plan(arrived.from, arrived.to);
-    }
+    // "Your location" is not in the history state; it waits in memory (see lib/locate.ts). After a reload it is gone.
+    const start = fromNavState(arrived?.from, "from");
+    const end = fromNavState(arrived?.to, "to");
+    if (start) setFrom(start);
+    if (end) setTo(end);
+    if (start && end && apiConfigured) void plan(start, end);
+    setTimeout(forgetHandoff, 0); // read twice in development (React strict mode), then dropped
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -52,6 +59,7 @@ export default function Journey() {
     setSlow(false);
     setResult(null);
     setSelected(0);
+    setPlannedMine({ from: isMine(start) ? start : null, to: isMine(end) ? end : null });
     // The free server sleeps when idle, so the first call can take a while.
     const slowTimer = setTimeout(() => setSlow(true), 4000);
     try {
@@ -87,7 +95,7 @@ export default function Journey() {
           <div className="space-y-5">
             <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
               <div className="space-y-4">
-                <StationPicker label={t("journey.from")} value={from} onChange={setFrom} locate />
+                <StationPicker label={t("journey.from")} value={from} onChange={setFrom} showPrivacy otherIsMine={isMine(to)} />
                 <div className="flex justify-center">
                   <button
                     type="button"
@@ -98,7 +106,7 @@ export default function Journey() {
                     <ArrowUpDown className="h-4 w-4" />
                   </button>
                 </div>
-                <StationPicker label={t("journey.to")} value={to} onChange={setTo} />
+                <StationPicker label={t("journey.to")} value={to} onChange={setTo} otherIsMine={isMine(from)} />
               </div>
               <button
                 type="button"
@@ -131,6 +139,7 @@ export default function Journey() {
                   similar={!firm && index < 2}
                   onSelect={() => setSelected(index)}
                   lang={lang}
+                  mine={plannedMine}
                 />
               ))}
             </div>
@@ -139,6 +148,7 @@ export default function Journey() {
           <ErrorBoundary fallback={<MapErrorMessage />}>
             <JourneyMap
               route={routes[selected] ?? null}
+              mine={plannedMine}
               outside={result && !result.ok && result.kind === "outside" ? result.outside ?? null : null}
             />
           </ErrorBoundary>
@@ -201,12 +211,14 @@ function RouteCard({
   similar,
   onSelect,
   lang,
+  mine,
 }: {
   route: RouteOption;
   selected: boolean;
   similar: boolean;
   onSelect: () => void;
   lang: string;
+  mine: { from: Place | null; to: Place | null };
 }) {
   const { t } = useTranslation();
   // When two options are within a minute the ranking is not firm, so "Fastest" is not claimed. "Fewest transfers"
@@ -215,6 +227,7 @@ function RouteCard({
     ? [t("journey.label.similar"), ...(route.labels.includes("fewest_transfers") ? [t("journey.label.fewest_transfers")] : [])].join(" · ")
     : route.labels.map((l) => t(`journey.label.${l}`)).join(" · ");
   const warnings = [...new Set(route.warnings.map((w) => plainWarning(w, t)))];
+  const worstAccuracy = Math.max(mine.from?.mine?.accuracy_m ?? 0, mine.to?.mine?.accuracy_m ?? 0);
   const uncoveredRoles = new Set(route.legs.filter(isAccess).filter((l) => l.type === "uncovered").map((l) => l.role));
 
   return (
@@ -245,6 +258,11 @@ function RouteCard({
       </button>
 
       <p className="mt-2 text-xs leading-5 text-muted">{t("journey.notIncluded")}</p>
+      {isLowAccuracy(worstAccuracy) ? (
+        <p className="mt-1 text-xs leading-5 text-muted">
+          {t("journey.locate.lowAccuracy", { distance: formatDistance(worstAccuracy, lang === "ar" ? "ar" : "en") })}
+        </p>
+      ) : null}
       {route.legs.some((l) => !isAccess(l) && l.change_from_previous?.wait_min != null) ? (
         <p className="mt-1 text-xs leading-5 text-muted">{t("journey.waitEstimate")}</p>
       ) : null}
@@ -260,7 +278,7 @@ function RouteCard({
       <ol className="mt-4 space-y-4">
         {route.legs.map((leg, i) =>
           isAccess(leg) ? (
-            <AccessItem key={i} leg={leg} lang={lang} />
+            <AccessItem key={i} leg={leg} lang={lang} isMine={leg.role === "access" ? !!mine.from : !!mine.to} />
           ) : (
             <li key={i} className="border-s-2 border-gold ps-3">
               {leg.change_from_previous?.type === "transfer" ? (
@@ -288,12 +306,12 @@ function RouteCard({
 }
 
 // The walk or the "not covered" part between a searched place and a station.
-function AccessItem({ leg, lang }: { leg: AccessLeg; lang: string }) {
+function AccessItem({ leg, lang, isMine }: { leg: AccessLeg; lang: string; isMine: boolean }) {
   const { t } = useTranslation();
   const l = lang === "ar" ? "ar" : "en";
   const place = leg.role === "access" ? leg.from : leg.to;
   const station = leg.role === "access" ? leg.to : leg.from;
-  const placeName = "id" in place ? stationName(place, lang) : (place.label ?? "");
+  const placeName = "id" in place ? stationName(place, lang) : isMine ? t("journey.locate.yourLocation") : (place.label ?? "");
   const stationLabel = "id" in station ? stationName(station, lang) : "";
   const names = leg.role === "access" ? `${placeName} → ${stationLabel}` : `${stationLabel} → ${placeName}`;
   if (leg.type === "walk") {
