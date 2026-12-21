@@ -85,7 +85,7 @@ for (const lang of ["en", "ar"]) {
   const { page, ctx } = await open("en", ATTABA);
   await fromBox(page).focus();
   await page.keyboard.press("ArrowDown");
-  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Your location");
+  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === "Your location");
   await page.keyboard.press("Enter");
   await chipOf(page, "en").waitFor({ timeout: 30000 });
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("role")), "group");
@@ -185,6 +185,45 @@ for (const [lang, text] of [["en", /accurate only to about 3\.0 km/i], ["ar", /Ø
   await page.reload({ waitUntil: "load" });
   assert.equal(await chipOf(page, "en").count(), 0, "the position survived a reload");
   console.log("ok  home planner: handed over in memory, gone after a reload");
+  await ctx.close();
+}
+// 10. Dark theme: the row, the chip and the remove button stay readable (contrast of at least 4.5:1 for text,
+// 3:1 for the blue dot against its surroundings), in both languages.
+for (const lang of ["en", "ar"]) {
+  const { page, ctx } = await open(lang, ATTABA);
+  await page.addInitScript(() => localStorage.setItem("masar-theme", "dark"));
+  await page.reload({ waitUntil: "load" });
+  assert.equal(await page.evaluate(() => document.documentElement.classList.contains("dark")), true, "dark theme is not on");
+  const contrast = (el) => el.evaluate((node) => {
+    const parse = (c) => c.match(/[\d.]+/g).map(Number);
+    const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const bg = (n) => { for (; n; n = n.parentElement) { const c = parse(getComputedStyle(n).backgroundColor); if (c.length < 4 || c[3] > 0.5) return c.slice(0, 3); } return [0, 0, 0]; };
+    const a = lum(parse(getComputedStyle(node).color).slice(0, 3)), b = lum(bg(node));
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  });
+  await fromBox(page).focus();
+  const row = rowOf(page, lang);
+  await row.waitFor();
+  const rowRatio = await contrast(row);
+  assert.ok(rowRatio >= 4.5, `${lang} dark: the row text contrast is ${rowRatio.toFixed(2)}`);
+  const dotRatio = await row.locator("span").first().evaluate((dot) => {
+    const parse = (c) => c.match(/[\d.]+/g).map(Number);
+    const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+    let n = dot.parentElement, bg = [0, 0, 0];
+    for (; n; n = n.parentElement) { const c = parse(getComputedStyle(n).backgroundColor); if (c.length < 4 || c[3] > 0.5) { bg = c.slice(0, 3); break; } }
+    const a = lum(parse(getComputedStyle(dot).backgroundColor).slice(0, 3)), b = lum(bg);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  });
+  assert.ok(dotRatio >= 3, `${lang} dark: the blue dot contrast is ${dotRatio.toFixed(2)}`);
+  await row.click();
+  const chip = chipOf(page, lang);
+  await chip.waitFor({ timeout: 30000 });
+  const chipRatio = await contrast(chip.locator("span").nth(1));
+  assert.ok(chipRatio >= 4.5, `${lang} dark: the chip text contrast is ${chipRatio.toFixed(2)}`);
+  const xRatio = await contrast(chip.getByRole("button"));
+  assert.ok(xRatio >= 3, `${lang} dark: the remove button contrast is ${xRatio.toFixed(2)}`);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/dark-chip-${lang}.png` });
+  console.log(`ok  ${lang}: dark theme, row ${rowRatio.toFixed(1)}:1, dot ${dotRatio.toFixed(1)}:1, chip ${chipRatio.toFixed(1)}:1, remove ${xRatio.toFixed(1)}:1`);
   await ctx.close();
 }
 await browser.close();

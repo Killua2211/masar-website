@@ -63,6 +63,7 @@ export type RouteOption = {
   lower_bound_reasons?: string[];
   transfers: number;
   warnings: string[];
+  breakdown?: { walk_min: number; masar_min: number; uncovered_legs: number }; // walk_min: to and from the stations only
   legs: Leg[];
   stations?: StationRef[];
 };

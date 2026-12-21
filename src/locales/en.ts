@@ -184,7 +184,7 @@ export const en = {
   },
   journey: {
     eyebrow: "Journey planner",
-    title: "Plan a journey by metro, monorail and more.",
+    title: "Plan a journey by metro, monorail and light rail.",
     intro: "Pick where you start and where you are going. We show up to three ways to get there.",
     from: "From",
     to: "To",
@@ -218,6 +218,11 @@ export const en = {
     mapError: "The map can't be shown on this device. The route details still work.",
     onBoard: "riding time on board",
     notIncluded: "Waiting at the first station and getting to the station are not included.",
+    notIncludedDoor: "Waiting at the first station is not included.",
+    doorCovers: "rides and walks, waiting not included",
+    doorCoversWaits: "rides, walks and waiting at changes; waiting at the first station not included",
+    breakdownDoor: "Riding {{ride}} min · walking {{walk}} min",
+    breakdownDoorWait: "Riding {{ride}} min · walking {{walk}} min · waiting at changes {{wait}} min",
     waitEstimate: "Waiting time at changes is a typical estimate and varies by time of day.",
     locate: {
       yourLocation: "Your location",
@@ -236,6 +241,7 @@ export const en = {
     coverageUncovered: "Not covered by MASAR",
     walkLeg: "Walk {{minutes}} min ({{distance}})",
     walkLegEstimate: "estimate",
+    walkLegRoute: "walking route",
     uncoveredLeg: "{{distance}} straight-line, no time shown",
     breakdown: "Walking {{walk}} min · on MASAR {{masar}} min",
     explainToStation: "On MASAR and walking, not including getting to the station (not covered).",

@@ -8,6 +8,7 @@ import JourneyMap from "../components/JourneyMap";
 import ErrorBoundary, { MapErrorMessage } from "../components/ErrorBoundary";
 import { btnPrimary } from "../lib/ui";
 import CoverageNote from "../components/CoverageNote";
+import { cardTimes } from "../lib/cardTimes";
 import { formatDistance, forgetHandoff, fromNavState, isLowAccuracy, type MineSlot } from "../lib/locate";
 import {
   apiConfigured,
@@ -226,7 +227,9 @@ function RouteCard({
   const labels = similar
     ? [t("journey.label.similar"), ...(route.labels.includes("fewest_transfers") ? [t("journey.label.fewest_transfers")] : [])].join(" · ")
     : route.labels.map((l) => t(`journey.label.${l}`)).join(" · ");
-  const warnings = [...new Set(route.warnings.map((w) => plainWarning(w, t)))];
+  // "Walking times are estimates" is dropped: each walk leg says itself whether it is a walking route or an estimate.
+  const warnings = [...new Set(route.warnings.filter((w) => !w.startsWith("Walking times are estimates")).map((w) => plainWarning(w, t)))];
+  const times = cardTimes(route);
   const worstAccuracy = Math.max(mine.from?.mine?.accuracy_m ?? 0, mine.to?.mine?.accuracy_m ?? 0);
   const uncoveredRoles = new Set(route.legs.filter(isAccess).filter((l) => l.type === "uncovered").map((l) => l.role));
 
@@ -251,13 +254,24 @@ function RouteCard({
             {t(uncoveredRoles.size === 2 ? "journey.explainBoth" : uncoveredRoles.has("access") ? "journey.explainToStation" : "journey.explainFromStation")}
           </p>
         ) : null}
-        <p className="mt-1 text-xs text-muted">
-          {t("journey.onBoard")}
-          {route.eta_is_lower_bound ? ` · ${t("journey.waitNotIncluded")}` : ""}
-        </p>
+        {times.doorToDoor ? (
+          <>
+            <p className="mt-1 text-xs text-muted">
+              {t(times.wait > 0 && !route.eta_is_lower_bound ? "journey.doorCoversWaits" : "journey.doorCovers")}
+            </p>
+            <p className="mt-1 text-xs text-muted">
+              {t(times.wait > 0 ? "journey.breakdownDoorWait" : "journey.breakdownDoor", { ride: times.ride, walk: times.walk, wait: times.wait })}
+            </p>
+          </>
+        ) : (
+          <p className="mt-1 text-xs text-muted">
+            {t("journey.onBoard")}
+            {route.eta_is_lower_bound ? ` · ${t("journey.waitNotIncluded")}` : ""}
+          </p>
+        )}
       </button>
 
-      <p className="mt-2 text-xs leading-5 text-muted">{t("journey.notIncluded")}</p>
+      <p className="mt-2 text-xs leading-5 text-muted">{t(times.doorToDoor ? "journey.notIncludedDoor" : "journey.notIncluded")}</p>
       {isLowAccuracy(worstAccuracy) ? (
         <p className="mt-1 text-xs leading-5 text-muted">
           {t("journey.locate.lowAccuracy", { distance: formatDistance(worstAccuracy, lang === "ar" ? "ar" : "en") })}
@@ -320,7 +334,7 @@ function AccessItem({ leg, lang, isMine }: { leg: AccessLeg; lang: string; isMin
         <p className="text-sm font-medium text-heading">
           {t("journey.walkLeg", { minutes: leg.minutes, distance: formatDistance(leg.distance_m, l) })}
           <span className="ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] font-normal text-muted">
-            {t("journey.walkLegEstimate")}
+            {t(leg.estimated_from_distance ? "journey.walkLegEstimate" : "journey.walkLegRoute")}
           </span>
         </p>
         <p className="mt-1 text-xs leading-6 text-muted">{names}</p>
