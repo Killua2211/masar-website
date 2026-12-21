@@ -1,4 +1,5 @@
 """Route card details: Arabic line names, place-label fixes and duplicates, the raised limits."""
+import pytest
 from api import config, places, routing
 from api.tests.test_plan import city  # noqa: F401  (the small fake city)
 
@@ -49,3 +50,41 @@ def test_route_legs_carry_the_arabic_line_name(city):  # noqa: F811
 def test_the_raised_limits():
     assert config.RATE_LIMITS["plan"] == (60, 60)
     assert config.RATE_LIMITS["places"] == (90, 60)
+
+
+def _feature(name, key, value, kind="house", lon=31.2, lat=30.0):
+    return {"geometry": {"coordinates": [lon, lat]},
+            "properties": {"name": name, "countrycode": "EG", "city": "Cairo", "osm_key": key, "osm_value": value, "type": kind}}
+
+
+@pytest.mark.parametrize("key,value", [
+    ("place", "suburb"), ("place", "neighbourhood"), ("place", "square"), ("railway", "station"), ("railway", "stop"),
+    ("building", "train_station"), ("amenity", "university"), ("amenity", "hospital"), ("tourism", "attraction"),
+    ("tourism", "museum"), ("historic", "monument"), ("man_made", "tower"), ("leisure", "park"), ("shop", "mall"),
+    ("highway", "primary"), ("aeroway", "aerodrome")])
+def test_useful_destinations_are_kept(key, value):
+    assert len(places.parse_photon({"features": [_feature("X", key, value)]})) == 1
+
+
+@pytest.mark.parametrize("key,value", [
+    ("natural", "tree"), ("shop", "camera"), ("shop", "supermarket"), ("shop", "ticket"), ("amenity", "cafe"),
+    ("amenity", "restaurant"), ("amenity", "parking"), ("amenity", "police"), ("building", "yes"),
+    ("building", "residential"), ("railway", "platform"), ("highway", "footway"), ("tourism", "viewpoint"),
+    ("office", "insurance")])
+def test_trees_single_shops_and_clutter_are_dropped(key, value):
+    assert places.parse_photon({"features": [_feature("X", key, value)]}) == []
+
+
+def test_a_result_with_no_osm_tag_is_kept_and_an_address_is_kept():
+    assert len(places.parse_photon({"features": [{"geometry": {"coordinates": [31, 30]}, "properties": {"name": "A"}}]})) == 1
+    assert len(places.parse_photon({"features": [_feature("12 Road", "place", "house")]})) == 1
+
+
+def test_the_search_asks_photon_for_the_ui_language(monkeypatch):
+    seen = []
+    monkeypatch.setattr(places, "_fetch_json", lambda request: seen.append(request.full_url) or {"features": []})
+    places._cache.clear()
+    places.search_places("Zamalek", "en")
+    places.search_places("الزمالك", "ar")
+    assert "lang=en" in seen[0]
+    assert "lang=" not in seen[1]  # Photon has no Arabic: it answers with the local (Arabic) names

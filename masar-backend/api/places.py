@@ -101,7 +101,7 @@ def search_places(q, lang="en"):
         return cached
     west, south, east, north = config.EGYPT_BBOX
     params = urllib.parse.urlencode({
-        "q": q, "limit": config.SEARCH_LIMIT * 2, "bbox": f"{west},{south},{east},{north}",
+        "q": q, "limit": config.SEARCH_LIMIT * 3, "bbox": f"{west},{south},{east},{north}",
         "lat": config.CAIRO_LAT, "lon": config.CAIRO_LON, "location_bias_scale": 0.3})
     if lang:
         params += "&lang=" + lang
@@ -122,12 +122,23 @@ def _metres(lat1, lon1, lat2, lon2):
     return 2 * 6371000 * math.asin(math.sqrt(a))
 
 
+def is_useful_place(props):
+    """True for a destination worth offering (see config.PLACE_ALLOW). A house number address is kept: it has no
+    OSM tag of its own that says it is a shop or a tree."""
+    key, value = props.get("osm_key"), props.get("osm_value")
+    if key is None:
+        return True
+    if key == "place" and value == "house":
+        return True
+    return value in config.PLACE_ALLOW.get(key, ())
+
+
 def parse_photon(data):
     """Photon GeoJSON -> a short list of {label, lat, lon}. Anything outside Egypt is dropped."""
     places = []
     for f in (data or {}).get("features", []):
         p, coords = f.get("properties", {}), f.get("geometry", {}).get("coordinates")
-        if not coords or p.get("countrycode", "EG") != "EG":
+        if not coords or p.get("countrycode", "EG") != "EG" or not is_useful_place(p):
             continue
         name = p.get("name") or " ".join(x for x in (p.get("housenumber"), p.get("street")) if x)
         if not name:
@@ -189,8 +200,10 @@ def walk_route(lat1, lon1, lat2, lon2, cache=False):
 
     Privacy: with cache=False (the default) nothing about these coordinates is kept after the call, neither in
     memory nor in the walk_cache table. Only a walk between two stations may pass cache=True."""
-    if os.environ.get("MASAR_FORCE_WALK_FALLBACK") == "1":  # test flag: behave as if the router answered 429
-        raise WalkError("unavailable", 429, "forced for testing")
+    # Test flag: behave as if the router refused. "1" or "429": rate limited; "401" or "403": key refused or revoked.
+    forced = os.environ.get("MASAR_FORCE_WALK_FALLBACK")
+    if forced in ("1", "401", "403", "429"):
+        raise WalkError("unavailable", 429 if forced == "1" else int(forced), "forced for testing")
     key = ("walk", round(lat1, 5), round(lon1, 5), round(lat2, 5), round(lon2, 5))
     if cache:
         cached = cache_get(key)
@@ -210,7 +223,9 @@ def walk_route(lat1, lon1, lat2, lon2, cache=False):
         data = _fetch_json(request)
     except urllib.error.HTTPError as e:
         _remember_limits(e.headers)
-        # 404 / 2010: no walkable road near one of the points. Other codes: the service is unhappy.
+        # 404 / 2010: no walkable road near one of the points. 429 (busy), 401 and 403 (key refused or revoked) and
+        # every other code: the service can't help, so the planner falls back to a distance estimate. The request is
+        # made once and never retried: a refused key will not start working a second later.
         raise WalkError("no_route" if e.code in (404, 400) else "unavailable", e.code, _first_line(e, api_key))
     except TimeoutError:
         raise WalkError("timeout")

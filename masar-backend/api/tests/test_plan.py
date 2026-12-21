@@ -208,6 +208,8 @@ def test_router_distance_decides_between_walk_and_short_uncovered(city):
 
 
 @pytest.mark.parametrize("error", [places.WalkError("unavailable", 429, "Rate limit exceeded"),
+                                   places.WalkError("unavailable", 401, "Unauthorized"),
+                                   places.WalkError("unavailable", 403, "Access disallowed"),
                                    places.WalkError("unavailable", 503, None), places.WalkError("timeout")])
 def test_a_busy_router_falls_back_to_a_distance_estimate(city, error):
     def busy(*a):

@@ -8,9 +8,33 @@ distance decide the leg type:
   beyond UNCOVERED_MAX_M       outside MASAR coverage: no route
 Nothing here ever names a bus line, a microbus line or a fare.
 """
+import logging
 import math
 
 from . import config, places, routing
+
+
+log = logging.getLogger("masar.plan")
+KEY_REFUSED = (401, 403)
+
+
+def _once_refused(walker):
+    """Wrap the walking router for ONE trip. After it answers 401 or 403 (key refused or revoked) it is not asked again
+    for the rest of the trip: every later walk goes straight to the distance estimate. One log line, status only:
+    never coordinates or places."""
+    refused = []
+
+    def walk(*args, **kwargs):
+        if refused:
+            raise places.WalkError("unavailable", refused[0], "skipped for the rest of this trip")
+        try:
+            return walker(*args, **kwargs)
+        except places.WalkError as e:
+            if e.status in KEY_REFUSED:
+                refused.append(e.status)
+                log.warning("walking router answered %s; not asking it again for the rest of this trip", e.status)
+            raise
+    return walk
 
 
 class OutsideCoverage(Exception):
@@ -106,6 +130,7 @@ def _material_key(route):
 def plan(net, origin, dest, walker, now_lines=None):
     """origin / dest: {"station_id": 5} or {"lat":.., "lon":.., "label":..}. walker(lat1, lon1, lat2, lon2) -> dict.
     Returns a result dict; raises OutsideCoverage, routing errors or whatever the walker raises."""
+    walker = _once_refused(walker)
     starts = _candidates(net, "from", origin)
     ends = _candidates(net, "to", dest)
 

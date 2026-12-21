@@ -117,3 +117,75 @@ def test_the_forced_fallback_flag_acts_like_a_busy_router(monkeypatch, city, rou
     assert leg["estimated_from_distance"] is True and leg["time_method"] == "estimate"
     assert config.WALK_FALLBACK_WARNING in result["routes"][0]["warnings"]
     assert not router, "the router was not called"
+
+
+@pytest.mark.parametrize("code", [401, 403, 429])
+def test_a_refused_key_or_busy_router_is_asked_once_and_never_retried(monkeypatch, code):
+    import urllib.error
+    asked = []
+
+    def refuse(request):
+        asked.append(1)
+        raise urllib.error.HTTPError("https://router", code, "refused", {}, None)
+    monkeypatch.setattr(places, "_fetch_json", refuse)
+    with pytest.raises(places.WalkError) as e:
+        places.walk_route(30.0, 31.2, 30.01, 31.2)
+    assert e.value.kind == "unavailable" and e.value.status == code
+    assert len(asked) == 1, "the refused request was retried"
+
+
+@pytest.mark.parametrize("code", [401, 403, 429])
+def test_a_trip_with_a_walking_leg_still_answers_200_when_the_key_is_refused(monkeypatch, city, router, code):  # noqa: F811
+    """Through the HTTP endpoint, with the test flag (the live router is never called)."""
+    import json
+    from api import main
+    from api.tests.test_security import call
+    monkeypatch.setenv("MASAR_FORCE_WALK_FALLBACK", str(code))
+    monkeypatch.setattr(main, "get_network", lambda: city)
+    body = json.dumps({"from_lat": city.stations[1]["lat"] - 0.002, "from_lon": city.stations[1]["lon"], "to_station": 3}).encode()
+    status, _, text = call("/plan", method="POST", body=body, headers={"content-type": "application/json"})
+    result = json.loads(text)
+    assert status == 200 and result["status"] == "ok"
+    leg = result["routes"][0]["legs"][0]
+    assert leg["type"] == "walk" and leg["estimated_from_distance"] is True and leg["time_method"] == "estimate"
+    assert config.WALK_FALLBACK_WARNING in result["routes"][0]["warnings"]
+    assert not router, "the router was called"
+    assert "forced for testing" not in text and "upstream" not in text
+
+
+@pytest.mark.parametrize("code", [401, 403])
+def test_after_one_refusal_the_router_is_skipped_for_the_rest_of_the_trip(monkeypatch, city, caplog, code):  # noqa: F811
+    asked = []
+
+    def refuse(request):
+        import urllib.error
+        asked.append(1)
+        raise urllib.error.HTTPError("https://router", code, "refused", {}, None)
+    monkeypatch.setattr(places, "_fetch_json", refuse)
+    monkeypatch.setenv("ORS_API_KEY", "test-key-not-real")
+    with caplog.at_level("WARNING", logger="masar.plan"):
+        result = planner.plan(city, pt(0, 0), pt(6000, 0), places.walk_route)  # walking at both ends, several stations
+    walk_legs = [l for r in result["routes"] for l in r["legs"] if l["type"] == "walk"]
+    assert len(walk_legs) >= 2 and all(l["estimated_from_distance"] for l in walk_legs)
+    assert len(asked) == 1, "the router was asked again after it refused the key"
+    notes = [r.getMessage() for r in caplog.records if r.name == "masar.plan"]
+    assert notes == [f"walking router answered {code}; not asking it again for the rest of this trip"]
+    assert "test-key" not in notes[0]
+
+
+def test_the_next_trip_asks_the_router_again(monkeypatch, city, router):  # noqa: F811
+    import urllib.error
+    state = {"refuse": True}
+    original = places._fetch_json
+
+    def maybe(request):
+        if state["refuse"]:
+            raise urllib.error.HTTPError("https://router", 403, "refused", {}, None)
+        return original(request)
+    monkeypatch.setattr(places, "_fetch_json", maybe)
+    first = planner.plan(city, pt(0, 0), {"station_id": 3}, places.walk_route)
+    assert first["routes"][0]["legs"][0]["estimated_from_distance"] is True
+    state["refuse"] = False
+    places._cache.clear()
+    second = planner.plan(city, pt(0, 0), {"station_id": 3}, places.walk_route)
+    assert second["routes"][0]["legs"][0]["estimated_from_distance"] is False
