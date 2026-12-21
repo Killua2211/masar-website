@@ -17,7 +17,7 @@ export default function FareLinks({ className = "" }: { className?: string }) {
       </a>
       {" · "}
       <a href={FARE_LINKS.mobility} target="_blank" rel="noreferrer" className={link}>
-        {t("fares.mobility")}
+        <bdi>{t("fares.mobility")}</bdi>
       </a>
     </p>
   );
