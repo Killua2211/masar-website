@@ -88,15 +88,15 @@ for (const lang of ["en", "ar"]) {
   await page.waitForFunction(() => document.activeElement?.textContent?.trim() === "Your location");
   await page.keyboard.press("Enter");
   await chipOf(page, "en").waitFor({ timeout: 30000 });
-  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("role")), "group");
+  await page.waitForFunction(() => document.activeElement?.getAttribute("role") === "group");
   // Tab reaches the remove button; Enter removes it and focus returns to the field.
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
-  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("role")), "combobox");
+  await page.waitForFunction(() => document.activeElement?.getAttribute("role") === "combobox");
   // Escape closes the list; ArrowUp from the first row goes back to the field.
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowUp");
-  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("role")), "combobox");
+  await page.waitForFunction(() => document.activeElement?.getAttribute("role") === "combobox");
   console.log("ok  keyboard: arrow keys reach the row, Enter chooses it, focus is kept");
   await ctx.close();
 }

@@ -49,6 +49,7 @@ class Network:
         self.lines = {}              # id -> line row
         self.full = nx.DiGraph()     # open lines with ALL their stations, used only to explain "not verified"
         self.all_stations = {}       # id -> station row, including stations that are not open
+        self.order = {}              # line id -> station ids in the stored order (seq), open or not
 
 
 # ---------------------------------------------------------------- building
@@ -83,6 +84,7 @@ def build_network(lines, stations, line_stations, transfers):
     lines_at = {}  # station id -> line ids
     for line_id, stops in by_line.items():
         stops.sort(key=lambda r: r["seq"])
+        net.order[line_id] = [stop["station_id"] for stop in stops]
         for stop in stops:
             if stop["station_id"] not in open_stations:
                 continue
@@ -359,6 +361,50 @@ def ranking_is_firm(routes):
     return not (close and (a["eta_is_lower_bound"] or b["eta_is_lower_bound"]))
 
 
+def _station_ref(net, station_id):
+    s = net.all_stations.get(station_id) or net.stations[station_id]
+    return {"id": station_id, "name_en": s.get("name_en"), "name_ar": s.get("name_ar")}
+
+
+def leg_direction(net, line_id, station_ids):
+    """"forward" if the stations are in the stored order of the line, "backward" if reversed, None for fewer than 2."""
+    order = net.order.get(line_id, [])
+    at = [order.index(i) for i in station_ids if i in order]
+    if len(at) < 2 or at[0] == at[-1]:
+        return None
+    return "forward" if at[-1] > at[0] else "backward"
+
+
+def leg_toward(net, line_id, station_ids):
+    """The last station of the line in the direction of travel, as shown on the platform signs: [station, ...].
+    Normally one. Lines in the same line_group that share these stations in the same direction run trains too, so a
+    ride that stays on the shared stretch (Line 3 up to Kit Kat) is served by the trains of every branch and lists
+    each branch's last station. A ride that goes beyond the shared stretch is on one branch: one station."""
+    direction = leg_direction(net, line_id, station_ids)
+    if direction is None:
+        return []
+    group = net.lines[line_id].get("line_group") or f"line-{line_id}"
+    out = []
+    for other_id in sorted(net.lines):
+        if (net.lines[other_id].get("line_group") or f"line-{other_id}") != group:
+            continue
+        order = net.order.get(other_id, [])
+        if any(i not in order for i in station_ids) or leg_direction(net, other_id, station_ids) != direction:
+            continue
+        end = order[-1] if direction == "forward" else order[0]
+        if end not in out:
+            out.append(end)
+    return [_station_ref(net, i) for i in out]
+
+
+def _short_name(line):
+    """The name a rider says: "Line 3", not "Line 3 (Adly Mansour - Cairo University branch)"."""
+    import re
+    en = line.get("line_group") or line.get("name_en")
+    ar = re.sub(r"\s*\(.*?\)", "", line.get("name_ar") or "").strip() or line.get("name_ar")
+    return en, ar
+
+
 def _describe(net, g, path, label_):
     nodes = path[1:-1]
     eta, transfers, warnings = eta_for_path(g, path)
@@ -388,6 +434,10 @@ def _describe(net, g, path, label_):
 
     # A leg's time_method is the one method of its segments, or "mixed" if they differ.
     for leg in legs:
+        ids = [x["id"] for x in leg["stations"]]
+        leg["direction"] = leg_direction(net, leg["line_id"], ids)
+        leg["toward"] = leg_toward(net, leg["line_id"], ids)
+        leg["line_short_en"], leg["line_short_ar"] = _short_name(net.lines[leg["line_id"]])
         methods = leg.pop("_methods")
         leg["time_method"] = (next(iter(methods)) if len(methods) == 1 else "mixed") if methods else None
 

@@ -1,4 +1,4 @@
-// Route cards on the real API: Arabic line names, walk minutes at "Change here", a "Fewest transfers" label.
+// Route cards on the real API: numbered steps, Arabic line names, walk minutes at each change, "Show all stops".
 //   node e2e/cards.mjs [baseUrl] [screenshotDir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
@@ -30,10 +30,16 @@ for (const lang of ["en", "ar"]) {
   });
   const text = await card.innerText();
   if (process.env.DUMP) console.log(text);
-  const changes = (text.match(lang === "ar" ? /غيّر الخط هنا/g : /Change here/g) ?? []).length;
-  assert.equal(changes, 2, "not a 2-transfer card");
+  // Numbered steps: take <line> toward <last station>, ride N stops, then a "walk to the next line" step at each change.
+  const takes = (text.match(lang === "ar" ? /استقل .* في اتجاه/g : /Take .* toward/g) ?? []).length;
+  assert.equal(takes, 3, "a 2-transfer trip has three rides, each with 'Take <line> toward <station>'");
+  const changes = (text.match(lang === "ar" ? /امشِ نحو \d+ (دقيقة|دقائق) إلى/g : /Walk about \d+ min to /g) ?? []).length;
+  assert.equal(changes, 2, "not a 2-transfer card, or a change has no walking minutes");
+  assert.ok(lang === "ar" ? /ركب .*محط|اركب .*محط/.test(text) : /Ride \d+ stops?, about \d+ min\. Get off at /.test(text), "no ride step");
   assert.ok(lang === "ar" ? /الخط (الأول|الثاني|الثالث)/.test(text) && !/Line [123]/.test(text) : /Line [123]/.test(text), "line names are not in the page language");
-  assert.ok(lang === "ar" ? /مشي نحو \d+ دقيقة/.test(text) : /about \d+ min walk/.test(text), "no walking minutes at Change here");
+  const stopsList = card.getByRole("button", { name: lang === "ar" ? /عرض كل المحطات/ : /show all stops/i });
+  await stopsList.click();
+  assert.ok((await card.getByRole("listitem").count()) > 6, "the stops did not open");
   if (SHOTS) await card.screenshot({ path: `${SHOTS}/card-2transfers-${lang}.png` });
   console.log(`ok  ${lang}: 2-transfer card, line names in ${lang}, walk minutes at each change`);
   await ctx.close();

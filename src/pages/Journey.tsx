@@ -9,6 +9,7 @@ import ErrorBoundary, { MapErrorMessage } from "../components/ErrorBoundary";
 import { btnPrimary } from "../lib/ui";
 import CoverageNote from "../components/CoverageNote";
 import { cardTimes } from "../lib/cardTimes";
+import { buildSteps } from "../lib/steps";
 import { formatDistance, forgetHandoff, fromNavState, isLowAccuracy, type MineSlot } from "../lib/locate";
 import {
   apiConfigured,
@@ -289,72 +290,112 @@ function RouteCard({
         </ul>
       ) : null}
 
-      <ol className="mt-4 space-y-4">
-        {route.legs.map((leg, i) =>
-          isAccess(leg) ? (
-            <AccessItem key={i} leg={leg} lang={lang} isMine={leg.role === "access" ? !!mine.from : !!mine.to} />
-          ) : (
-            <li key={i} className="border-s-2 border-gold ps-3">
-              {leg.change_from_previous?.type === "transfer" ? (
-                <p className="mb-1 text-xs text-muted">
-                  {leg.change_from_previous.walk_min != null
-                    ? t("journey.changeHereWalk", { minutes: Math.max(1, Math.round(leg.change_from_previous.walk_min)) })
-                    : t("journey.changeHere")}
-                </p>
-              ) : null}
-              <p className="text-sm font-medium text-heading">
-                {lang === "ar" ? leg.line_name_ar || leg.line_name : leg.line_name}
-                <span className="ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] font-normal text-muted">
-                  {t(`journey.mode.${leg.type}`, { defaultValue: leg.mode })}
-                </span>
-              </p>
-              <p className="mt-1 text-xs leading-6 text-muted">
-                {leg.stations.map((s) => stationName(s, lang)).join(" → ")}
-              </p>
-            </li>
-          ),
-        )}
-      </ol>
+      <StepList route={route} lang={lang} mine={mine} />
     </article>
   );
 }
 
-// The walk or the "not covered" part between a searched place and a station.
-function AccessItem({ leg, lang, isMine }: { leg: AccessLeg; lang: string; isMine: boolean }) {
+const chip = "ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] font-normal text-muted";
+
+// The trip as numbered steps. The full list of stops of each ride is behind one "Show all stops" button.
+function StepList({ route, lang, mine }: { route: RouteOption; lang: string; mine: { from: Place | null; to: Place | null } }) {
+  const { t } = useTranslation();
+  const l = lang === "ar" ? "ar" : "en";
+  const steps = buildSteps(route);
+  const [open, setOpen] = useState(false);
+  const time = (m: number) => t("journey.minutes", { count: Math.max(1, Math.round(m)) });
+  const name = (s: { name_en: string | null; name_ar: string | null }) => stationName(s, lang);
+  const line = (en: string, ar: string) => (l === "ar" ? ar : en);
+  const hasStops = steps.some((s) => s.kind === "ride" && s.stations.length > 2);
+
+  return (
+    <div className="mt-4">
+      <ol className="space-y-4">
+        {steps.map((step, i) => (
+          <li key={i} className="flex gap-3">
+            <span aria-hidden="true" className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold text-xs text-heading">
+              {i + 1}
+            </span>
+            <div className="min-w-0 flex-1 text-sm leading-6 text-heading">
+              {step.kind === "walk" ? (
+                <p>
+                  {step.leg.role === "access"
+                    ? t("journey.step.walkStation", { time: time(step.leg.minutes ?? 0), distance: formatDistance(step.leg.distance_m, l), station: "id" in step.leg.to ? name(step.leg.to) : "" })
+                    : t("journey.step.walkPlace", {
+                        time: time(step.leg.minutes ?? 0),
+                        distance: formatDistance(step.leg.distance_m, l),
+                        place: "id" in step.leg.to ? name(step.leg.to) : mine.to ? t("journey.locate.yourLocation") : (step.leg.to.label ?? ""),
+                      })}
+                  <span className={chip}>{t(step.leg.estimated_from_distance ? "journey.walkLegEstimate" : "journey.walkLegRoute")}</span>
+                </p>
+              ) : step.kind === "uncovered" ? (
+                <UncoveredStep leg={step.leg} lang={lang} mine={step.leg.role === "access" ? !!mine.from : !!mine.to} />
+              ) : step.kind === "ride" ? (
+                <>
+                  <p className="font-medium">
+                    {t("journey.step.take", { line: line(step.lineEn, step.lineAr), terminus: step.toward.map(name).join(t("journey.step.or")) })}
+                    <span className={chip}>{t(`journey.mode.${step.mode}`, { defaultValue: step.mode })}</span>
+                  </p>
+                  <p className="text-muted">
+                    {t("journey.step.ride", { count: step.stops, time: time(step.minutes), station: name(step.getOff) })}
+                  </p>
+                  {open && step.stations.length > 2 ? (
+                    <ul className="mt-1 space-y-0.5 border-s border-line ps-3 text-xs text-muted">
+                      {step.stations.map((s, k) => (
+                        <li key={`${s.id}-${k}`}>{name(s)}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </>
+              ) : (
+                <p>
+                  {step.how === "train"
+                    ? t("journey.step.changeTrain", { station: name(step.at) })
+                    : step.walkMin != null
+                      ? t("journey.step.changeWalk", { time: time(step.walkMin), line: line(step.nextLineEn, step.nextLineAr) })
+                      : t("journey.step.changeWalkUnknown", { line: line(step.nextLineEn, step.nextLineAr) })}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      {hasStops ? (
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="mt-4 text-xs text-heading underline underline-offset-4"
+        >
+          {t(open ? "journey.step.hideStops" : "journey.step.showStops")}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+// A part of the trip MASAR does not cover: no time is invented.
+function UncoveredStep({ leg, lang, mine }: { leg: AccessLeg; lang: string; mine: boolean }) {
   const { t } = useTranslation();
   const l = lang === "ar" ? "ar" : "en";
   const place = leg.role === "access" ? leg.from : leg.to;
   const station = leg.role === "access" ? leg.to : leg.from;
-  const placeName = "id" in place ? stationName(place, lang) : isMine ? t("journey.locate.yourLocation") : (place.label ?? "");
+  const placeName = "id" in place ? stationName(place, lang) : mine ? t("journey.locate.yourLocation") : (place.label ?? "");
   const stationLabel = "id" in station ? stationName(station, lang) : "";
   const names = leg.role === "access" ? `${placeName} → ${stationLabel}` : `${stationLabel} → ${placeName}`;
-  if (leg.type === "walk") {
-    return (
-      <li className="border-s-2 border-dashed border-gold ps-3">
-        <p className="text-sm font-medium text-heading">
-          {t("journey.walkLeg", { minutes: leg.minutes, distance: formatDistance(leg.distance_m, l) })}
-          <span className="ms-2 rounded-full border border-line px-2 py-0.5 text-[11px] font-normal text-muted">
-            {t(leg.estimated_from_distance ? "journey.walkLegEstimate" : "journey.walkLegRoute")}
-          </span>
-        </p>
-        <p className="mt-1 text-xs leading-6 text-muted">{names}</p>
-      </li>
-    );
-  }
   return (
-    <li className="border-s-2 border-dashed border-line ps-3">
-      <p className="text-sm font-medium text-heading">
+    <>
+      <p className="font-medium">
         {t("journey.coverageUncovered")}
         <span className="ms-2 text-xs font-normal text-muted">
           {leg.walk_estimate_min != null
-            ? t("journey.walkLeg", { minutes: leg.walk_estimate_min, distance: formatDistance(leg.distance_m, l) }) +
-              ` (${t("journey.walkLegEstimate")})`
+            ? t("journey.walkLeg", { minutes: leg.walk_estimate_min, distance: formatDistance(leg.distance_m, l) }) + ` (${t("journey.walkLegEstimate")})`
             : t("journey.uncoveredLeg", { distance: formatDistance(leg.distance_m, l) })}
         </span>
       </p>
-      <p className="mt-1 text-xs leading-6 text-muted">{names}</p>
-      <p className="mt-1 text-xs leading-5 text-muted">{(l === "ar" ? leg.text_ar : leg.text_en) ?? ""}</p>
-      <p className="mt-1 text-xs leading-5 text-muted">{t("journey.uncoveredNotCounted")}</p>
-    </li>
+      <p className="text-xs leading-6 text-muted" dir="auto">{names}</p>
+      <p className="text-xs leading-5 text-muted">{(l === "ar" ? leg.text_ar : leg.text_en) ?? ""}</p>
+      <p className="text-xs leading-5 text-muted">{t("journey.uncoveredNotCounted")}</p>
+    </>
   );
 }

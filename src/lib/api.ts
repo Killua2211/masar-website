@@ -35,6 +35,10 @@ export type RideLeg = {
   time_method: "estimate" | "timetable" | "measured" | "mixed" | null;
   change_from_previous: { type: "branch" | "transfer"; walk_min?: number | null; wait_min?: number | null } | null;
   stations: StationRef[];
+  direction?: "forward" | "backward" | null; // along the stored station order of the line
+  toward?: Pick<StationRef, "id" | "name_en" | "name_ar">[]; // last station(s) in the direction of travel
+  line_short_en?: string | null; // "Line 3", not "Line 3 (Adly Mansour - Cairo University branch)"
+  line_short_ar?: string | null;
 };
 
 // The part between a point (a searched place) and a station.
