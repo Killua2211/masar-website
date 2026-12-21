@@ -245,6 +245,9 @@ function RouteCard({
       </button>
 
       <p className="mt-2 text-xs leading-5 text-muted">{t("journey.notIncluded")}</p>
+      {route.legs.some((l) => !isAccess(l) && l.change_from_previous?.wait_min != null) ? (
+        <p className="mt-1 text-xs leading-5 text-muted">{t("journey.waitEstimate")}</p>
+      ) : null}
 
       {warnings.length ? (
         <ul className="mt-3 space-y-1 text-xs leading-5 text-muted">

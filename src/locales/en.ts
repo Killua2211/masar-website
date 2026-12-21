@@ -218,6 +218,7 @@ export const en = {
     mapError: "The map can't be shown on this device. The route details still work.",
     onBoard: "riding time on board",
     notIncluded: "Waiting at the first station and getting to the station are not included.",
+    waitEstimate: "Waiting time at changes is a typical estimate and varies by time of day.",
     locate: {
       button: "Use my location",
       locating: "Finding your location...",
