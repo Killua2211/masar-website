@@ -43,3 +43,4 @@ osm_id,name_en,name_ar,alias_en,reason
 11923472282,Gamet El Dowel,جامعة الدول العربية,,full name per en.wikipedia list
 8953945678,Arts and Culture City,مدينة الفنون والثقافة,,"same Arabic as station 108, no stray space"
 10159228015,New Obour (Al-Maarefa),"العبور الجديدة (المعرفة)",Knowledge City,"English name chosen by the project team. Arabic name as written in the Ministry of Transport / National Authority for Tunnels LRT schedule reported by Al-Ahram Gate, 2025-10-30: https://gate.ahram.org.eg/News/5314830.aspx (secondary source, not the operator page; replaces the earlier Arabic per ar/en.wikipedia)"
+9077161247,Maspero,,Masbero,"Spelling per en.wikipedia (Line 3 page and List of Cairo Metro stations: ""Maspero""); OSM has ""Masbero"". Wikipedia is not the operator: cairometro.gov.eg has no English station list. Old spelling kept as a search alias."
