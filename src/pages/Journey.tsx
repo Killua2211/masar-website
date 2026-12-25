@@ -9,6 +9,8 @@ import ErrorBoundary, { MapErrorMessage } from "../components/ErrorBoundary";
 import { btnPrimary } from "../lib/ui";
 import CoverageNote from "../components/CoverageNote";
 import FareLinks from "../components/FareLinks";
+import OtherOptions, { type Trip } from "../components/OtherOptions";
+import SavedTrips from "../components/SavedTrips";
 import { cardTimes } from "../lib/cardTimes";
 import { buildSteps } from "../lib/steps";
 import { formatDistance, forgetHandoff, fromNavState, isLowAccuracy, type MineSlot } from "../lib/locate";
@@ -34,6 +36,7 @@ export default function Journey() {
   const [slow, setSlow] = useState(false);
   const [result, setResult] = useState<PlanResult | null>(null);
   const [selected, setSelected] = useState(0);
+  const [trip, setTrip] = useState<Trip | null>(null); // the planned trip, for buses and trains
   const controller = useRef<AbortController | null>(null);
   // The trip that was planned: "Your location" ends, kept apart so the map, the cards and the notes still match
   // after the fields change or swap. In component state only; gone when the page closes.
@@ -62,6 +65,7 @@ export default function Journey() {
     setSlow(false);
     setResult(null);
     setSelected(0);
+    setTrip({ from: start, to: end });
     setPlannedMine({ from: isMine(start) ? start : null, to: isMine(end) ? end : null });
     // The free server sleeps when idle, so the first call can take a while.
     const slowTimer = setTimeout(() => setSlow(true), 4000);
@@ -120,6 +124,15 @@ export default function Journey() {
                 {loading ? t("journey.planning") : t("journey.plan")}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </button>
+              <SavedTrips
+                from={from}
+                to={to}
+                onPick={(saved) => {
+                  setFrom(saved.from);
+                  setTo(saved.to);
+                  void plan(saved.from, saved.to);
+                }}
+              />
               <p className="mt-3 text-[11px] leading-5 text-muted">{t("journey.privacyPlaces")}</p>
               <CoverageNote className="mt-2" />
               {slow ? (
@@ -146,6 +159,8 @@ export default function Journey() {
                 />
               ))}
             </div>
+
+            <OtherOptions trip={trip} />
           </div>
 
           <ErrorBoundary fallback={<MapErrorMessage />}>

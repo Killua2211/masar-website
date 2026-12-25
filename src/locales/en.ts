@@ -66,7 +66,7 @@ export const en = {
     monorailDescription: "Monorail stations and their connections to other modes.",
     lrtDescription: "Light rail stations and their connections to other modes.",
     brtDescription: "Bus rapid transit is not part of MASAR yet. It is coming soon.",
-    enrDescription: "Egyptian National Railways is not part of the MASAR planner yet. It is coming soon. For train times and booking, use the ENR website.",
+    enrDescription: "Egyptian National Railways. The journey planner lists today's trains between stations; booking is on the ENR website.",
     previewUnavailable: "3D preview unavailable",
   },
   app: {
@@ -185,7 +185,7 @@ export const en = {
     unavailable: "Ticket services aren't connected on this site, so no tickets are shown.",
   },
   coverage: {
-    note: "MASAR covers the Metro, the East Nile Monorail and the LRT. It doesn't include buses, microbuses, taxis or ENR yet. From elsewhere in Egypt, it plans the part of your trip inside Cairo.",
+    note: "MASAR covers the Metro, the East Nile Monorail and the LRT, and shows Greater Cairo buses and microbuses and national trains as separate options. It doesn't include taxis or BRT yet.",
   },
   journey: {
     eyebrow: "Journey planner",
@@ -240,6 +240,30 @@ export const en = {
     breakdownDoor: "Riding {{ride}} min · walking {{walk}} min",
     breakdownDoorWait: "Riding {{ride}} min · walking {{walk}} min · waiting at changes {{wait}} min",
     waitEstimate: "Waiting time at changes is a typical estimate and varies by time of day.",
+    other: {
+      loading: "Looking for buses and trains...",
+      error: "Buses and trains couldn't be loaded. The routes above are not affected.",
+      none: "No bus, microbus or national train was found for this trip in our data.",
+      bus: "By bus or microbus",
+      busNote: "Estimates from Transport for Cairo data (CC BY-NC-SA). Routes, stops and fares may have changed: ask the driver.",
+      train: "By national train",
+      trainNote: "Today's departures from an unofficial copy of the ENR timetable (ODbL). Check with ENR (hotline 1661) before you travel.",
+      about: "About {{minutes}} min",
+      walkToStop: "Walk {{distance}} to the stop",
+      walkFromStop: "Walk {{distance}} to your destination",
+      ride: "Get on at {{from}}, get off at {{to}}",
+      every: "Runs about every {{minutes}} min · {{ride}} min on board",
+      fare: "listed fare {{price}} EGP",
+      trainNumber: "Train {{number}}",
+      stations: "The first station is {{to}} from your start and the last is {{from}} from your destination, in a straight line.",
+      approximate: "A station's position is approximate.",
+    },
+    saved: {
+      save: "Save this journey",
+      title: "Saved journeys",
+      remove: "Remove",
+      note: "Saved in this browser only.",
+    },
     locate: {
       yourLocation: "Your location",
       clear: "Remove your location",

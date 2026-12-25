@@ -34,6 +34,7 @@ CACHE_MAX_ENTRIES = 500
 # (requests, per seconds) per IP. Generous on purpose: many people share one IP on mobile networks and in a classroom.
 RATE_LIMITS = {
     "places": (90, 60),     # place search (uses the outside search service)
+    "options": (60, 60),    # buses and trains (computed from the files in data/gtfs)
     "plan": (60, 60),       # door-to-door plans (can use the walking router; falls back to an estimate when it is busy)
     "route": (30, 60),      # station-to-station routes
     "browse": (120, 60),    # /stations, /lines, /lines/{id}/stations, /areas

@@ -9,6 +9,7 @@ Serverless note: nothing is opened at startup. The first request that needs the
 database opens ONE connection and the first /route request builds the graph.
 Both are kept in memory, so warm requests on the same instance reuse them.
 """
+import datetime
 import os
 import re
 import threading
@@ -18,13 +19,13 @@ from urllib.parse import unquote
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from starlette.middleware.base import BaseHTTPMiddleware
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 
-from . import areas as area_search, config, places, plan as planner, routing
+from . import areas as area_search, config, extras, places, plan as planner, routing
 
 # Only these websites may call the API from a browser.
 DEFAULT_ORIGINS = [
@@ -344,6 +345,23 @@ class PlanBody(BaseModel):
     to_lat: float | None = None
     to_lon: float | None = None
     to_label: str | None = None
+
+
+class OptionsBody(BaseModel):
+    """In a body, not a URL: coordinates must not end up in server logs."""
+    from_lat: float = Field(ge=-90, le=90)
+    from_lon: float = Field(ge=-180, le=180)
+    to_lat: float = Field(ge=-90, le=90)
+    to_lon: float = Field(ge=-180, le=180)
+    date: datetime.date                      # today in Cairo, sent by the browser
+    minute: int = Field(ge=0, lt=1440)       # minutes since Cairo midnight
+
+
+@app.post("/options")
+def other_options(request: Request, body: OptionsBody):
+    """Buses, microbuses and national trains for a trip. Needs no database."""
+    _limit("options", request)
+    return extras.options((body.from_lat, body.from_lon), (body.to_lat, body.to_lon), body.date, body.minute)
 
 
 @app.post("/plan")

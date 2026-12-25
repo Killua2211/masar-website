@@ -212,3 +212,37 @@ export async function fetchLineStations(lineId: number, signal: AbortSignal): Pr
 export function pointName(p: Point, lang: string) {
   return isPlace(p) ? p.label : stationName(p, lang);
 }
+
+export type BusLeg = {
+  number_en: string; number_ar: string; name_en: string; name_ar: string; operator_en: string; operator_ar: string;
+  fare_egp: number | null; board_en: string; board_ar: string; alight_en: string; alight_ar: string;
+  stops: number; ride_min: number; every_min: number;
+};
+export type BusOption = { total_min: number; legs: BusLeg[]; walk_to_m: number; walk_from_m: number; change_walk_m: number };
+export type TrainLeg = {
+  number: string; board_en: string; board_ar: string; alight_en: string; alight_ar: string;
+  depart: { time: string; day: number }; arrive: { time: string; day: number };
+};
+export type TrainOption = { legs: TrainLeg[]; duration_min: number; to_station_m: number; from_station_m: number; approximate_location: boolean };
+export type Options = { bus: BusOption[]; train: TrainOption[] };
+
+// The date and minute of day in Cairo, whatever the device's own time zone is.
+export function cairoNow(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(now);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "0";
+  return { date: `${get("year")}-${get("month")}-${get("day")}`, minute: Number(get("hour")) * 60 + Number(get("minute")) };
+}
+
+// Buses, microbuses and trains. Coordinates go in the POST body, never in a URL.
+export async function fetchOptions(from: Point, to: Point, signal: AbortSignal): Promise<Options> {
+  const res = await fetch(`${API_URL}/options`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ from_lat: from.lat, from_lon: from.lon, to_lat: to.lat, to_lon: to.lon, ...cairoNow() }),
+    signal,
+  });
+  if (!res.ok) throw new Error(`options ${res.status}`);
+  return res.json();
+}

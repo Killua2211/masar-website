@@ -19,9 +19,9 @@ for (const lang of ["en", "ar"]) {
   const text = await page.locator("body").innerText();
   assert.ok(!/five|خمس/i.test(text), "the page still says five");
   assert.ok(/Metro, Monorail and LRT|المترو والمونوريل والقطار الخفيف/.test(text), "the hero line naming the live systems is missing");
-  // BRT and ENR tabs are labelled coming soon
+  // Only the BRT tab is labelled coming soon: trains are in the journey planner
   const soon = lang === "ar" ? "قريبًا" : "Coming soon";
-  for (const name of lang === "ar" ? [/الأتوبيس الترددي/, /سكك حديد مصر/] : [/Bus Rapid Transit/, /Egyptian National Railways/]) {
+  for (const name of lang === "ar" ? [/الأتوبيس الترددي/] : [/Bus Rapid Transit/]) {
     const tab = page.getByRole("button", { name }).first();
     assert.ok((await tab.innerText()).includes(soon), `${name} tab has no "${soon}"`);
   }
@@ -31,7 +31,7 @@ for (const lang of ["en", "ar"]) {
   const hasCanvas = (await page.locator(".maplibregl-canvas").count()) > 0;
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/home-${lang}.png`, fullPage: false });
   assert.deepEqual(errors, []);
-  console.log(`ok  ${lang}: live systems named, BRT/ENR coming soon, ${hasCanvas ? "MapLibre map drawn" : "map fallback shown"}, no Leaflet`);
+  console.log(`ok  ${lang}: live systems named, BRT coming soon, ${hasCanvas ? "MapLibre map drawn" : "map fallback shown"}, no Leaflet`);
   await ctx.close();
 }
 
