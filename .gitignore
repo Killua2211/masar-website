@@ -8,3 +8,7 @@ dist
 .neon
 __pycache__/
 .scratch/
+
+# no licence stated: fetch with masar-backend/scripts/fetch_gtfs.py, do not publish
+masar-backend/data/gtfs/port_said.zip
+masar-backend/data/gtfs/nowras_coaches.zip
