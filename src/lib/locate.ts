@@ -4,7 +4,8 @@
 import type { Place, Point, Station } from "./api";
 
 export const MAX_DISTANCE_M = 3000; // farther than this, no station is suggested
-export const LOCATE_TIMEOUT_MS = 10_000;
+export const LOCATE_TIMEOUT_MS = 10_000; // for finding the position, once permission is given
+export const GIVE_UP_MS = 60_000; // for a browser that never answers, e.g. a dismissed permission prompt
 
 export type Position = { lat: number; lon: number };
 export type FoundPosition = Position & { accuracy_m: number };
@@ -45,12 +46,13 @@ export function nearestOpenStation(
   return best && best.meters <= maxM ? best : null;
 }
 
-// Ask the browser for the position. Always settles: it rejects after timeoutMs even if the
-// browser never answers. The browser APIs are parameters so they can be faked in tests.
+// Ask the browser for the position. Always settles: it rejects after giveUpMs even if the browser never answers.
+// The browser's own timeout does not count the time the permission prompt is open; our backstop does, so it is
+// much longer. The browser APIs are parameters so they can be faked in tests.
 export function getPosition(
   geo: Geolocation | undefined = typeof navigator !== "undefined" ? navigator.geolocation : undefined,
   secure: boolean = typeof window !== "undefined" && window.isSecureContext,
-  timeoutMs: number = LOCATE_TIMEOUT_MS,
+  giveUpMs: number = GIVE_UP_MS,
 ): Promise<FoundPosition> {
   return new Promise((resolve, reject) => {
     if (!secure) return reject(new LocateError("insecure"));
@@ -62,11 +64,11 @@ export function getPosition(
       clearTimeout(timer);
       action();
     };
-    const timer = setTimeout(() => finish(() => reject(new LocateError("timeout"))), timeoutMs);
+    const timer = setTimeout(() => finish(() => reject(new LocateError("timeout"))), giveUpMs);
     geo.getCurrentPosition(
       (p) => finish(() => resolve({ lat: p.coords.latitude, lon: p.coords.longitude, accuracy_m: Math.round(p.coords.accuracy || 0) })),
       (e) => finish(() => reject(new LocateError(e.code === 1 ? "denied" : e.code === 3 ? "timeout" : "unavailable"))),
-      { enableHighAccuracy: false, timeout: timeoutMs, maximumAge: 60_000 },
+      { enableHighAccuracy: false, timeout: LOCATE_TIMEOUT_MS, maximumAge: 60_000 },
     );
   });
 }

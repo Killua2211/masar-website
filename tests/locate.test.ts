@@ -52,6 +52,16 @@ test("unavailable, timeout and insecure contexts are reported", async () => {
   await assert.rejects(getPosition(undefined, true), (e: LocateError) => e.kind === "unavailable");
 });
 
+test("time spent answering the permission prompt does not count as a timeout", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const slow = {
+    getCurrentPosition: (ok: (p: unknown) => void) => setTimeout(() => ok({ coords: { latitude: 30.1, longitude: 31.2, accuracy: 20 } }), 25_000),
+  } as never;
+  const found = getPosition(slow, true);
+  t.mock.timers.tick(25_000);
+  assert.equal((await found).lat, 30.1);
+});
+
 test("distance text", () => {
   assert.equal(formatDistance(123), "120 m");
   assert.equal(formatDistance(1449), "1.4 km");
