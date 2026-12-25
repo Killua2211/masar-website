@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import FareLinks from "../components/FareLinks";
+import BrtStations from "../components/BrtStations";
 import PageHero from "../components/PageHero";
 import {
   apiConfigured,
@@ -125,6 +126,7 @@ export default function Stations() {
           {t("stations.planFrom")}
         </Link>
         <FareLinks className="mt-4 max-w-3xl" />
+        <BrtStations />
       </section>
     </>
   );

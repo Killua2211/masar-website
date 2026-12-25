@@ -46,7 +46,7 @@ const modeCopy = {
 } as const;
 
 // Not in the MASAR planner yet.
-const soon: TransportMode[] = ["brt"];
+const soon: TransportMode[] = [];
 
 const modeAccents: Record<TransportMode, string> = {
   metro: "#e7b53c",

@@ -62,4 +62,21 @@ for (const lang of ["en", "ar"]) {
   console.log("ok  en: national trains from Luxor to Aswan");
   await ctx.close();
 }
+// The BRT station list, and the Alexandria notice.
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(`${BASE}/stations`);
+  await page.getByRole("button", { name: /Ring Road BRT/ }).click();
+  await page.getByText("Sun Capital").first().waitFor();
+  await page.goto(`${BASE}/journey`);
+  for (const [n, text] of [[0, "Sidi Gaber"], [1, "Montaza"]]) {
+    await page.getByRole("combobox").nth(n).fill(text);
+    await page.getByRole("option").getByRole("button", { name: new RegExp(text) }).first().click();
+  }
+  await page.getByRole("button", { name: /plan journey/i }).click();
+  await page.getByRole("heading", { name: "Getting around Alexandria" }).waitFor({ timeout: 60000 });
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/alex.png`, fullPage: true });
+  console.log("ok  en: BRT stations listed, Alexandria notice shown");
+  await page.close();
+}
 await browser.close();

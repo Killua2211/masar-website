@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { btnSecondary } from "../lib/ui";
 import PageHero from "../components/PageHero";
 import SignedInAs from "../components/SignedInAs";
+import FareLinks from "../components/FareLinks";
+import { BOOKING_LINKS } from "../lib/cityInfo";
 
 export default function Tickets() {
   const { t } = useTranslation();
@@ -22,6 +24,16 @@ export default function Tickets() {
           </span>
           <div>
             <p className="text-sm leading-6 text-muted">{t("ticketsPage.unavailable")}</p>
+            <ul className="mt-4 space-y-2 text-sm">
+              {BOOKING_LINKS.map((link) => (
+                <li key={link.id}>
+                  <a href={link.url} target="_blank" rel="noreferrer" className="text-heading underline underline-offset-4">
+                    {t(`ticketsPage.links.${link.id}`)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <FareLinks className="mt-4" />
             <Link to="/" className={`${btnSecondary} mt-5`}>
               {t("common.goHome")}
             </Link>

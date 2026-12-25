@@ -10,6 +10,7 @@ import { btnPrimary } from "../lib/ui";
 import CoverageNote from "../components/CoverageNote";
 import FareLinks from "../components/FareLinks";
 import OtherOptions, { type Trip } from "../components/OtherOptions";
+import AlexandriaNotice from "../components/AlexandriaNotice";
 import SavedTrips from "../components/SavedTrips";
 import { cardTimes } from "../lib/cardTimes";
 import { buildSteps } from "../lib/steps";
@@ -160,6 +161,7 @@ export default function Journey() {
               ))}
             </div>
 
+            <AlexandriaNotice trip={trip} />
             <OtherOptions trip={trip} />
           </div>
 

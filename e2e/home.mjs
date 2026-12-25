@@ -19,19 +19,15 @@ for (const lang of ["en", "ar"]) {
   const text = await page.locator("body").innerText();
   assert.ok(!/five|خمس/i.test(text), "the page still says five");
   assert.ok(/Metro, Monorail and LRT|المترو والمونوريل والقطار الخفيف/.test(text), "the hero line naming the live systems is missing");
-  // Only the BRT tab is labelled coming soon: trains are in the journey planner
-  const soon = lang === "ar" ? "قريبًا" : "Coming soon";
-  for (const name of lang === "ar" ? [/الأتوبيس الترددي/] : [/Bus Rapid Transit/]) {
-    const tab = page.getByRole("button", { name }).first();
-    assert.ok((await tab.innerText()).includes(soon), `${name} tab has no "${soon}"`);
-  }
+  // every mode is in service now: no tab says coming soon
+  assert.equal(await page.getByRole("button", { name: lang === "ar" ? /قريبًا/ : /Coming soon/ }).count(), 0, "a tab still says coming soon");
   assert.equal(await page.locator(".leaflet-container").count(), 0, "Leaflet is still on the page");
   const mapOrFallback = (await page.locator(".maplibregl-canvas").count()) + (await page.getByText(/map|الخريطة/i).count());
   assert.ok(mapOrFallback > 0, "neither the map nor its fallback text is on the page");
   const hasCanvas = (await page.locator(".maplibregl-canvas").count()) > 0;
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/home-${lang}.png`, fullPage: false });
   assert.deepEqual(errors, []);
-  console.log(`ok  ${lang}: live systems named, BRT coming soon, ${hasCanvas ? "MapLibre map drawn" : "map fallback shown"}, no Leaflet`);
+  console.log(`ok  ${lang}: live systems named, no coming-soon tabs, ${hasCanvas ? "MapLibre map drawn" : "map fallback shown"}, no Leaflet`);
   await ctx.close();
 }
 

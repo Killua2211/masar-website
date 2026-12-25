@@ -48,3 +48,9 @@ def test_at_an_hour_with_no_buses_it_says_they_run_later():
     night = extras.options(ZAYED, MALL, DAY, 3 * 60)
     assert night["bus"] == [] and night["bus_later"] is True
     assert extras.options(ZAYED, MALL, DAY, 9 * 60)["bus_later"] is False
+
+
+def test_the_closed_abu_qir_branch_is_not_offered():
+    abu_qir, misr = (31.2766, 30.0940), (31.1934, 29.9068)
+    for train in extras.options(abu_qir, misr, DAY, 9 * 60)["train"]:
+        assert "Qeer" not in train["legs"][0]["board_en"] and "Mamora" not in train["legs"][0]["board_en"]

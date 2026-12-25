@@ -24,6 +24,9 @@ RAIL_STATIONS = 3        # nearest stations tried at each end
 RAIL_MIN_TRIP_M = 15_000  # shorter trips are not a case for the national railway
 RAIL_CHANGE_MIN = 10
 RAIL_OPTIONS = 3
+# Alexandria's Abu Qir branch (El Mamora to Abu Qir) has been closed for its rebuild as a metro since 2024, but the
+# timetable copy still lists it.
+RAIL_CLOSED_STOPS = {"51400", "51500", "51600", "51700"}
 
 
 def distance_m(a, b):
@@ -222,8 +225,12 @@ class RailNetwork:
                 self.stops[s["stop_id"]] = {"at": (float(s["stop_lat"]), float(s["stop_lon"])),
                                             "name_en": latin.strip() or s["stop_name"], "name_ar": s["stop_name"],
                                             "approximate": "low" in quality}
+            for closed in RAIL_CLOSED_STOPS:
+                self.stops.pop(closed, None)
             times = defaultdict(list)
             for s in _rows(z, "stop_times.txt"):
+                if s["stop_id"] in RAIL_CLOSED_STOPS:
+                    continue
                 times[s["trip_id"]].append((int(s["stop_sequence"]), s["stop_id"],
                                             _minutes(s["arrival_time"]), _minutes(s["departure_time"])))
             self.trips = [{"number": t["trip_short_name"], "toward": t["trip_headsign"], "service": t["service_id"],

@@ -65,7 +65,7 @@ export const en = {
     metroDescription: "The Cairo Metro: lines, stations and transfer points.",
     monorailDescription: "Monorail stations and their connections to other modes.",
     lrtDescription: "Light rail stations and their connections to other modes.",
-    brtDescription: "Bus rapid transit is not part of MASAR yet. It is coming soon.",
+    brtDescription: "The Ring Road BRT is running. Its stations are on the Stations page; it isn't in the journey planner yet.",
     enrDescription: "Egyptian National Railways. The journey planner lists today's trains between stations; booking is on the ENR website.",
     previewUnavailable: "3D preview unavailable",
   },
@@ -182,7 +182,25 @@ export const en = {
   ticketsPage: {
     eyebrow: "Ticket access",
     title: "My tickets",
-    unavailable: "Ticket services aren't connected on this site, so no tickets are shown.",
+    unavailable: "MASAR doesn't sell tickets. Book directly with the operator:",
+    links: {
+      enr: "National railway (ENR) booking",
+      swvl: "Swvl Travel, intercity coaches",
+      bluebus: "Blue Bus, intercity coaches",
+    },
+  },
+  brt: {
+    title: "Ring Road BRT",
+    note: "Stations in service, from the Alexandria Agricultural Road to Sun Capital. The first buses leave around 5:00; last departures differ by section and direction, so check before a late trip.",
+    fares: "Fares by number of stations travelled",
+    fare: "Up to {{stations}} stations: {{price}} EGP",
+    source: "Source: Property Finder guide, checked {{date}}",
+  },
+  alex: {
+    title: "Getting around Alexandria",
+    closed: "The Raml tram is closed for rebuilding and the Abu Qir suburban train is closed while it becomes a metro. Use these instead:",
+    fare: "about {{price}} EGP",
+    note: "Reported in December 2026 and not confirmed with the operators. Fares, especially on microbuses, may have changed. MASAR can't plan routes inside Alexandria yet.",
   },
   coverage: {
     note: "MASAR covers the Metro, the East Nile Monorail and the LRT, and shows Greater Cairo buses and microbuses and national trains as separate options. It doesn't include taxis or BRT yet.",
