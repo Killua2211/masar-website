@@ -67,12 +67,23 @@ def test_useful_destinations_are_kept(key, value):
 
 
 @pytest.mark.parametrize("key,value", [
-    ("natural", "tree"), ("shop", "camera"), ("shop", "supermarket"), ("shop", "ticket"), ("amenity", "cafe"),
-    ("amenity", "restaurant"), ("amenity", "parking"), ("amenity", "police"), ("building", "yes"),
-    ("building", "residential"), ("railway", "platform"), ("highway", "footway"), ("tourism", "viewpoint"),
-    ("office", "insurance")])
-def test_trees_single_shops_and_clutter_are_dropped(key, value):
-    assert places.parse_photon({"features": [_feature("X", key, value)]}) == []
+    ("amenity", "cafe"), ("amenity", "restaurant"), ("amenity", "bank"), ("amenity", "school"), ("amenity", "bus_station"),
+    ("shop", "supermarket"), ("office", "insurance"), ("building", "residential"), ("tourism", "viewpoint")])
+def test_every_named_place_is_offered(key, value):
+    assert len(places.parse_photon({"features": [_feature("X", key, value)]})) == 1
+
+
+def test_an_unnamed_thing_is_not_offered_as_its_street_but_a_numbered_address_is():
+    def unnamed(**extra):
+        return {"features": [{"geometry": {"coordinates": [31.2, 30.0]},
+                              "properties": {"osm_key": "amenity", "osm_value": "bench", "street": "Nile Street", **extra}}]}
+    assert places.parse_photon(unnamed()) == []
+    assert places.parse_photon(unnamed(housenumber="12"))[0]["label"] == "12 Nile Street"
+
+
+def test_up_to_ten_results_are_returned():
+    features = [_feature(f"Cafe {i}", "amenity", "cafe") for i in range(15)]
+    assert len(places.parse_photon({"features": features})) == 10
 
 
 def test_a_result_with_no_osm_tag_is_kept_and_an_address_is_kept():

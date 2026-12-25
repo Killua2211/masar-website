@@ -123,14 +123,11 @@ def _metres(lat1, lon1, lat2, lon2):
 
 
 def is_useful_place(props):
-    """True for a destination worth offering (see config.PLACE_ALLOW). A house number address is kept: it has no
-    OSM tag of its own that says it is a shop or a tree."""
-    key, value = props.get("osm_key"), props.get("osm_value")
-    if key is None:
+    """Every place with a name of its own, of any kind, and every numbered address. What is left out has neither, so
+    it could only be shown as the name of its street."""
+    if props.get("name") or props.get("housenumber"):
         return True
-    if key == "place" and value == "house":
-        return True
-    return value in config.PLACE_ALLOW.get(key, ())
+    return props.get("osm_key") is None or props.get("osm_value") == "house"
 
 
 def parse_photon(data):

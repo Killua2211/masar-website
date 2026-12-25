@@ -20,7 +20,7 @@ MAX_ROUTES = 3
 EGYPT_BBOX = (24.6, 21.7, 37.0, 31.8)
 CAIRO_LAT, CAIRO_LON = 30.05, 31.24
 SEARCH_MIN_CHARS = 3
-SEARCH_LIMIT = 6
+SEARCH_LIMIT = 10
 
 # Outside services (keys come from environment variables, never from this file).
 PHOTON_URL = "https://photon.komoot.io/api/"
@@ -49,29 +49,6 @@ WALK_STORE_DECIMALS = 4
 WALK_STORE_RETRY_S = 300
 PLACE_LABEL_FIXES = {"Aj Jiza": "Giza"}
 
-# Which Photon results are useful destinations: OpenStreetMap key -> allowed values. A result whose key or value is not
-# listed is dropped (trees, single shops, cafes, parking, house numbers on buildings, footways, platforms...).
-# A result with no OSM tag at all is kept, because there is nothing to judge it by.
-PLACE_ALLOW = {
-    # places and neighbourhoods
-    "place": {"city", "town", "village", "hamlet", "suburb", "quarter", "neighbourhood", "borough", "district", "square", "island"},
-    # stations
-    "railway": {"station", "halt", "stop", "tram_stop"},
-    "public_transport": {"station"},
-    "building": {"train_station", "university", "hospital", "stadium"},
-    "aeroway": {"aerodrome", "terminal"},
-    # landmarks and sights
-    "tourism": {"attraction", "museum", "gallery", "zoo", "theme_park", "hotel"},
-    "historic": {"monument", "memorial", "castle", "fort", "archaeological_site"},
-    "man_made": {"tower", "lighthouse"},
-    "leisure": {"park", "garden", "stadium", "sports_centre", "nature_reserve"},
-    # major amenities
-    "amenity": {"university", "college", "hospital", "courthouse", "townhall", "library", "theatre", "cinema",
-                "marketplace", "place_of_worship"},
-    "shop": {"mall", "department_store"},
-    # streets people travel to
-    "highway": {"motorway", "trunk", "primary", "secondary", "tertiary", "residential", "unclassified", "pedestrian", "living_street"},
-}
 TOO_MANY_EN = "Too many requests. Wait a minute and try again."
 TOO_MANY_AR = "عدد الطلبات كبير جدًا. انتظر دقيقة ثم حاول مرة أخرى."
 BAD_INPUT_EN = "The request contains characters that are not allowed."
