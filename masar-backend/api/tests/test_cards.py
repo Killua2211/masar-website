@@ -99,3 +99,16 @@ def test_the_search_asks_photon_for_the_ui_language(monkeypatch):
     places.search_places("الزمالك", "ar")
     assert "lang=en" in seen[0]
     assert "lang=" not in seen[1]  # Photon has no Arabic: it answers with the local (Arabic) names
+
+
+def test_a_final_ha_is_also_searched_as_ta_marbuta_and_listed_first(monkeypatch):
+    import urllib.parse
+
+    def answer(request):
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(request.full_url).query)["q"][0]
+        return {"features": [_feature(q, "amenity", "university")]}
+
+    monkeypatch.setattr(places, "_fetch_json", answer)
+    places._cache.clear()
+    labels = [p["label"] for p in places.search_places("جامعه القاهره", "ar")]
+    assert labels[0].startswith("جامعة القاهرة") and labels[1].startswith("جامعه القاهره")

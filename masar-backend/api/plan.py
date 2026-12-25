@@ -74,6 +74,19 @@ def _candidates(net, end, spec):
     return [(sid, m) for m, sid in ranked if m <= config.WALK_MAX_M][:config.STATIONS_PER_END]
 
 
+def _direct_m(net, origin, dest):
+    """The straight-line distance between two places when going to and from the network is at least that far: MASAR
+    can only make such a trip longer. None when it may help, or when an end is a station."""
+    if "lat" not in origin or "lat" not in dest:
+        return None
+    nearest = [min((distance_m(p["lat"], p["lon"], s["lat"], s["lon"]) for s in net.stations.values()
+                    if s.get("lat") is not None), default=None) for p in (origin, dest)]
+    if None in nearest:
+        return None
+    direct = distance_m(origin["lat"], origin["lon"], dest["lat"], dest["lon"])
+    return direct if sum(nearest) >= direct else None
+
+
 def _walk(walker, ends, straight_m):
     """Walking distance and time from the router. If the router is busy or down (429, 5xx, timeout), estimate from the
     straight-line distance instead and say so. Returns (distance_m, minutes, geometry, estimated_from_distance)."""
@@ -142,10 +155,11 @@ def plan(net, origin, dest, walker, now_lines=None):
     """origin / dest: {"station_id": 5} or {"lat":.., "lon":.., "label":..}. walker(lat1, lon1, lat2, lon2) -> dict.
     Returns a result dict; raises OutsideCoverage, routing errors or whatever the walker raises."""
     walker = _once_refused(walker)
+    direct = _direct_m(net, origin, dest)
+    if direct is not None:
+        return {"status": "direct", "distance_m": round(direct)}
     starts = _candidates(net, "from", origin)
     ends = _candidates(net, "to", dest)
-    if "lat" in origin and "lat" in dest and min(starts[0][1], ends[0][1]) > config.LONG_DISTANCE_M:
-        raise OutsideCoverage("from", origin, routing._station(net, starts[0][0]), round(starts[0][1]))
 
     # The station asked for is one of those next to the other end: go straight there, on foot or by road. No MASAR ride.
     for role, point, other, near in (("access", origin, dest, starts), ("egress", dest, origin, ends)):

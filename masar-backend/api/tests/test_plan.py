@@ -275,8 +275,12 @@ def test_from_another_city_the_route_goes_through_the_railway_station_gateway(ci
     assert there["stations"][0]["id"] == 3 and there["legs"][0]["text_en"] == config.LONG_DISTANCE_TO_EN
     back = planner.plan(city, {"station_id": 1}, far, fake_walker)["routes"][0]
     assert back["stations"][-1]["id"] == 3 and back["legs"][-1]["text_ar"] == config.LONG_DISTANCE_FROM_AR
-    with pytest.raises(planner.OutsideCoverage):  # both ends far from Cairo: nothing MASAR knows about
-        planner.plan(city, far, pt(-320_000, 0), fake_walker)
+    assert planner.plan(city, far, pt(-320_000, 0), fake_walker)["status"] == "direct"
+
+
+def test_two_places_near_each_other_and_far_from_every_station_are_not_sent_through_the_network(city):
+    result = planner.plan(city, pt(0, 20_000), pt(4000, 20_000), fake_walker)
+    assert result["status"] == "direct" and 3900 < result["distance_m"] < 4100
 
 
 def test_no_texts_name_a_bus_line_or_a_fare(city):

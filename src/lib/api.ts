@@ -78,9 +78,10 @@ export type PlanResult =
   | { ok: true; routes: RouteOption[]; rankingFirm: boolean; onlyOne: boolean }
   | {
       ok: false;
-      kind: "same" | "notfound" | "unverified" | "untimed" | "network" | "outside" | "walk" | "limit";
+      kind: "same" | "notfound" | "unverified" | "untimed" | "network" | "outside" | "walk" | "limit" | "direct";
       segments?: { from: string; to: string }[];
       outside?: Outside;
+      meters?: number; // "direct": straight-line distance between the two places
     };
 
 export const apiConfigured = API_URL !== "";
@@ -153,6 +154,8 @@ export async function planRoute(from: Point, to: Point, signal: AbortSignal): Pr
         return { ok: false, kind: "unverified" };
       case "missing_times":
         return { ok: false, kind: "untimed", segments: body.missing_segments };
+      case "direct":
+        return { ok: false, kind: "direct", meters: body.distance_m };
       case "same_station":
         return { ok: false, kind: "same" };
       default:

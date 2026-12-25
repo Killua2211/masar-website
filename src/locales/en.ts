@@ -266,6 +266,7 @@ export const en = {
     placesDown: "Place search isn't available right now. You can still pick a station.",
     placesLimit: "Too many searches. Wait a minute, or pick a station.",
     errOutside: "The nearest open station is {{name}}, about {{distance}} away (straight line).",
+    errDirect: "MASAR's lines don't help with this trip. The two places are {{distance}} apart in a straight line, and going to a station first is farther than that. Go there directly, on foot or by road.",
     errOutsideFrom: "Your start is outside MASAR coverage.",
     errOutsideTo: "Your destination is outside MASAR coverage.",
     errWalk: "The walking-route service didn't answer, so the walking part can't be shown. Try again in a moment.",

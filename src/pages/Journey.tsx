@@ -165,7 +165,9 @@ export default function Journey() {
 function Problem({ result, lang }: { result: Extract<PlanResult, { ok: false }>; lang: string }) {
   const { t } = useTranslation();
   const outside = result.kind === "outside" ? result.outside : undefined;
-  const message = outside
+  const message = !result.ok && result.kind === "direct"
+    ? t("journey.errDirect", { distance: formatDistance(result.meters ?? 0, lang === "ar" ? "ar" : "en") })
+    : outside
     ? `${t(outside.end === "from" ? "journey.errOutsideFrom" : "journey.errOutsideTo")} ${t("journey.errOutside", {
         name: stationName(outside.nearest, lang),
         distance: formatDistance(outside.meters, lang === "ar" ? "ar" : "en"),
@@ -179,6 +181,7 @@ function Problem({ result, lang }: { result: Extract<PlanResult, { ok: false }>;
     walk: t("journey.errWalk"),
     limit: t("journey.errLimit"),
     outside: "",
+    direct: "",
   }[result.kind];
   return (
     <div role="alert" className="rounded-2xl border border-line bg-surface p-5 text-sm leading-6 text-muted">

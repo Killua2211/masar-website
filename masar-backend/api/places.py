@@ -6,6 +6,7 @@ Results are cached and each IP address is rate limited. Only the standard librar
 import json
 import math
 import os
+import re
 import threading
 import time
 import urllib.error
@@ -110,6 +111,15 @@ def search_places(q, lang="en"):
         data = _fetch_json(request)
     except (urllib.error.URLError, TimeoutError, OSError, ValueError):
         raise GeocoderDown()
+    # Many people type a final ه for ة (القاهره, جامعه). Search the corrected spelling too and list it first.
+    fixed = re.sub(r"ه(?=\s|$)", "ة", q)
+    if fixed != q:
+        try:
+            better = _fetch_json(urllib.request.Request(request.full_url.replace(
+                urllib.parse.urlencode({"q": q}), urllib.parse.urlencode({"q": fixed}), 1), headers=dict(request.header_items())))
+            data = {"features": better.get("features", []) + data.get("features", [])}
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+            pass  # the spelling as typed still answers
     places = parse_photon(data)
     cache_put(key, places, config.GEOCODE_CACHE_S)
     return places
