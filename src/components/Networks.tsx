@@ -1,26 +1,17 @@
 import { useState } from "react";
-import {
-  ArrowRight,
-  BusFront,
-  RotateCw,
-  Train,
-  TrainFront,
-  TrainFrontTunnel,
-  TramFront,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, RotateCw } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import TransportModeModel, { type TransportMode } from "./TransportModeModel";
 
 const enrUrl = "https://obs.enr.gov.eg/o-city/obs/enr/railway/ar/booktickets";
 
-const modeIcons: Record<TransportMode, LucideIcon> = {
-  metro: TrainFrontTunnel,
-  monorail: TramFront,
-  lrt: TrainFront,
-  brt: BusFront,
-  enr: Train,
+const modeLogos: Record<TransportMode, string> = {
+  metro: "/modes/metro.png",
+  monorail: "/modes/monorail.png",
+  lrt: "/modes/lrt.png",
+  brt: "/modes/brt.png",
+  enr: "/modes/enr.png",
 };
 
 const modeTabs: { mode: TransportMode; shortLabel: string }[] = [
@@ -70,7 +61,6 @@ export default function Networks() {
   const [selectedMode, setSelectedMode] = useState<TransportMode>("metro");
   const [autoRotate, setAutoRotate] = useState(false);
   const copy = modeCopy[selectedMode];
-  const SelectedIcon = modeIcons[selectedMode];
 
   const action = (
     <Link
@@ -112,7 +102,7 @@ export default function Networks() {
                 className="grid h-[68px] w-[68px] shrink-0 place-items-center rounded-2xl border bg-surface2 p-2.5 shadow-sm"
                 style={{ borderColor: `${modeAccents[selectedMode]}66` }}
               >
-                <SelectedIcon className="h-8 w-8 text-plum dark:text-gold" strokeWidth={1.6} aria-hidden="true" />
+                <img src={modeLogos[selectedMode]} alt="" className="max-h-full max-w-full object-contain" aria-hidden="true" />
               </span>
               <div className="min-w-0">
                 <h3 className="font-serif text-2xl leading-tight text-heading">
@@ -159,12 +149,11 @@ export default function Networks() {
 
           <div className="absolute inset-x-3 top-3 z-20 flex items-start justify-between gap-2 md:inset-x-4 md:top-4">
             <div
-              className="flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-full border border-line bg-surface/85 p-1 shadow-lg dark:border-white/10 dark:bg-[#120d14]/80 backdrop-blur-md"
+              className="flex min-w-0 flex-wrap items-center gap-0.5 rounded-2xl border border-line bg-surface/85 p-1 shadow-lg dark:border-white/10 dark:bg-[#120d14]/80 backdrop-blur-md"
               role="group"
               aria-label={t("network.title")}
             >
               {modeTabs.map(({ mode, shortLabel }) => {
-                const TabIcon = modeIcons[mode];
                 return (
                 <button
                   key={mode}
@@ -179,7 +168,7 @@ export default function Networks() {
                       : "text-muted hover:bg-surface2 hover:text-heading dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white"
                   }`}
                 >
-                  <TabIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <img src={modeLogos[mode]} alt="" className="h-4 w-4 shrink-0 rounded-sm bg-[#f5efe5] p-0.5 object-contain" aria-hidden="true" />
                   {shortLabel}
                   {soon.includes(mode) ? (
                     <span className="rounded-full bg-gold/25 px-1.5 py-0.5 text-[8px] font-semibold normal-case tracking-normal">
