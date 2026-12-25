@@ -3,7 +3,7 @@
 # How far (straight line) a start or destination may be from the nearest OPEN station.
 WALK_MAX_M = 1500          # up to this: a walking leg from the walking router, counted in the total
 SHORT_UNCOVERED_MAX_M = 3000   # straight line over this: no router call, bus text. Up to this the router decides (see plan.py)
-UNCOVERED_MAX_M = 15000    # up to this: "uncovered", distance only, no time. Beyond it: outside MASAR coverage
+UNCOVERED_MAX_M = 100_000  # up to this: "uncovered", distance only, no time. Beyond it: outside MASAR coverage
 STATIONS_PER_END = 2       # how many nearby stations are tried at each end (each one costs a walking-router request)
 
 # Which alternatives are worth showing.

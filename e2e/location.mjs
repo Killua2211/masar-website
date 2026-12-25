@@ -122,9 +122,8 @@ for (const lang of ["en", "ar"]) {
   const { page, ctx } = await open("en", { latitude: 31.2, longitude: 29.92 }); // Alexandria
   await fromBox(page).focus();
   await rowOf(page, "en").click();
-  await page.getByText("No MASAR station near you").waitFor({ timeout: 30000 });
-  assert.equal(await chipOf(page, "en").count(), 0);
-  console.log("ok  en: too far from any station, no chip");
+  await chipOf(page, "en").waitFor({ timeout: 30000 }); // accepted: the planner answers, not the picker
+  console.log("ok  en: far from every station, still accepted");
   await ctx.close();
 }
 for (const [lang, text] of [["en", /permission was denied/i], ["ar", /تم رفض إذن الموقع/]]) {

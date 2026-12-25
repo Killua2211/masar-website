@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { fieldBox } from "../lib/ui";
 import { X } from "lucide-react";
 import {
-  fetchAllStations,
   isMine,
   RateLimitError,
   pointName,
@@ -16,7 +15,7 @@ import {
   type Point,
   type Station,
 } from "../lib/api";
-import { formatDistance, getPosition, isLowAccuracy, LocateError, makeMyLocation, nearestOpenStation, showMyLocationRow } from "../lib/locate";
+import { formatDistance, getPosition, isLowAccuracy, LocateError, makeMyLocation, showMyLocationRow } from "../lib/locate";
 
 type Props = {
   label: string;
@@ -29,7 +28,7 @@ type Props = {
 type Locate =
   | { kind: "idle" }
   | { kind: "locating" }
-  | { kind: "none" | "denied" | "unavailable" | "timeout" | "insecure" | "list" | "limit" };
+  | { kind: "denied" | "unavailable" | "timeout" | "insecure" };
 
 // The blue dot of "Your location", as on a map app.
 export function BlueDot({ className = "" }: { className?: string }) {
@@ -132,21 +131,20 @@ export default function StationPicker({ label, value, onChange, showPrivacy = fa
   }, []);
 
   // Runs only when the person chooses the "Your location" row, never on page load. The position stays in this
-  // function and in the trip's state: it is not stored, logged or put in a URL. The stations are matched here in the
-  // browser only to tell "too far from any station" early, as before.
+  // function and in the trip's state: it is not stored, logged or put in a URL. However far it is from a station,
+  // it is accepted: the planner says how to get to one.
   const useMyLocation = async () => {
     setOpen(false);
     setLoc({ kind: "locating" });
     try {
-      const [pos, stations] = await Promise.all([getPosition(), fetchAllStations(new AbortController().signal)]);
-      if (!nearestOpenStation(pos, stations)) return setLoc({ kind: "none" });
+      const pos = await getPosition();
       if (valueRef.current) return setLoc({ kind: "idle" }); // the field was filled meanwhile (swap): keep that
       focusAfter.current = "chip";
       onChange(makeMyLocation(pos, t("journey.locate.yourLocation")));
       setText("");
       setLoc({ kind: "idle" });
     } catch (error) {
-      setLoc({ kind: error instanceof LocateError ? error.kind : error instanceof RateLimitError ? "limit" : "list" });
+      setLoc({ kind: error instanceof LocateError ? error.kind : "unavailable" });
     }
   };
 

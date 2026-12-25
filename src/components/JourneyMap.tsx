@@ -200,6 +200,15 @@ export default function JourneyMap({ route, outside = null, fill = false, mine =
       });
     });
 
+    // No ride in this trip: still show the station the walk or road leg goes to.
+    if (route?.legs.every(isAccess)) {
+      route.stations?.forEach((s) => {
+        if (s.lat == null || s.lon == null) return;
+        bounds.extend([s.lon, s.lat]);
+        stopFeatures.push({ type: "Feature", properties: { name: stationName(s, lang), big: true }, geometry: { type: "Point", coordinates: [s.lon, s.lat] } });
+      });
+    }
+
     // Outside coverage: only the pin and the nearest open station, no route line.
     if (outside) {
       const own = outside.end === "from" ? mine?.from : mine?.to;

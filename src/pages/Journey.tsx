@@ -232,6 +232,7 @@ function RouteCard({
   // "Walking times are estimates" is dropped: each walk leg says itself whether it is a walking route or an estimate.
   const warnings = [...new Set(route.warnings.filter((w) => !w.startsWith("Walking times are estimates")).map((w) => plainWarning(w, t)))];
   const times = cardTimes(route);
+  const rides = route.legs.some((l) => !isAccess(l)); // false: only the way to or from a nearby station
   const worstAccuracy = Math.max(mine.from?.mine?.accuracy_m ?? 0, mine.to?.mine?.accuracy_m ?? 0);
   const uncoveredRoles = new Set(route.legs.filter(isAccess).filter((l) => l.type === "uncovered").map((l) => l.role));
 
@@ -243,6 +244,7 @@ function RouteCard({
     >
       <button type="button" onClick={onSelect} aria-pressed={selected} className="block w-full text-start">
         <p className="text-[11px] font-medium uppercase tracking-[.16em] text-muted">{labels}</p>
+        {rides || route.eta_min > 0 ? (
         <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <span className="font-serif text-3xl text-heading">
             {route.eta_is_lower_bound
@@ -251,12 +253,13 @@ function RouteCard({
           </span>
           <span className="text-sm text-muted">{t("journey.transfers", { count: route.transfers })}</span>
         </p>
+        ) : null}
         {uncoveredRoles.size ? (
           <p className="mt-1 text-xs leading-5 text-muted">
             {t(uncoveredRoles.size === 2 ? "journey.explainBoth" : uncoveredRoles.has("access") ? "journey.explainToStation" : "journey.explainFromStation")}
           </p>
         ) : null}
-        {times.doorToDoor ? (
+        {!rides ? null : times.doorToDoor ? (
           <>
             <p className="mt-1 text-xs text-muted">
               {t(times.wait > 0 && !route.eta_is_lower_bound ? "journey.doorCoversWaits" : "journey.doorCovers")}
@@ -273,7 +276,7 @@ function RouteCard({
         )}
       </button>
 
-      <p className="mt-2 text-xs leading-5 text-muted">{t(times.doorToDoor ? "journey.notIncludedDoor" : "journey.notIncluded")}</p>
+      {rides ? <p className="mt-2 text-xs leading-5 text-muted">{t(times.doorToDoor ? "journey.notIncludedDoor" : "journey.notIncluded")}</p> : null}
       {isLowAccuracy(worstAccuracy) ? (
         <p className="mt-1 text-xs leading-5 text-muted">
           {t("journey.locate.lowAccuracy", { distance: formatDistance(worstAccuracy, lang === "ar" ? "ar" : "en") })}

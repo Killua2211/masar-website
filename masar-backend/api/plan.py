@@ -134,6 +134,13 @@ def plan(net, origin, dest, walker, now_lines=None):
     starts = _candidates(net, "from", origin)
     ends = _candidates(net, "to", dest)
 
+    # The station asked for is one of those next to the other end: go straight there, on foot or by road. No MASAR ride.
+    for role, point, other, near in (("access", origin, dest, starts), ("egress", dest, origin, ends)):
+        if "lat" in point and "station_id" in other:
+            for station_id, straight_m in near:
+                if station_id == other["station_id"]:
+                    return _station_only(net, role, point, station_id, straight_m, walker)
+
     found, errors = [], []
     access_cache = {}
     for a_id, a_m in starts:
@@ -240,6 +247,21 @@ def plan(net, origin, dest, walker, now_lines=None):
     if len(kept) == 1:
         result["message"] = {"code": "only_one_route", "text_en": config.ONLY_ONE_EN, "text_ar": config.ONLY_ONE_AR}
     return result
+
+
+def _station_only(net, role, spec, station_id, straight_m, walker):
+    """A trip that is just the way between a place and its nearby station: one walk or "uncovered" leg."""
+    leg = _access_leg(net, role, spec, station_id, straight_m, walker)
+    uncovered = leg["type"] == "uncovered"
+    walk_min = 0 if uncovered else leg["minutes"]
+    warnings = [UNCOVERED_WARNING] if uncovered else [config_walk_warning()]
+    if leg["estimated_from_distance"]:
+        warnings.append(config.WALK_FALLBACK_WARNING)
+    route = {"eta_min": walk_min, "eta_is_lower_bound": uncovered,
+             "lower_bound_reasons": ["uncovered_leg"] if uncovered else [], "transfers": 0, "warnings": warnings,
+             "breakdown": {"walk_min": walk_min, "masar_min": 0, "uncovered_legs": int(uncovered)},
+             "stations": [routing._station(net, station_id)], "legs": [leg], "labels": ["fastest"]}
+    return {"status": "ok", "routes": [route], "ranking_is_firm": True}
 
 
 UNCOVERED_WARNING = "Part of this trip is not covered by MASAR: the time shown does not include it."

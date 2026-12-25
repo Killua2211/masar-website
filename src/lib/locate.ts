@@ -1,9 +1,8 @@
 // "Your location": the browser's position, asked for only when the person chooses it.
 // The position is never stored (no localStorage, cookie, URL or history entry) and never logged. It is sent only in
 // the body of the /plan request for the trip being planned.
-import type { Place, Point, Station } from "./api";
+import type { Place, Point } from "./api";
 
-export const MAX_DISTANCE_M = 3000; // farther than this, no station is suggested
 export const LOCATE_TIMEOUT_MS = 10_000; // for finding the position, once permission is given
 export const GIVE_UP_MS = 60_000; // for a browser that never answers, e.g. a dismissed permission prompt
 
@@ -18,32 +17,6 @@ export class LocateError extends Error {
     super(kind);
     this.kind = kind;
   }
-}
-
-// Straight-line distance in metres (haversine).
-export function distanceM(a: Position, b: Position): number {
-  const R = 6371000;
-  const rad = (d: number) => (d * Math.PI) / 180;
-  const dLat = rad(b.lat - a.lat);
-  const dLon = rad(b.lon - a.lon);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
-
-// The nearest station whose status is "open", or null if none is within maxM metres.
-// Stations that are unverified, planned, under construction or have no status are ignored.
-export function nearestOpenStation(
-  pos: Position,
-  stations: Station[],
-  maxM: number = MAX_DISTANCE_M,
-): { station: Station; meters: number } | null {
-  let best: { station: Station; meters: number } | null = null;
-  for (const station of stations) {
-    if (station.status !== "open") continue;
-    const meters = distanceM(pos, { lat: station.lat, lon: station.lon });
-    if (!best || meters < best.meters) best = { station, meters };
-  }
-  return best && best.meters <= maxM ? best : null;
 }
 
 // Ask the browser for the position. Always settles: it rejects after giveUpMs even if the browser never answers.

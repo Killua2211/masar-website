@@ -238,18 +238,34 @@ def test_at_most_two_stations_per_end_so_at_most_four_router_requests(city):
     assert len(walker.calls) <= 2 * config.STATIONS_PER_END == 4
 
 
-def test_a_start_twenty_km_away_is_outside_coverage(city):
+def test_a_start_120_km_away_is_outside_coverage(city):
     with pytest.raises(planner.OutsideCoverage) as e:
-        planner.plan(city, pt(-20000, 0), {"station_id": 3}, fake_walker)
+        planner.plan(city, pt(-120_000, 0), {"station_id": 3}, fake_walker)
     assert e.value.end == "from"
-    assert 19000 < e.value.meters < 21000
+    assert 119_000 < e.value.meters < 121_000
     assert e.value.station["id"] in (1, 4, 7)
 
 
 def test_destination_outside_coverage_is_reported_for_the_destination(city):
     with pytest.raises(planner.OutsideCoverage) as e:
-        planner.plan(city, {"station_id": 1}, pt(60000, 0), fake_walker)
+        planner.plan(city, {"station_id": 1}, pt(150_000, 0), fake_walker)
     assert e.value.end == "to"
+
+
+def test_a_start_twenty_km_away_still_gets_a_route(city):
+    result = planner.plan(city, pt(-20000, 0), {"station_id": 9}, fake_walker)
+    leg = result["routes"][0]["legs"][0]
+    assert leg["type"] == "uncovered" and leg["text_en"] == config.UNCOVERED_LONG_EN
+
+
+@pytest.mark.parametrize("north_m, kind", [(-400, "walk"), (-8000, "uncovered")])
+def test_the_station_next_to_you_is_one_leg_with_no_ride(city, north_m, kind):
+    result = planner.plan(city, pt(north_m, 0), {"station_id": 7}, fake_walker)
+    route = result["routes"][0]
+    assert result["status"] == "ok" and [l["type"] for l in route["legs"]] == [kind]
+    assert [s["id"] for s in route["stations"]] == [7] and route["transfers"] == 0
+    back = planner.plan(city, {"station_id": 7}, pt(north_m, 0), fake_walker)
+    assert [l["role"] for l in back["routes"][0]["legs"]] == ["egress"]
 
 
 def test_no_texts_name_a_bus_line_or_a_fare(city):
