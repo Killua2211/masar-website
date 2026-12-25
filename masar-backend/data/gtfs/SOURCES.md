@@ -1,6 +1,7 @@
 # Transport data feeds (GTFS)
 
-Downloaded 2026-12-25 with `python scripts/fetch_gtfs.py`. Not yet loaded into the database or used by the planner.
+Downloaded 2026-12-25 with `python scripts/fetch_gtfs.py`. `cairo_bus.zip` and `enr_rail.zip` are read by `api/extras.py` (`POST /options`). Nothing is loaded into the database.
+The other feeds are not used yet.
 
 | File | What is in it | Source | Licence | Valid until |
 |---|---|---|---|---|

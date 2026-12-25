@@ -98,7 +98,7 @@ export default function Journey() {
           </p>
         ) : null}
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
           <div className="space-y-5">
             <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
               <div className="space-y-4">

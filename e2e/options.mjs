@@ -32,11 +32,34 @@ for (const lang of ["en", "ar"]) {
   await page.getByText(lang === "ar" ? "الرحلات المحفوظة" : "Saved journeys").waitFor();
   await page.getByRole("button", { name: /→/ }).first().click(); // planned again from the saved list
   await page.getByRole("heading", { name: lang === "ar" ? "بالأتوبيس أو الميكروباص" : "By bus or microbus" }).waitFor({ timeout: 60000 });
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "the page overflows");
+  // scrollWidth alone misses content clipped by a parent, so check where the cards and fields really end.
+  const outside = await page.evaluate(() =>
+    [...document.querySelectorAll("main section, main input, main li")].filter((e) => {
+      const box = e.getBoundingClientRect();
+      return box.width > 0 && !e.closest(".maplibregl-map") && (box.left < -1 || box.right > window.innerWidth + 1);
+    }).length);
+  assert.equal(outside, 0, "content runs off the side of the screen");
   assert.ok(!urls.some((u) => /from_lat|to_lat/.test(u)), "coordinates are in a URL");
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/options-${lang}.png`, fullPage: true });
   assert.deepEqual(errors, []);
   console.log(`ok  ${lang}: bus options, save, reload, plan again from the saved journey`);
+  await ctx.close();
+}
+// National trains between two cities.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
+  const page = await ctx.newPage();
+  await page.clock.setFixedTime(new Date("2026-12-26T07:00:00Z"));
+  await page.goto(`${BASE}/journey`);
+  for (const [n, text] of [[0, "Luxor"], [1, "Aswan"]]) {
+    await page.getByRole("combobox").nth(n).fill(text);
+    await page.getByRole("option").getByRole("button", { name: new RegExp(`^${text}`) }).first().click();
+  }
+  await page.getByRole("button", { name: /plan journey/i }).click();
+  await page.getByRole("heading", { name: "By national train" }).waitFor({ timeout: 60000 });
+  await page.getByText(/^Train \d+/).first().waitFor();
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/options-train.png`, fullPage: true });
+  console.log("ok  en: national trains from Luxor to Aswan");
   await ctx.close();
 }
 await browser.close();

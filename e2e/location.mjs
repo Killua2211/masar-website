@@ -95,6 +95,8 @@ for (const lang of ["en", "ar"]) {
   await page.waitForFunction(() => document.activeElement?.getAttribute("role") === "combobox");
   // Escape closes the list; ArrowUp from the first row goes back to the field.
   await page.keyboard.press("ArrowDown");
+  // focus moves on the next frame: wait for it before going back up
+  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === "Your location");
   await page.keyboard.press("ArrowUp");
   await page.waitForFunction(() => document.activeElement?.getAttribute("role") === "combobox");
   console.log("ok  keyboard: arrow keys reach the row, Enter chooses it, focus is kept");
