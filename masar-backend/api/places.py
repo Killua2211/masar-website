@@ -120,9 +120,32 @@ def search_places(q, lang="en"):
             data = {"features": better.get("features", []) + data.get("features", [])}
         except (urllib.error.URLError, TimeoutError, OSError, ValueError):
             pass  # the spelling as typed still answers
+    data = {"features": _named_district(q, request, data) + data.get("features", [])}
     places = parse_photon(data)
     cache_put(key, places, config.GEOCODE_CACHE_S)
     return places
+
+
+def _is_district(feature, q):
+    p = feature.get("properties", {})
+    return p.get("osm_key") == "place" and p.get("osm_value") != "house" and (p.get("name") or "").casefold() == q.casefold()
+
+
+def _named_district(q, request, data):
+    """The Cairo bias hides a town or district elsewhere that has the typed name behind Cairo streets named after it
+    (Sidi Gaber, in Alexandria). When the biased answer has no such district, ask once more without the bias and
+    return the districts of that name, to be listed first."""
+    if any(_is_district(f, q) for f in data.get("features", [])):
+        return []
+    url = urllib.parse.urlsplit(request.full_url)
+    params = [(k, v) for k, v in urllib.parse.parse_qsl(url.query) if k not in ("lat", "lon", "location_bias_scale")]
+    plain = urllib.request.Request(urllib.parse.urlunsplit(url._replace(query=urllib.parse.urlencode(params))),
+                                   headers=dict(request.header_items()))
+    try:
+        found = _fetch_json(plain).get("features", [])
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return []
+    return [f for f in found if _is_district(f, q)]
 
 
 def _metres(lat1, lon1, lat2, lon2):

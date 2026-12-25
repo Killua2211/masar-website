@@ -70,6 +70,7 @@ function Bus({ option, lang }: { option: BusOption; lang: "ar" | "en" }) {
   return (
     <div className="py-3 text-sm leading-6 text-heading">
       <p className="font-medium">{t("journey.other.about", { minutes: option.total_min })}</p>
+      {option.surveyed ? <p className="text-xs text-muted">{t("journey.other.surveyed", { year: option.surveyed })}</p> : null}
       <ol className="mt-1 space-y-2">
         <li className="text-xs text-muted">{t("journey.other.walkToStop", { distance: formatDistance(option.walk_to_m, lang) })}</li>
         {option.legs.map((leg, i) => (

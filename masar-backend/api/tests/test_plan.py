@@ -340,8 +340,9 @@ def test_search_is_cached(monkeypatch):
     calls = []
     monkeypatch.setattr(places, "_fetch_json", lambda r: calls.append(r) or PHOTON)
     places.search_places("Tahrir")
+    first = len(calls)  # one search, plus one without the Cairo bias when it names no district
     places.search_places("tahrir  ")
-    assert len(calls) == 1
+    assert len(calls) == first
     assert "bbox=" in calls[0].full_url and "countrycode" not in calls[0].full_url
 
 

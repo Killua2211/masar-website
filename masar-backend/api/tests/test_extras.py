@@ -54,3 +54,10 @@ def test_the_closed_abu_qir_branch_is_not_offered():
     abu_qir, misr = (31.2766, 30.0940), (31.1934, 29.9068)
     for train in extras.options(abu_qir, misr, DAY, 9 * 60)["train"]:
         assert "Qeer" not in train["legs"][0]["board_en"] and "Mamora" not in train["legs"][0]["board_en"]
+
+
+def test_alexandria_trips_come_from_the_2022_survey_and_say_so():
+    asafra, mansheya = (31.2708, 30.0036), (31.1995, 29.8947)
+    best = extras.options(asafra, mansheya, DAY, 9 * 60)["bus"][0]
+    assert best["surveyed"] == 2022 and best["legs"][0]["number_en"] in ("Microbus", "Bus", "Minibus", "Tomnaya")
+    assert extras.options(ZAYED, MALL, DAY, 9 * 60)["bus"][0]["surveyed"] is None

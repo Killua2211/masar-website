@@ -63,9 +63,14 @@ def _runs(calendar, service, date):
 # ---------------------------------------------------------------- bus and microbus
 
 class BusNetwork:
-    def __init__(self, path):
+    def __init__(self, path, surveyed=None):
+        """surveyed: the year of a one-off survey. Its calendar has run out, so only the weekdays are used and every
+        result carries the year, for the page to say how old it is."""
+        self.surveyed = surveyed
         with zipfile.ZipFile(path) as z:
             self.calendar = _calendar(z)
+            if surveyed:
+                self.calendar = {k: (days, "00000000", "99999999") for k, (days, _, _) in self.calendar.items()}
             ar = defaultdict(dict)  # (table, field) -> record id or original text -> Arabic
             for t in _rows(z, "translations.txt"):
                 if t["language"] == "ar":
@@ -86,7 +91,7 @@ class BusNetwork:
                 name = lambda field: arabic("routes", field, r["route_id"], r[field])
                 agency = agencies.get(r["agency_id"], "")
                 routes[r["route_id"]] = {
-                    "number_en": r["route_short_name"], "number_ar": name("route_short_name"),
+                    "number_en": r["route_short_name"].strip(), "number_ar": name("route_short_name").strip(),
                     "name_en": r["route_long_name"], "name_ar": name("route_long_name"),
                     "operator_en": agency, "operator_ar": arabic("agency", "agency_name", r["agency_id"], agency),
                     "fare_egp": fares.get(r["route_id"])}
@@ -209,7 +214,7 @@ class BusNetwork:
                         "alight_en": alight["name_en"], "alight_ar": alight["name_ar"], "stops": j - i,
                         "ride_min": round(ride), "every_min": max(1, round(every))})
         first, last = self.patterns[legs[0][2]], self.patterns[legs[-1][2]]
-        return {"total_min": round(total), "legs": out, "change_walk_m": round(change_m),
+        return {"total_min": round(total), "legs": out, "surveyed": self.surveyed, "change_walk_m": round(change_m),
                 "walk_to_m": round(starts[first["stops"][legs[0][3]]]), "walk_from_m": round(ends[last["stops"][legs[-1][4]]])}
 
 
@@ -332,17 +337,20 @@ _lock = threading.Lock()
 _loaded = {}
 
 
-def _network(cls, name):
+BUS_FEEDS = (("cairo_bus.zip", None), ("alex_bus.zip", 2022))  # (file, survey year when the calendar is over)
+
+
+def _network(cls, name, *args):
     with _lock:
         if name not in _loaded:
-            _loaded[name] = cls(DATA / name)  # read once per server instance
+            _loaded[name] = cls(DATA / name, *args)  # read once per server instance
         return _loaded[name]
 
 
 def options(origin, dest, date, minute):
     """origin, dest: (lat, lon). date: the Cairo date. minute: minutes since Cairo midnight."""
-    buses = _network(BusNetwork, "cairo_bus.zip")
-    found = buses.options(origin, dest, date, minute)
+    buses = [_network(BusNetwork, name, year) for name, year in BUS_FEEDS]
+    found = [o for net in buses for o in net.options(origin, dest, date, minute)]  # the cities do not overlap
     # Nothing now but something at 9 in the morning: the page says "not at this hour", not "there is no bus".
-    return {"bus": found, "bus_later": not found and bool(buses.options(origin, dest, date, 9 * 60)),
+    return {"bus": found, "bus_later": not found and any(net.options(origin, dest, date, 9 * 60) for net in buses),
             "train": _network(RailNetwork, "enr_rail.zip").options(origin, dest, date, minute)}

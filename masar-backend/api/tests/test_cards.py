@@ -96,9 +96,10 @@ def test_the_search_asks_photon_for_the_ui_language(monkeypatch):
     monkeypatch.setattr(places, "_fetch_json", lambda request: seen.append(request.full_url) or {"features": []})
     places._cache.clear()
     places.search_places("Zamalek", "en")
+    first_arabic = len(seen)
     places.search_places("الزمالك", "ar")
-    assert "lang=en" in seen[0]
-    assert "lang=" not in seen[1]  # Photon has no Arabic: it answers with the local (Arabic) names
+    assert all("lang=en" in url for url in seen[:first_arabic])
+    assert all("lang=" not in url for url in seen[first_arabic:])  # Photon has no Arabic: local (Arabic) names
 
 
 def test_a_final_ha_is_also_searched_as_ta_marbuta_and_listed_first(monkeypatch):
@@ -112,3 +113,15 @@ def test_a_final_ha_is_also_searched_as_ta_marbuta_and_listed_first(monkeypatch)
     places._cache.clear()
     labels = [p["label"] for p in places.search_places("جامعه القاهره", "ar")]
     assert labels[0].startswith("جامعة القاهرة") and labels[1].startswith("جامعه القاهره")
+
+
+def test_a_district_outside_cairo_is_listed_before_cairo_streets_of_the_same_name(monkeypatch):
+    def answer(request):
+        if "location_bias_scale" in request.full_url:
+            return {"features": [_feature("Sidi Gaber Street", "highway", "residential")]}
+        return {"features": [_feature("Sidi Gaber", "place", "neighbourhood", lon=29.94, lat=31.22)]}
+
+    monkeypatch.setattr(places, "_fetch_json", answer)
+    places._cache.clear()
+    labels = [p["label"] for p in places.search_places("Sidi Gaber", "en")]
+    assert labels[0].startswith("Sidi Gaber,") and labels[1].startswith("Sidi Gaber Street")

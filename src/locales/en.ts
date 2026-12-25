@@ -187,6 +187,7 @@ export const en = {
       enr: "National railway (ENR) booking",
       swvl: "Swvl Travel, intercity coaches",
       bluebus: "Blue Bus, intercity coaches",
+      gobus: "Go Bus, intercity coaches",
     },
   },
   brt: {
@@ -200,10 +201,10 @@ export const en = {
     title: "Getting around Alexandria",
     closed: "The Raml tram is closed for rebuilding and the Abu Qir suburban train is closed while it becomes a metro. Use these instead:",
     fare: "about {{price}} EGP",
-    note: "Reported in December 2026 and not confirmed with the operators. Fares, especially on microbuses, may have changed. MASAR can't plan routes inside Alexandria yet.",
+    note: "Reported in December 2026 and not confirmed with the operators. Fares, especially on microbuses, may have changed. Microbus and bus routes surveyed in 2022 are listed separately when we have one.",
   },
   coverage: {
-    note: "MASAR covers the Metro, the East Nile Monorail and the LRT, and shows Greater Cairo buses and microbuses and national trains as separate options. It doesn't include taxis or BRT yet.",
+    note: "MASAR covers the Metro, the East Nile Monorail and the LRT, and shows buses and microbuses in Greater Cairo and Alexandria and national trains as separate options. It doesn't include taxis or BRT yet.",
   },
   journey: {
     eyebrow: "Journey planner",
@@ -268,6 +269,7 @@ export const en = {
       train: "By national train",
       trainNote: "Next departures from an unofficial copy of the ENR timetable (ODbL). Check with ENR (hotline 1661) before you travel.",
       about: "About {{minutes}} min",
+      surveyed: "Alexandria route as surveyed in {{year}}: check it still runs.",
       walkToStop: "Walk {{distance}} to the stop",
       walkFromStop: "Walk {{distance}} to your destination",
       ride: "Get on at {{from}}, get off at {{to}}",

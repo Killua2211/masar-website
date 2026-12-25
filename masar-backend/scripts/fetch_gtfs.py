@@ -20,6 +20,7 @@ FEEDS = {
     "enr_rail": "https://raw.githubusercontent.com/salahalshafey/egypt-rail-map/HEAD/data/egypt_railways_gtfs.zip",
     "cairo_bus": MDB.format("mdb-3355"),
     "cairo_metro": MDB.format("mdb-3354"),
+    "alex_bus": "https://data.transportforcairo.com/catalog/alexandria/gtfs-for-public-transport/alex_gtfs.zip",
     "port_said": MDB.format("mdb-3459"),   # no licence stated: kept out of git (.gitignore)
     "nowras_coaches": MDB.format("mdb-3720"),  # no licence stated: kept out of git
 }

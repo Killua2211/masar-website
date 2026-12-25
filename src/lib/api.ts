@@ -218,7 +218,7 @@ export type BusLeg = {
   fare_egp: number | null; board_en: string; board_ar: string; alight_en: string; alight_ar: string;
   stops: number; ride_min: number; every_min: number;
 };
-export type BusOption = { total_min: number; legs: BusLeg[]; walk_to_m: number; walk_from_m: number; change_walk_m: number };
+export type BusOption = { surveyed: number | null; total_min: number; legs: BusLeg[]; walk_to_m: number; walk_from_m: number; change_walk_m: number };
 export type TrainLeg = {
   number: string; board_en: string; board_ar: string; alight_en: string; alight_ar: string;
   depart: { time: string; day: number }; arrive: { time: string; day: number };

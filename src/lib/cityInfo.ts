@@ -25,6 +25,7 @@ export const BOOKING_LINKS = [
   { id: "enr", url: "https://obs.enr.gov.eg/o-city/obs/enr/railway/ar/booktickets" },
   { id: "swvl", url: "https://www.swvl.com/eg/travel" },
   { id: "bluebus", url: "https://bluebus.com.eg/" },
+  { id: "gobus", url: "https://go-bus.com/" },
 ] as const;
 
 // Alexandria while the Raml tram and the Abu Qir line are being rebuilt. The replacement lines and fares are as
