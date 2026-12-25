@@ -132,11 +132,12 @@ def _is_district(feature, q):
 
 
 def _named_district(q, request, data):
-    """The Cairo bias hides a town or district elsewhere that has the typed name behind Cairo streets named after it
-    (Sidi Gaber, in Alexandria). When the biased answer has no such district, ask once more without the bias and
-    return the districts of that name, to be listed first."""
-    if any(_is_district(f, q) for f in data.get("features", [])):
-        return []
+    """Districts with exactly the typed name, to be listed first. The Cairo bias hides a town or district elsewhere that has the typed name behind Cairo streets named after it
+    (Sidi Gaber, in Alexandria). The biased answer may have it far down the list; when it does
+    not have it at all, ask once more without the bias."""
+    listed = [f for f in data.get("features", []) if _is_district(f, q)]
+    if listed:
+        return listed
     url = urllib.parse.urlsplit(request.full_url)
     params = [(k, v) for k, v in urllib.parse.parse_qsl(url.query) if k not in ("lat", "lon", "location_bias_scale")]
     plain = urllib.request.Request(urllib.parse.urlunsplit(url._replace(query=urllib.parse.urlencode(params))),

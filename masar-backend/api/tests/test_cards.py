@@ -125,3 +125,11 @@ def test_a_district_outside_cairo_is_listed_before_cairo_streets_of_the_same_nam
     places._cache.clear()
     labels = [p["label"] for p in places.search_places("Sidi Gaber", "en")]
     assert labels[0].startswith("Sidi Gaber,") and labels[1].startswith("Sidi Gaber Street")
+
+
+def test_a_district_far_down_the_biased_answer_is_moved_up(monkeypatch):
+    features = [_feature(f"Sidi Gaber Street {i}", "highway", "residential") for i in range(12)]
+    features.append(_feature("Sidi Gaber", "place", "neighbourhood", lon=29.94, lat=31.22))
+    monkeypatch.setattr(places, "_fetch_json", lambda request: {"features": features})
+    places._cache.clear()
+    assert places.search_places("Sidi Gaber", "en")[0]["label"].startswith("Sidi Gaber,")
