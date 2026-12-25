@@ -3,7 +3,11 @@
 # How far (straight line) a start or destination may be from the nearest OPEN station.
 WALK_MAX_M = 1500          # up to this: a walking leg from the walking router, counted in the total
 SHORT_UNCOVERED_MAX_M = 3000   # straight line over this: no router call, bus text. Up to this the router decides (see plan.py)
-UNCOVERED_MAX_M = 100_000  # up to this: "uncovered", distance only, no time. Beyond it: outside MASAR coverage
+UNCOVERED_MAX_M = 1_200_000  # up to this: "uncovered", distance only, no time. All of Egypt. Beyond it: outside coverage
+# Farther than this from every station is another part of Egypt: the trip goes through the station beside Cairo's
+# main railway station, not whichever Cairo station happens to be nearest in a straight line.
+LONG_DISTANCE_M = 100_000
+GATEWAY_STATION_NAME = "Shuhada"  # beside Ramses railway station (one row per line)
 STATIONS_PER_END = 2       # how many nearby stations are tried at each end (each one costs a walking-router request)
 
 # Which alternatives are worth showing.
@@ -86,6 +90,10 @@ UNCOVERED_SHORT_EN = "Walking this takes about {n} min. A short bus, microbus or
 UNCOVERED_SHORT_AR = "المشي لهذه المسافة يستغرق نحو {n} دقيقة. ويمكنك أيضًا ركوب باص أو ميكروباص أو تاكسي لمسافة قصيرة."
 UNCOVERED_LONG_EN = "Take a bus, microbus or taxi to this station. MASAR doesn't cover these yet."
 UNCOVERED_LONG_AR = "استقل باصًا أو ميكروباصًا أو تاكسيًا حتى هذه المحطة. هذه الوسائل غير مشمولة في «مسار» حتى الآن."
+LONG_DISTANCE_TO_EN = "Travel to Cairo by intercity train or bus. Trains arrive at Ramses Station, next to Shuhada metro station."
+LONG_DISTANCE_TO_AR = "سافر إلى القاهرة بقطار أو أتوبيس بين المحافظات. تصل القطارات إلى محطة رمسيس بجوار محطة مترو الشهداء."
+LONG_DISTANCE_FROM_EN = "Leave Cairo by intercity train or bus. Trains leave from Ramses Station, next to Shuhada metro station."
+LONG_DISTANCE_FROM_AR = "غادر القاهرة بقطار أو أتوبيس بين المحافظات. تقوم القطارات من محطة رمسيس بجوار محطة مترو الشهداء."
 UNCOVERED_LABEL_EN = "Not covered by MASAR"
 UNCOVERED_LABEL_AR = "غير مغطى من مسار"
 ONLY_ONE_EN = "Only one route found"

@@ -6,6 +6,8 @@ distance decide the leg type:
   WALK_MAX_M..SHORT_UNCOVERED_MAX_M   "uncovered" leg: the walking time is shown, but not counted in the total
   SHORT_UNCOVERED_MAX_M..UNCOVERED_MAX_M  "uncovered" leg: distance only, no time
   beyond UNCOVERED_MAX_M       outside MASAR coverage: no route
+Beyond LONG_DISTANCE_M the end is in another part of Egypt: the route goes through the station by Cairo's main railway
+station. If both ends are that far, the trip does not touch MASAR: no route.
 Nothing here ever names a bus line, a microbus line or a fare.
 """
 import logging
@@ -61,6 +63,10 @@ def _candidates(net, end, spec):
     nearest_m, nearest_id = ranked[0]
     if nearest_m > config.UNCOVERED_MAX_M:
         raise OutsideCoverage(end, spec, routing._station(net, nearest_id), round(nearest_m))
+    if nearest_m > config.LONG_DISTANCE_M:
+        gateway = [(sid, m) for m, sid in ranked if net.stations[sid].get("name_en") == config.GATEWAY_STATION_NAME]
+        if gateway:
+            return gateway
     if nearest_m > config.WALK_MAX_M:
         # Nothing is walkable. The untimed "uncovered" leg makes routes from different stations impossible to compare
         # fairly (a farther station would look cheaper), so only the nearest station is used.
@@ -107,11 +113,16 @@ def _access_leg(net, role, spec, station_id, straight_m, walker):
                     "geometry": None, "walk_estimate_min": minutes,
                     "label_en": config.UNCOVERED_LABEL_EN, "label_ar": config.UNCOVERED_LABEL_AR,
                     "text_en": config.UNCOVERED_SHORT_EN.format(n=n), "text_ar": config.UNCOVERED_SHORT_AR.format(n=n)}
+    if straight_m > config.LONG_DISTANCE_M:
+        text_en, text_ar = ((config.LONG_DISTANCE_TO_EN, config.LONG_DISTANCE_TO_AR) if role == "access"
+                            else (config.LONG_DISTANCE_FROM_EN, config.LONG_DISTANCE_FROM_AR))
+    else:
+        text_en, text_ar = config.UNCOVERED_LONG_EN, config.UNCOVERED_LONG_AR
     # Too far to walk (by the straight line, or by the router's walking distance): the bus text, and no walking time.
     return {**base, "type": "uncovered", "distance_m": round(straight_m), "minutes": None, "time_method": None,
             "geometry": None, "walk_estimate_min": None,
             "label_en": config.UNCOVERED_LABEL_EN, "label_ar": config.UNCOVERED_LABEL_AR,
-            "text_en": config.UNCOVERED_LONG_EN, "text_ar": config.UNCOVERED_LONG_AR}
+            "text_en": text_en, "text_ar": text_ar}
 
 
 def _material_key(route):
@@ -133,6 +144,8 @@ def plan(net, origin, dest, walker, now_lines=None):
     walker = _once_refused(walker)
     starts = _candidates(net, "from", origin)
     ends = _candidates(net, "to", dest)
+    if "lat" in origin and "lat" in dest and min(starts[0][1], ends[0][1]) > config.LONG_DISTANCE_M:
+        raise OutsideCoverage("from", origin, routing._station(net, starts[0][0]), round(starts[0][1]))
 
     # The station asked for is one of those next to the other end: go straight there, on foot or by road. No MASAR ride.
     for role, point, other, near in (("access", origin, dest, starts), ("egress", dest, origin, ends)):
@@ -206,8 +219,11 @@ def plan(net, origin, dest, walker, now_lines=None):
     if any(uncovered_count(r) == 0 for r in routes):
         routes = [r for r in routes if uncovered_count(r) == 0]
     else:
-        nearest = [(starts[0][0] if "lat" in origin else None), (ends[0][0] if "lat" in dest else None)]
-        same = [r for r in routes if (nearest[0] in (None, r["stations"][0]["id"])) and (nearest[1] in (None, r["stations"][-1]["id"]))]
+        # Past walking distance every candidate is equally "the" station (one, or the gateway's rows).
+        def allowed(cands):
+            return {sid for sid, _ in cands} if cands[0][1] > config.WALK_MAX_M else {cands[0][0]}
+        same = [r for r in routes if ("lat" not in origin or r["stations"][0]["id"] in allowed(starts))
+                and ("lat" not in dest or r["stations"][-1]["id"] in allowed(ends))]
         routes = same or routes
 
     routes.sort(key=lambda r: (r["eta_min"], r["transfers"]))

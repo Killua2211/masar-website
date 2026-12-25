@@ -238,17 +238,17 @@ def test_at_most_two_stations_per_end_so_at_most_four_router_requests(city):
     assert len(walker.calls) <= 2 * config.STATIONS_PER_END == 4
 
 
-def test_a_start_120_km_away_is_outside_coverage(city):
+def test_a_start_outside_egypt_is_outside_coverage(city):
     with pytest.raises(planner.OutsideCoverage) as e:
-        planner.plan(city, pt(-120_000, 0), {"station_id": 3}, fake_walker)
+        planner.plan(city, pt(-1_500_000, 0), {"station_id": 3}, fake_walker)
     assert e.value.end == "from"
-    assert 119_000 < e.value.meters < 121_000
+    assert 1_490_000 < e.value.meters < 1_510_000
     assert e.value.station["id"] in (1, 4, 7)
 
 
 def test_destination_outside_coverage_is_reported_for_the_destination(city):
     with pytest.raises(planner.OutsideCoverage) as e:
-        planner.plan(city, {"station_id": 1}, pt(150_000, 0), fake_walker)
+        planner.plan(city, {"station_id": 1}, pt(1_500_000, 0), fake_walker)
     assert e.value.end == "to"
 
 
@@ -266,6 +266,17 @@ def test_the_station_next_to_you_is_one_leg_with_no_ride(city, north_m, kind):
     assert [s["id"] for s in route["stations"]] == [7] and route["transfers"] == 0
     back = planner.plan(city, {"station_id": 7}, pt(north_m, 0), fake_walker)
     assert [l["role"] for l in back["routes"][0]["legs"]] == ["egress"]
+
+
+def test_from_another_city_the_route_goes_through_the_railway_station_gateway(city):
+    city.stations[3]["name_en"] = config.GATEWAY_STATION_NAME  # not the station nearest in a straight line
+    far = pt(-300_000, 0)
+    there = planner.plan(city, far, {"station_id": 1}, fake_walker)["routes"][0]
+    assert there["stations"][0]["id"] == 3 and there["legs"][0]["text_en"] == config.LONG_DISTANCE_TO_EN
+    back = planner.plan(city, {"station_id": 1}, far, fake_walker)["routes"][0]
+    assert back["stations"][-1]["id"] == 3 and back["legs"][-1]["text_ar"] == config.LONG_DISTANCE_FROM_AR
+    with pytest.raises(planner.OutsideCoverage):  # both ends far from Cairo: nothing MASAR knows about
+        planner.plan(city, far, pt(-320_000, 0), fake_walker)
 
 
 def test_no_texts_name_a_bus_line_or_a_fare(city):

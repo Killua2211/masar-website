@@ -185,7 +185,7 @@ export const en = {
     unavailable: "Ticket services aren't connected on this site, so no tickets are shown.",
   },
   coverage: {
-    note: "MASAR covers the Metro, the East Nile Monorail and the LRT. It doesn't include buses, microbuses, taxis or ENR yet.",
+    note: "MASAR covers the Metro, the East Nile Monorail and the LRT. It doesn't include buses, microbuses, taxis or ENR yet. From elsewhere in Egypt, it plans the part of your trip inside Cairo.",
   },
   journey: {
     eyebrow: "Journey planner",
