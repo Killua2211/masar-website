@@ -69,9 +69,9 @@ for (const lang of ["en", "ar"]) {
   await page.getByRole("button", { name: /Ring Road BRT/ }).click();
   await page.getByText("Sun Capital").first().waitFor();
   await page.goto(`${BASE}/journey`);
-  for (const [n, text] of [[0, "Sidi Gaber"], [1, "Montaza"]]) {
+  for (const [n, text] of [[0, "Alexandria"], [1, "Montaza"]]) {
     await page.getByRole("combobox").nth(n).fill(text);
-    await page.getByRole("option").getByRole("button", { name: new RegExp(text) }).first().click();
+    await page.getByRole("option").getByRole("button", { name: n === 0 ? /^Alexandria$/ : /Montaza.*Alexandria/ }).first().click();
   }
   await page.getByRole("button", { name: /plan journey/i }).click();
   await page.getByRole("heading", { name: "Getting around Alexandria" }).waitFor({ timeout: 60000 });
