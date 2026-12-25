@@ -32,9 +32,10 @@ export default function OtherOptions({ trip }: { trip: Trip | null }) {
       </p>
     );
   }
-  if (!state.bus.length && !state.train.length) return <p className="text-xs leading-5 text-muted">{t("journey.other.none")}</p>;
+  if (!state.bus.length && !state.train.length && !state.bus_later) return <p className="text-xs leading-5 text-muted">{t("journey.other.none")}</p>;
   return (
     <>
+      {state.bus_later ? <p className="text-xs leading-5 text-muted">{t("journey.other.busLater")}</p> : null}
       {state.bus.length ? (
         <Section title={t("journey.other.bus")} note={t("journey.other.busNote")}>
           {state.bus.map((option, i) => (

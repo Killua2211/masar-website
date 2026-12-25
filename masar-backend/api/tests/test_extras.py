@@ -16,11 +16,6 @@ def test_two_places_without_a_metro_get_a_microbus():
     assert best["walk_to_m"] <= extras.BUS_WALK_M and best["walk_from_m"] <= extras.BUS_WALK_M
 
 
-def test_a_stop_a_bit_farther_than_usual_is_still_offered():
-    best = extras.options((30.048347, 30.9832235), (30.0067645, 30.9761146), DAY, 9 * 60)["bus"][0]  # searched places
-    assert extras.BUS_WALK_M < max(best["walk_to_m"], best["walk_from_m"]) <= extras.BUS_WALK_FAR_M
-
-
 def test_bus_options_are_not_repeated():
     found = extras.options(ZAYED, MALL, DAY, 9 * 60)["bus"]
     keys = [tuple((l["number_en"], l["board_en"], l["alight_en"]) for l in o["legs"]) for o in found]
@@ -41,9 +36,15 @@ def test_a_short_trip_is_not_sent_by_national_rail():
 
 def test_nothing_runs_outside_the_feed_calendar():
     result = extras.options(LUXOR, ASWAN, datetime.date(2035, 1, 1), 600)
-    assert result == {"bus": [], "train": []}
+    assert result == {"bus": [], "bus_later": False, "train": []}
 
 
 def test_a_late_train_arriving_after_midnight_says_it_is_the_next_day():
     trains = extras.options(ASWAN, (30.0626, 31.2497), DAY, 20 * 60)["train"]
     assert trains and trains[0]["legs"][-1]["arrive"]["day"] >= 1
+
+
+def test_at_an_hour_with_no_buses_it_says_they_run_later():
+    night = extras.options(ZAYED, MALL, DAY, 3 * 60)
+    assert night["bus"] == [] and night["bus_later"] is True
+    assert extras.options(ZAYED, MALL, DAY, 9 * 60)["bus_later"] is False

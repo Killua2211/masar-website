@@ -16,7 +16,6 @@ DATA = Path(__file__).resolve().parent.parent / "data" / "gtfs"
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
 BUS_WALK_M = 1000        # farthest stop from either end, straight line
-BUS_WALK_FAR_M = 2000    # tried when nothing is that close; the walk is shown with the result
 BUS_CHANGE_M = 250       # farthest walk between two stops when changing
 BUS_CHANGE_MIN = 3
 BUS_OPTIONS = 3
@@ -140,11 +139,7 @@ class BusNetwork:
         return min(found) if found else None
 
     def options(self, origin, dest, date, minute):
-        return (self._search(origin, dest, date, minute, BUS_WALK_M)
-                or self._search(origin, dest, date, minute, BUS_WALK_FAR_M))
-
-    def _search(self, origin, dest, date, minute, reach_m):
-        starts, ends = self.near(origin, reach_m), self.near(dest, reach_m)
+        starts, ends = self.near(origin, BUS_WALK_M), self.near(dest, BUS_WALK_M)
         if not starts or not ends:
             return []
         running = {}
@@ -339,5 +334,8 @@ def _network(cls, name):
 
 def options(origin, dest, date, minute):
     """origin, dest: (lat, lon). date: the Cairo date. minute: minutes since Cairo midnight."""
-    return {"bus": _network(BusNetwork, "cairo_bus.zip").options(origin, dest, date, minute),
+    buses = _network(BusNetwork, "cairo_bus.zip")
+    found = buses.options(origin, dest, date, minute)
+    # Nothing now but something at 9 in the morning: the page says "not at this hour", not "there is no bus".
+    return {"bus": found, "bus_later": not found and bool(buses.options(origin, dest, date, 9 * 60)),
             "train": _network(RailNetwork, "enr_rail.zip").options(origin, dest, date, minute)}

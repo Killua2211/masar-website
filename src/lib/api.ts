@@ -224,7 +224,7 @@ export type TrainLeg = {
   depart: { time: string; day: number }; arrive: { time: string; day: number };
 };
 export type TrainOption = { legs: TrainLeg[]; duration_min: number; to_station_m: number; from_station_m: number; approximate_location: boolean };
-export type Options = { bus: BusOption[]; train: TrainOption[] };
+export type Options = { bus: BusOption[]; bus_later: boolean; train: TrainOption[] };
 
 // The date and minute of day in Cairo, whatever the device's own time zone is.
 export function cairoNow(now = new Date()) {

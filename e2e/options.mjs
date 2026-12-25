@@ -11,6 +11,7 @@ const browser = await chromium.launch({ executablePath: EXE, headless: true });
 for (const lang of ["en", "ar"]) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
   const page = await ctx.newPage();
+  await page.clock.setFixedTime(new Date("2026-12-26T07:00:00Z")); // 9 in the morning in Cairo: buses are running
   const errors = [];
   const urls = [];
   page.on("pageerror", (e) => errors.push(e.message));
