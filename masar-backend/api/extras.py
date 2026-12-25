@@ -16,6 +16,7 @@ DATA = Path(__file__).resolve().parent.parent / "data" / "gtfs"
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
 BUS_WALK_M = 1000        # farthest stop from either end, straight line
+BUS_WALK_FAR_M = 2000    # tried when nothing is that close; the walk is shown with the result
 BUS_CHANGE_M = 250       # farthest walk between two stops when changing
 BUS_CHANGE_MIN = 3
 BUS_OPTIONS = 3
@@ -139,7 +140,11 @@ class BusNetwork:
         return min(found) if found else None
 
     def options(self, origin, dest, date, minute):
-        starts, ends = self.near(origin, BUS_WALK_M), self.near(dest, BUS_WALK_M)
+        return (self._search(origin, dest, date, minute, BUS_WALK_M)
+                or self._search(origin, dest, date, minute, BUS_WALK_FAR_M))
+
+    def _search(self, origin, dest, date, minute, reach_m):
+        starts, ends = self.near(origin, reach_m), self.near(dest, reach_m)
         if not starts or not ends:
             return []
         running = {}

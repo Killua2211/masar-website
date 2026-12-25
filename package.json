@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "e2e": "node e2e/journey.mjs && node e2e/location.mjs && node e2e/places.mjs && node e2e/uncovered.mjs && node e2e/areas.mjs && node e2e/signedin.mjs && node e2e/home.mjs && node e2e/cards.mjs",
+    "e2e": "node e2e/journey.mjs && node e2e/location.mjs && node e2e/places.mjs && node e2e/uncovered.mjs && node e2e/areas.mjs && node e2e/signedin.mjs && node e2e/home.mjs && node e2e/cards.mjs && node e2e/options.mjs",
     "test:unit": "node --test tests/"
   },
   "dependencies": {
