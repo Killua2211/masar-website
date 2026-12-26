@@ -17,10 +17,8 @@
     />
     <script>
       try {
-        var saved = localStorage.getItem("masar-theme");
-        var dark = saved
-          ? saved === "dark"
-          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        // Light on the first visit; dark only if the visitor switched to it.
+        var dark = localStorage.getItem("masar-theme") === "dark";
         document.documentElement.classList.toggle("dark", dark);
       } catch (e) {}
     </script>
