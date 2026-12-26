@@ -2,6 +2,7 @@
 of the stations listed there (matched by osm_id), plus Persian letters in any name_ar.
 
     python apply_names.py            # dry run: before/after list, writes nothing
+    python apply_names.py --file name_overrides_operator.csv   # another overrides file from data/ (default name_overrides.csv)
     python apply_names.py --apply    # writes the changes in one transaction, and updates data/stations.csv
 
 Empty cells in name_overrides.csv mean "leave as it is". It never runs TRUNCATE, INSERT or DELETE.
@@ -31,22 +32,23 @@ def fail(msg):
 
 def main():
     apply = "--apply" in sys.argv
+    fname = sys.argv[sys.argv.index("--file") + 1] if "--file" in sys.argv else "name_overrides.csv"
     url = os.environ.get("DATABASE_URL")
     if not url:
         fail("DATABASE_URL is not set.")
     # the database has no osm_id column: data/stations.csv maps osm_id -> station id
     id_of = {r["osm_id"]: int(r["id"]) for r in csv.DictReader(open(DATA / "stations.csv", encoding="utf-8"))}
     overrides = {}
-    for r in csv.DictReader(open(DATA / "name_overrides.csv", encoding="utf-8")):
+    for r in csv.DictReader(open(DATA / fname, encoding="utf-8")):
         if r["osm_id"] not in id_of:
-            fail(f"osm_id {r['osm_id']} in name_overrides.csv is not in stations.csv")
+            fail(f"osm_id {r['osm_id']} in {fname} is not in stations.csv")
         overrides[id_of[r["osm_id"]]] = r
 
     with psycopg.connect(url) as conn:
         stations = conn.execute("SELECT id, name_en, name_ar, alias_en FROM stations ORDER BY id").fetchall()
         unknown = [str(o) for o in overrides if o not in {s[0] for s in stations}]
         if unknown:
-            fail("station ids from name_overrides.csv that are not in the database: " + ", ".join(unknown))
+            fail(f"station ids from {fname} that are not in the database: " + ", ".join(unknown))
 
         changes = []  # (id, new_en, new_ar, new_alias, [descriptions])
         for sid, en, ar, alias in stations:
